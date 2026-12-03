@@ -25,7 +25,7 @@ spiral plots all 1,040 milestones from scale of time at their real dates.
 
 Six inks on warm paper or graphite, a no-flash theme script, a keyboard map, and
 a WebAudio cue set. Orientation for contributors and agents:
-[AGENTS.md](AGENTS.md). Voice and intent: [.impeccable.md](.impeccable.md).
+[AGENTS.md](AGENTS.md). Voice and intent: [PRODUCT.md](PRODUCT.md) and [DESIGN.md](DESIGN.md).
 
 ## Quick start
 

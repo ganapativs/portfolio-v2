@@ -450,7 +450,7 @@ calc(…)` on `.ptray .inks[data-open="true"] .ink-sw`, and it is a floor
   reader; it belongs in this file.
 
 It is translucent and blurred, which is a deliberate exception to the rule in
-`.impeccable.md` that nothing here is glass. It is tinted with the ground rather
+`DESIGN.md` that nothing here is glass. It is tinted with the ground rather
 than with white, separated by a rule rather than a shadow, and has no radius:
 tracing paper laid over the drawing, not a floating panel.
 
@@ -1720,13 +1720,14 @@ in the built HTML, not from the manifest's module list.
 - ❌ Put `favicon.ico` in `app/`. See "Icons".
 - ❌ Fetch Anek Kannada from Google again. It is self-hosted and subsetted on purpose — see "Fonts on the wire".
 - ❌ Preload IBM Plex Mono. See "Fonts on the wire".
-- ❌ Write an em dash or an en dash into visible copy. See [.impeccable.md](.impeccable.md).
+- ❌ Write an em dash or an en dash into visible copy. See [PRODUCT.md](PRODUCT.md).
 
 ---
 
 ## Related
 
-| Topic                                        | File                             |
-| -------------------------------------------- | -------------------------------- |
-| Brand voice, tone, audience, "what to avoid" | [.impeccable.md](.impeccable.md) |
-| Site overview (human-readable)               | [README.md](README.md)           |
+| Topic                                  | File                     |
+| -------------------------------------- | ------------------------ |
+| Audience, argument, voice, copy rules  | [PRODUCT.md](PRODUCT.md) |
+| Visual system, tokens, "what to avoid" | [DESIGN.md](DESIGN.md)   |
+| Site overview (human-readable)         | [README.md](README.md)   |
