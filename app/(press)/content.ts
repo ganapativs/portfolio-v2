@@ -6,7 +6,7 @@ import { flagships, skills } from "@/lib/resume";
  *
  * Every number on this page is real and checked. The counts of public work
  * live in `PUBLIC_WORK` in lib/resume.ts with the API calls that verify them;
- * the rest are 2,050 stars on bttn.css, 106 chart types in microcharts and
+ * the rest are 2,049 stars on bttn.css, 106 chart types in microcharts and
  * 1.16 kB for react-dynamic-import. Where a number also appears on the résumé
  * it is pulled from lib/resume.ts rather than retyped, so the two surfaces
  * cannot drift.
@@ -18,7 +18,7 @@ const stars = (name: string) => flagships.find((f) => f.name === name)?.stars ??
 // cannot disagree about how many stars bttn.css has.
 const BTTN_STARS = stars("bttn.css");
 
-/* ---- fig. 6 · the career, dimensioned ----------------------------------- */
+/* ---- fig. 7 · the career, dimensioned ----------------------------------- */
 
 export type Era = {
   /** Fractional years, because the axis is a measurement and 2023.0 is a date. */
@@ -129,6 +129,12 @@ export const PARTS: readonly Part[] = [
     href: "https://github.com/ganapativs/microcharts",
   },
   {
+    name: "chukki",
+    spec: "live Chrome windows on one infinite canvas · Swift",
+    year: "2026",
+    href: "https://github.com/ganapativs/chukki",
+  },
+  {
     name: "scale of time",
     spec: "13.8 bn years in 13,800 dots",
     year: "2026",
@@ -179,7 +185,7 @@ export const PARTS: readonly Part[] = [
   },
 ] as const;
 
-/* ---- fig. 7 · the pipeline ----------------------------------------------- */
+/* ---- fig. 8 · the pipeline ----------------------------------------------- */
 
 export const STAGES = ["sketch", "vectors", "tokens", "markup", "shipped"] as const;
 
@@ -216,7 +222,7 @@ export const CHART: readonly { x: number; y: number; story: string; promotion?: 
   { x: 204, y: 20, story: "promoted to VP", promotion: true },
   { x: 223, y: 17, story: "priority" },
   { x: 243, y: 11, story: "the assistant · puppeteer-warc" },
-  { x: 262, y: 8, story: "microcharts · scale of time" },
+  { x: 262, y: 8, story: "microcharts · scale of time · chukki" },
 ] as const;
 
 /* ---- panel copy ---------------------------------------------------------- */
@@ -239,6 +245,13 @@ export const MICROCHARTS = {
   href: "https://github.com/ganapativs/microcharts",
   site: "https://microcharts.dev",
   meta: "2026 · own time",
+} as const;
+
+export const CHUKKI = {
+  href: "https://github.com/ganapativs/chukki",
+  site: "https://ganapativs.github.io/chukki/",
+  meta: "2026 · own time · macOS 14+ · Swift",
+  body: "All your Chrome windows, live, on one infinite canvas. A native Mac app written in Swift with zero external packages, built on ScreenCaptureKit and a hidden virtual display.",
 } as const;
 
 /**

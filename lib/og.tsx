@@ -241,7 +241,7 @@ export async function renderOG({
                 color: INK_3,
               }}
             >
-              fig. 6 · timeline
+              fig. 7 · timeline
             </div>
           </div>
         </div>

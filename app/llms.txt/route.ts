@@ -53,7 +53,7 @@ export async function GET() {
 
 ## Pages
 
-- [Home](${SITE_URL}): one page. Who he is, four projects (the AI assistant at Tracxn, microcharts, sgb, react-spectrum), the career year by year, the open-source list, the latest writing, and how to reach him. There is no separate about or work page: /about and /work redirect here
+- [Home](${SITE_URL}): one page. Who he is, six projects (the AI assistant at Tracxn, microcharts, chukki, scale of time, sgb, react-spectrum), the career year by year, the open-source list, the latest writing, and how to reach him. There is no separate about or work page: /about and /work redirect here
 - [Résumé](${SITE_URL}/resume): recruiter-facing summary, print-friendly
 - [Writing](${SITE_URL}/blog): technical blog
 - [RSS](${SITE_URL}/rss.xml): feed of published posts
@@ -73,6 +73,7 @@ navigation. The article as written.
 - ${PUBLIC_WORK.repos} original public repositories on GitHub (${PUBLIC_WORK.reposIncludingForks} in total, the rest forks of record), ${STARS_ROUNDED} stars across the originals, ${PUBLIC_WORK.npm} npm packages
 - bttn.css, a CSS button library from 2016, has ${BTTN_STARS.toLocaleString("en-US")} stars
 - microcharts ships 106 word-sized chart types for React
+- chukki is a native Mac app (Swift, MIT, zero external packages) that puts live Chrome windows on one infinite canvas via ScreenCaptureKit and a hidden virtual display
 - He wrote Tracxn's internal React component library in November 2016 and has maintained it ever since
 
 ## Writing
@@ -86,6 +87,7 @@ ${talks}
 ## Open source
 
 - [microcharts](https://microcharts.dev): 106 word-sized chart types for React. Zero runtime dependencies, ~1-7 kB gzip each, accessible by default, server-component safe. Machine surfaces: https://microcharts.dev/llms.txt, MCP server \`npx -y @microcharts/mcp\` (https://microcharts.dev/docs/mcp)
+- [chukki](https://github.com/ganapativs/chukki): native Mac app (Swift, MIT) putting live Chrome windows on one infinite canvas using ScreenCaptureKit and a hidden virtual display. Site: https://ganapativs.github.io/chukki/
 - [bttn.css](https://github.com/ganapativs/bttn.css): CSS button library, ${BTTN_STARS.toLocaleString("en-US")} GitHub stars
 - [react-spectrum](https://github.com/ganapativs/react-spectrum): colourful text placeholders laid out from a palette and a few shape rules, 1.9 kB gzipped
 - [sgb](https://sgb.vercel.app): a tracker for India's Sovereign Gold Bonds, live since 2021

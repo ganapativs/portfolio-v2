@@ -26,6 +26,9 @@ import { Socials } from "@/components/schematic/Socials";
  * HTML and its twenty-five chart builds never enter a client chunk at all.
  */
 const Exploded = dynamic(() => import("@/components/schematic/Exploded").then((m) => m.Exploded));
+const ChukkiFigure = dynamic(() =>
+  import("@/components/schematic/ChukkiFigure").then((m) => m.ChukkiFigure),
+);
 const SgbFigure = dynamic(() =>
   import("@/components/schematic/SgbFigure").then((m) => m.SgbFigure),
 );
@@ -47,7 +50,7 @@ import {
   projectsSchema,
   SITE_URL,
 } from "@/lib/jsonld";
-import { ASSISTANT, MICROCHARTS, SCALE, SGB, SPECTRUM } from "./content";
+import { ASSISTANT, CHUKKI, MICROCHARTS, SCALE, SGB, SPECTRUM } from "./content";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -91,8 +94,9 @@ export default async function HomePage() {
           </p>
           <p>
             Right now that code is a customer-facing <span className="accent">AI assistant</span>{" "}
-            over private-market data, and <span className="accent">106 word-sized chart types</span>{" "}
-            built on my own time.
+            over private-market data. On my own time,{" "}
+            <span className="accent">106 word-sized chart types</span> and a Mac canvas for Chrome
+            windows.
           </p>
           <p className="intro-ask">
             Open to talking about architecture, hiring loops and open source.
@@ -167,12 +171,34 @@ export default async function HomePage() {
         </article>
       </section>
 
-      {/* Five figures, two rows. The spiral spans both rows of this one and the
-          two short plates stack beside it, so the row is three plates and the
-          grid does the height matching: whichever side is taller sets the other,
-          and both sides start and finish on the same two lines. Reading order is
-          still 3, 4, 5 — down the left, then down the right. */}
-      <section className="mechs2">
+      {/* Six project figures in three asymmetric pairs. Row 2 flips the ratio
+          from row 1 and groups the two other 2026 projects together. */}
+      <section className="mechs-mid">
+        <article className="panel">
+          <h2>Chukki</h2>
+          <p className="meta">
+            {CHUKKI.meta} ·{" "}
+            <a
+              href={CHUKKI.site}
+              target="_blank"
+              rel="noopener"
+              data-analytics="cta:project.chukki"
+            >
+              ganapativs.github.io/chukki
+            </a>{" "}
+            ·{" "}
+            <a
+              href={CHUKKI.href}
+              target="_blank"
+              rel="noopener"
+              data-analytics="cta:project.chukki-github"
+            >
+              github
+            </a>
+          </p>
+          <ChukkiFigure fig="fig. 3 · infinite canvas" body={CHUKKI.body} />
+        </article>
+
         <article className="panel">
           <h2>scale of time</h2>
           <p className="meta">
@@ -186,9 +212,11 @@ export default async function HomePage() {
               scale-of-time.vercel.app
             </a>
           </p>
-          <ScaleFigure fig="fig. 3 · logarithmic spiral" body={SCALE.body} />
+          <ScaleFigure fig="fig. 4 · logarithmic spiral" body={SCALE.body} />
         </article>
+      </section>
 
+      <section className="mechs2">
         <article className="panel">
           <h2>sgb</h2>
           <p className="meta">
@@ -197,11 +225,11 @@ export default async function HomePage() {
               sgb.vercel.app
             </a>
           </p>
-          <SgbFigure fig="fig. 4 · general arrangement" body={SGB.body} />
+          <SgbFigure fig="fig. 5 · general arrangement" body={SGB.body} />
         </article>
 
         <article className="panel">
-          <span className="p-fig">fig. 5 · live specimen</span>
+          <span className="p-fig">fig. 6 · live specimen</span>
           <h2>react-spectrum</h2>
           <p className="meta">
             {SPECTRUM.meta} ·{" "}
@@ -231,7 +259,7 @@ export default async function HomePage() {
       {/* ---- fold 3 · the records ---------------------------------------- */}
       <section className="records" id="work" data-sec="career">
         <div className="panel">
-          <span className="p-fig">fig. 6 · timeline</span>
+          <span className="p-fig">fig. 7 · timeline</span>
           <h2>The career</h2>
           <p className="meta">2013 to now · at Tracxn since 2015</p>
           <Career />

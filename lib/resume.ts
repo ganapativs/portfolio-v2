@@ -56,10 +56,10 @@ export type SkillGroup = { label: string; items: string[]; strong?: string[] };
 export const CAREER_YEARS = 13;
 
 /**
- * The public work, counted against the GitHub and npm APIs on 2026-08-31.
+ * The public work, counted against the GitHub and npm APIs on 2026-12-21.
  *
- *   194 public repositories on the account, of which 38 are original and the
- *   remaining 156 are forks of record. 2,650 stars across the originals. 16
+ *   195 public repositories on the account, of which 39 are original and the
+ *   remaining 156 are forks of record. 2,706 stars across the originals. 16
  *   packages published to npm.
  *
  * These replace a set of numbers that had drifted: the site claimed 55 repos
@@ -73,10 +73,10 @@ export const CAREER_YEARS = 13;
  *   registry.npmjs.org/-/v1/search?text=maintainer:ganapativs
  */
 export const PUBLIC_WORK = {
-  repos: 38,
+  repos: 39,
   /** Everything on the account, forks of record included. */
-  reposIncludingForks: 194,
-  stars: 2650,
+  reposIncludingForks: 195,
+  stars: 2706,
   npm: 16,
 } as const;
 
@@ -221,7 +221,7 @@ export const roles: Role[] = [
 export const flagships: Flagship[] = [
   {
     name: "@microcharts/react",
-    stars: 153,
+    stars: 209,
     year: "2026",
     repo: "https://github.com/ganapativs/microcharts",
     lang: "TypeScript",
@@ -230,8 +230,18 @@ export const flagships: Flagship[] = [
       "106 word-sized React chart types. Zero runtime dependencies, ~1-7 kB gzip each, accessible by default, server-component safe.",
   },
   {
+    name: "chukki",
+    stars: 0,
+    year: "2026",
+    repo: "https://github.com/ganapativs/chukki",
+    lang: "Swift",
+    license: "MIT",
+    blurb:
+      "Native Mac app putting live Chrome windows on one infinite canvas. Swift and ScreenCaptureKit.",
+  },
+  {
     name: "bttn.css",
-    stars: 2050,
+    stars: 2049,
     year: "2016",
     repo: "https://github.com/ganapativs/bttn.css",
     lang: "CSS",
@@ -240,7 +250,7 @@ export const flagships: Flagship[] = [
   },
   {
     name: "react-spectrum",
-    stars: 318,
+    stars: 319,
     year: "2019",
     repo: "https://github.com/ganapativs/react-spectrum",
     lang: "TypeScript",
@@ -358,7 +368,7 @@ export const skills: SkillGroup[] = [
   {
     label: "Languages",
     strong: ["TypeScript", "JavaScript", "CSS"],
-    items: ["TypeScript", "JavaScript", "CSS", "HTML", "Python"],
+    items: ["TypeScript", "JavaScript", "CSS", "HTML", "Swift", "Python"],
   },
   {
     label: "Frameworks & UI",
@@ -460,4 +470,4 @@ export const speaking: Talk[] = [
  * on every deploy teaches crawlers to ignore it; the same argument applies to
  * a line a reader can see. Edit this when the content changes.
  */
-export const lastUpdatedISO = "2026-09-08";
+export const lastUpdatedISO = "2026-12-21";

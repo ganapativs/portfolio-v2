@@ -16,7 +16,7 @@ They skim. They came for proof. They stay if the page has a point of view and do
 
 ## Product Purpose
 
-meetguns.com is the portfolio of Ganapati V S, a full-stack engineer. It is a living engineering drawing of the engineer: one sheet with six figures on it. Nothing is styled to look technical. Things are actually drawn: exploded views, dimension brackets, a detail callout under a real loupe, a parts list, a revision list.
+meetguns.com is the portfolio of Ganapati V S, a full-stack engineer. It is a living engineering drawing of the engineer: one sheet with eight figures on it. Nothing is styled to look technical. Things are actually drawn: exploded views, dimension brackets, a detail callout under a real loupe, a parts list, a revision list.
 
 The previous design was a printed press sheet, warm and hand-made. This one is cooler and more exact, and it earns attention by being correct rather than by being charming.
 
@@ -27,20 +27,22 @@ The reader should feel: this person is precise, and they are not overselling. Su
 **Everything on this sheet is the real thing.** That is the whole claim, and every figure is chosen to make it rather than to illustrate it:
 
 - Fig. 2's chart tray is the shipped `@microcharts/react` components, taking the live ink through the token bridge. A hand-drawn approximation would have quietly argued against the panel it sits in.
-- Fig. 4 is `react-spectrum`, the actual npm package from 2019, running.
-- Fig. 3 is sgb drawn as a general arrangement with its parts named, and it carries **no numbers at all**, because inventing a plausible-looking rate would have been the easy way to fill the space and the only dishonest thing on the page.
-- Fig. 5 draws thirteen years as a dimension, because a career length is a measurement. The number is `CAREER_YEARS`, written once.
+- Fig. 3 is Chukki's infinite canvas with five interactive tiles and its four-dot tap zoom.
+- Fig. 4 plots all 1,040 of scale of time's real sourced milestones on a logarithmic spiral.
+- Fig. 6 is `react-spectrum`, the actual npm package from 2019, running.
+- Fig. 5 is sgb drawn as a general arrangement with its parts named, and it carries **no numbers at all**, because inventing a plausible-looking rate would have been the easy way to fill the space and the only dishonest thing on the page.
+- Fig. 7 draws thirteen years as a dimension, because a career length is a measurement. The number is `CAREER_YEARS`, written once.
 - The title block's clock and tenure count from the real first day rather than being typed as round numbers.
 
 A reader who checks any one of these finds it holds. That is why nothing here may be faked to look better.
 
 ## Operating Context
 
-One sheet with registration ticks at the corners, a measuring edge down the left, a title block at the foot, and six figures. Routes: Home, Writing, Résumé, and essays. The reader picks one of six inks and one of two grounds; the sound is muteable from the header and from `m`; shortcuts are shown by holding Shift and `?` opens the help sheet.
+One sheet with registration ticks at the corners, a measuring edge down the left, a title block at the foot, and eight figures. Routes: Home, Writing, Résumé, and essays. The reader picks one of six inks and one of two grounds; the sound is muteable from the header and from `m`; shortcuts are shown by holding Shift and `?` opens the help sheet.
 
 ## Capabilities and Constraints
 
-- Verifiable numbers live once, in `PUBLIC_WORK` in `lib/resume.ts`, with the two API calls that check them in its comment. The repo count and star total are read live where a page can await them. Current values: 38 original public repos (194 including forks), 2,649 stars, 16 npm packages, 106 chart types, 1.16 kB, 318 stars. A previous set said 55 repos and 15 packages, and neither was true.
+- Verifiable numbers live once, in `PUBLIC_WORK` in `lib/resume.ts`, with the two API calls that check them in its comment. The repo count and star total are read live where a page can await them. Current values: 39 original public repos (195 including forks), 2,706 stars, 16 npm packages, 106 chart types, 1.16 kB, 319 stars. A previous set said 55 repos and 15 packages, and neither was true.
 - Where a thing can run, it runs. Where a number cannot be verified, it is not written.
 - Mechanical values (tokens, ids, durations, sync pairs) live in `AGENTS.md` and `styles/press/tokens.css`. This file and `DESIGN.md` hold intent.
 
@@ -91,8 +93,8 @@ The test for a sentence: would he say it out loud to someone who asked about the
 ## Evidence on Hand
 
 - Public numbers and their checks: `PUBLIC_WORK` and `CAREER_YEARS` in `lib/resume.ts`.
-- Real running components: `@microcharts/react` (fig. 2) and `react-spectrum` (fig. 4).
-- Absences that must not be fabricated: sgb figures carry no numbers (fig. 3); no internal Tracxn metrics, customer names, or source.
+- Real running components: `@microcharts/react` (fig. 2) and `react-spectrum` (fig. 6).
+- Absences that must not be fabricated: sgb figures carry no numbers (fig. 5); no internal Tracxn metrics, customer names, or source.
 
 ## Product Principles
 

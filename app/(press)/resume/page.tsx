@@ -22,7 +22,7 @@ import { ROLE_COPY, SUMMARY } from "./copy";
 export const metadata = pageMetadata({
   title: "Résumé",
   path: "/resume",
-  description: `Résumé of ${identity.name}. ${identity.jobTitle} at ${identity.worksFor.name}. ${CAREER_YEARS} years, four promotions. The AI assistant and knowledge base, microcharts, and open source going back to 2013.`,
+  description: `Résumé of ${identity.name}. ${identity.jobTitle} at ${identity.worksFor.name}. ${CAREER_YEARS} years, four promotions. The AI assistant and knowledge base, microcharts, chukki, and open source going back to 2013.`,
   ogType: "profile",
 });
 
@@ -31,7 +31,7 @@ const TRACXN = roles.filter((r) => r.org === "Tracxn");
 const EARLIER = roles.filter((r) => r.org !== "Tracxn");
 // The open-source column is a digest, not the catalogue — the four that people
 // actually turn up for.
-const PICKED = ["@microcharts/react", "bttn.css", "react-spectrum", "priority-browser-extension"];
+const PICKED = ["@microcharts/react", "chukki", "bttn.css", "react-spectrum"];
 const OSS = PICKED.map((n) => flagships.find((f) => f.name === n)).filter((f) => f !== undefined);
 const DEGREE = education.find((e) => e.kind === "degree");
 const LINKEDIN = identity.social.find((s) => s.kind === "linkedin");

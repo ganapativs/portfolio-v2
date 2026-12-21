@@ -2,8 +2,8 @@
    THE DRAWING — the home page's figures.
 
    subject + portrait · fig 1 exploded view · fig 2 loupe + specimens ·
-   fig 3/4 specimen cards · fig 5 dimensioned career · parts list · revisions ·
-   fig 6 the pipeline
+   fig 3 chukki · fig 4 scale of time · fig 5/6 specimen cards ·
+   fig 7 dimensioned career · parts list · revisions · fig 8 the pipeline
    ============================================================================ */
 
 /* ---- fold 1 · the subject ------------------------------------------------ */
@@ -200,38 +200,35 @@
    the margins either side of it, so the figure sits centred in the plate
    rather than the plate ending in a hole under the last line of type. */
 .mechs > .panel,
+.mechs-mid > .panel,
 .mechs2 > .panel {
   display: flex;
   flex-direction: column;
 }
 /* `margin-block` is set on each figure's own rule below, after its
    `margin-top`, so the auto is not overwritten by it. */
-/* Three plates, two rows, and the spiral spans both of them.
-   
-   Five figures cannot be paired into rows of two, and the arrangements that
-   answer that are all worse than this one: a fifth plate on a row of its own
-   leaves a hole beside it, and a full-width plate has to be the last of the run
-   or the figure above it loses its partner. Here the odd figure is the tall one
-   and the two short ones stack beside it, so the row starts and finishes on the
-   same two lines on both sides and nothing is left over.
-   
-   The height matching is the grid's, not a measurement: `grid-row: span 2` on
-   the first plate ties it to the two rows the other two make, so whichever side
-   is taller sets the other. Each plate keeps its figure on `margin-block: auto`,
-   which hands whatever slack it is given to the margins either side of the
-   drawing rather than leaving it at the foot. */
+/* Six project figures in three asymmetric pairs. Row 2 flips the ratio from
+   row 1 and groups Chukki beside scale of time. */
+.mechs-mid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.16fr) minmax(0, 1fr);
+  gap: 20px;
+  padding: 0 0 20px;
+}
+.mechs-mid > .panel {
+  min-width: 0;
+}
+/* Row 3 pairs the two short plates again now that Chukki gives the sheet six
+   project figures. */
 .mechs2 {
   display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.06fr);
   gap: 20px;
   padding: 0 0 44px;
 }
 .mechs2 > .panel {
   min-width: 0;
   padding: 18px 22px;
-}
-.mechs2 > .panel:first-child {
-  grid-row: span 2;
 }
 .mechs2 h2,
 .mechs2 h3 {
@@ -954,7 +951,254 @@
   letter-spacing: 0.04em;
 }
 
-/* ---- fig. 3 · scale of time, wound ---------------------------------------- */
+/* ---- fig. 3 · chukki, infinite canvas ----------------------------------- */
+
+.chk-wrap {
+  padding-top: 14px;
+  margin-block: auto;
+}
+.chk-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 5 / 3;
+  border: 1px solid var(--rule);
+  background: var(--sunk);
+  overflow: hidden;
+  touch-action: manipulation;
+}
+.chk-wrap[data-zoomed="true"] .chk-stage {
+  cursor: zoom-out;
+}
+.chk-canvas {
+  position: absolute;
+  inset: 0;
+  transform-origin: 0 0;
+  transition: transform var(--dur-base) var(--ease-out);
+}
+.chk-wrap:hover .chk-canvas,
+.chk-wrap:focus-within .chk-canvas,
+.chk-wrap[data-zoomed="true"] .chk-canvas {
+  will-change: transform;
+}
+/* Oversized coordinate field so panning past the resting edge keeps the grid. */
+.chk-grid {
+  position: absolute;
+  inset: -60%;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, var(--rule-3) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--rule-3) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+.chk-reset {
+  position: absolute;
+  inset: -60%;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: zoom-out;
+}
+.chk-tile {
+  position: absolute;
+  display: block;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: zoom-in;
+  text-align: left;
+  min-width: 44px;
+  min-height: 44px;
+}
+.chk-tile[data-zoomed="true"] {
+  cursor: zoom-out;
+}
+.chk-tile:focus-visible {
+  outline: 2px dashed var(--accent);
+  outline-offset: 2px;
+  z-index: 3;
+}
+/* Visible frame stays inside .chk-face so press scale never shifts the hitbox. */
+.chk-face {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  border: 1px solid var(--rule-2);
+  background: var(--raise);
+  pointer-events: none;
+  transition:
+    border-color var(--dur-fast) var(--ease-out),
+    background-color var(--dur-fast) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out);
+}
+.chk-tile[data-dashed] .chk-face {
+  border-style: dashed;
+}
+@media (hover: hover) and (pointer: fine) {
+  .chk-tile:hover .chk-face {
+    border-color: var(--accent);
+  }
+}
+.chk-tile[data-on="true"] .chk-face {
+  border-color: var(--accent);
+}
+.chk-tile[data-zoomed="true"] .chk-face {
+  border-color: var(--accent);
+  background: color-mix(in oklab, var(--raise) 92%, var(--accent));
+}
+.chk-tile:active .chk-face {
+  transform: scale(0.98);
+}
+.chk-tbar {
+  display: flex;
+  align-items: center;
+  padding: 3px 5px;
+  border-bottom: 1px solid var(--rule-3);
+  min-width: 0;
+}
+.chk-tname {
+  font-family: var(--f-mono);
+  font-size: 8.5px;
+  line-height: 1.1;
+  color: var(--ink-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: color var(--dur-fast) var(--ease-out);
+}
+.chk-tile[data-on="true"] .chk-tname,
+.chk-tile[data-zoomed="true"] .chk-tname {
+  color: var(--accent);
+}
+.chk-tbody {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px 6px;
+  min-height: 0;
+}
+.chk-glyph {
+  display: block;
+  width: 100%;
+  max-width: 64px;
+  height: auto;
+  fill: none;
+  stroke: var(--ink-2);
+  stroke-width: 1.2;
+  transition: stroke var(--dur-fast) var(--ease-out);
+}
+.chk-glyph .chk-dim {
+  stroke: var(--rule-2);
+}
+.chk-glyph .chk-fdot {
+  fill: var(--ink-2);
+  stroke: none;
+  transition: fill var(--dur-fast) var(--ease-out);
+}
+.chk-tile[data-on="true"] .chk-glyph,
+.chk-tile[data-zoomed="true"] .chk-glyph {
+  stroke: var(--accent);
+}
+.chk-tile[data-on="true"] .chk-fdot,
+.chk-tile[data-zoomed="true"] .chk-fdot {
+  fill: var(--accent);
+}
+.chk-tmeta {
+  display: block;
+  padding: 0 5px 3px;
+  font-family: var(--f-mono);
+  font-size: 8px;
+  line-height: 1.1;
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.chk-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 24px;
+  margin-top: 8px;
+  font-family: var(--f-mono);
+  font-size: 11px;
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+}
+.chk-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.chk-mark {
+  flex: none;
+  display: block;
+}
+.chk-mark circle {
+  fill: var(--ink-3);
+  transition: fill var(--dur-fast) var(--ease-out);
+}
+.chk-wrap[data-zoomed="true"] .chk-mark circle {
+  fill: var(--accent);
+}
+.chk-action {
+  flex: none;
+}
+.chk-hint {
+  color: var(--ink-3);
+}
+.chk-out {
+  padding: 2px 7px;
+  border: 1px solid var(--rule);
+  border-radius: var(--r-chip);
+  background: transparent;
+  color: var(--ink-2);
+  font-family: var(--f-mono);
+  font-size: 10.5px;
+  line-height: 1.4;
+  cursor: pointer;
+  transition:
+    border-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out),
+    background-color var(--dur-fast) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .chk-out:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: var(--accent-soft);
+  }
+}
+.chk-out:focus-visible {
+  outline: 2px dashed var(--accent);
+  outline-offset: 2px;
+}
+.chk-out:active {
+  transform: scale(0.97);
+}
+.chk-stage svg {
+  user-select: none;
+  -webkit-user-select: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .chk-canvas {
+    transition: none;
+  }
+  .chk-tile:active .chk-face,
+  .chk-out:active {
+    transform: none;
+  }
+}
+
+/* ---- fig. 4 · scale of time, wound ---------------------------------------- */
 
 /* A square drawing, capped like `.sgbfig` and for the same reason: below 640
    the row collapses, the plate roughly doubles in width, and more room is not a
@@ -1075,7 +1319,7 @@
   visibility: visible;
 }
 
-/* ---- fig. 4 · sgb, in general arrangement -------------------------------- */
+/* ---- fig. 5 · sgb, in general arrangement -------------------------------- */
 
 .sgbfig {
   display: block;
@@ -1177,7 +1421,7 @@
    leaders, frame and rules render at their final weights from the first
    paint. */
 
-/* ---- fig. 5 · react-spectrum, running ------------------------------------ */
+/* ---- fig. 6 · react-spectrum, running ------------------------------------ */
 
 /* `margin-block: auto` centres the demo in whatever slack the plate has, the
    same as every other figure here. The `margin-top` that used to sit above it
@@ -1228,7 +1472,7 @@
   min-width: 0;
 }
 
-/* ---- fig. 6 · the career, dimensioned ------------------------------------ */
+/* ---- fig. 7 · the career, dimensioned ------------------------------------ */
 
 .tl-scroll {
   overflow-x: auto;
@@ -1632,19 +1876,24 @@
     margin-left: 0;
     transform: translateX(-5.71%);
   }
-  .mechs {
+  .mechs,
+  .mechs-mid {
     grid-template-columns: minmax(0, 1fr);
   }
 }
 @media (max-width: 640px) {
-  /* One column, three plates in figure order. The span has to go with the
-     columns: a plate still spanning two rows of a one-column grid takes the
-     row its neighbour wanted and the order comes apart. */
+  .chk-tbar {
+    padding: 3px 4px;
+  }
+  .chk-tname {
+    font-size: 7.5px;
+  }
+  .chk-tmeta {
+    padding: 0 4px 3px;
+    font-size: 7px;
+  }
   .mechs2 {
     grid-template-columns: minmax(0, 1fr);
-  }
-  .mechs2 > .panel:first-child {
-    grid-row: auto;
   }
   .subject {
     padding: var(--page-top) 0 32px;

@@ -1,7 +1,7 @@
 import { AXIS, DOTS, GROOVE, HIT, MARKS, NOW, RULING, VIEW } from "@/lib/scale-of-time";
 
 /**
- * Fig. 3 — scale of time, in its logarithmic groove.
+ * Fig. 4 — scale of time, in its logarithmic groove.
  *
  * The real construction, not a picture of it: 13.8 billion years wound into a
  * spiral where one turn is a power of ten, with every one of the 1,040 sourced
