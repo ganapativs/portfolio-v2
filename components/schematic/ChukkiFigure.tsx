@@ -48,7 +48,7 @@ const TILES: readonly Tile[] = [
     glyph: (
       <svg className="chk-glyph" viewBox="0 0 64 40" aria-hidden="true">
         <rect x="10" y="6" width="44" height="28" strokeDasharray="3 2.5" />
-        <path d="M5 11V6h5M59 11V6h-5M5 29v5h5M59 29v5h-5" />
+        <path className="chk-live-soft" d="M5 11V6h5M59 11V6h-5M5 29v5h5M59 29v5h-5" />
         <line x1="22" y1="38" x2="42" y2="38" />
       </svg>
     ),
@@ -64,9 +64,10 @@ const TILES: readonly Tile[] = [
     h: 38,
     glyph: (
       <svg className="chk-glyph" viewBox="0 0 64 40" aria-hidden="true">
+        <rect className="chk-wash" x="11" y="7" width="42" height="26" />
         <rect x="11" y="7" width="42" height="26" />
         <path d="M16 14h32M16 20h24M16 26h28" className="chk-dim" />
-        <path d="M7 13V4h9M57 13V4h-9M7 27v9h9M57 27v9h-9" />
+        <path className="chk-live" d="M7 13V4h9M57 13V4h-9M7 27v9h9M57 27v9h-9" />
       </svg>
     ),
   },
@@ -81,10 +82,10 @@ const TILES: readonly Tile[] = [
     h: 37,
     glyph: (
       <svg className="chk-glyph" viewBox="0 0 64 40" aria-hidden="true">
-        <circle className="chk-fdot" cx="17" cy="23" r="3.4" />
-        <circle className="chk-fdot" cx="27" cy="14" r="3.4" />
-        <circle className="chk-fdot" cx="37" cy="14" r="3.4" />
-        <circle className="chk-fdot" cx="47" cy="23" r="3.4" />
+        <circle className="chk-fdot-live" cx="17" cy="23" r="3.4" />
+        <circle className="chk-fdot-live" cx="27" cy="14" r="3.4" />
+        <circle className="chk-fdot-live" cx="37" cy="14" r="3.4" />
+        <circle className="chk-fdot-live" cx="47" cy="23" r="3.4" />
       </svg>
     ),
   },
@@ -102,7 +103,7 @@ const TILES: readonly Tile[] = [
         <rect x="8" y="6" width="32" height="22" className="chk-dim" strokeDasharray="3 2.5" />
         <rect x="24" y="12" width="32" height="22" />
         <path d="M32 23h16M40 15v16" />
-        <circle className="chk-fdot" cx="40" cy="23" r="2.2" />
+        <circle className="chk-fdot-live" cx="40" cy="23" r="2.2" />
       </svg>
     ),
   },
@@ -118,7 +119,7 @@ const TILES: readonly Tile[] = [
     glyph: (
       <svg className="chk-glyph" viewBox="0 0 64 40" aria-hidden="true">
         <rect x="8" y="7" width="48" height="26" />
-        <line x1="32" y1="5" x2="32" y2="35" />
+        <line className="chk-live" x1="32" y1="5" x2="32" y2="35" />
         <path d="M24 3v3M32 3v3M40 3v3" className="chk-dim" />
         <line x1="14" y1="15" x2="26" y2="15" className="chk-dim" />
         <line x1="14" y1="21" x2="23" y2="21" className="chk-dim" />

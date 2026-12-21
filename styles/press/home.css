@@ -1091,18 +1091,32 @@
 .chk-glyph .chk-dim {
   stroke: var(--rule-2);
 }
-.chk-glyph .chk-fdot {
-  fill: var(--ink-2);
+.chk-glyph .chk-live {
+  stroke: var(--accent);
+}
+.chk-glyph .chk-live-soft {
+  stroke: var(--accent-line);
+}
+.chk-glyph .chk-wash {
+  fill: var(--accent-soft);
   stroke: none;
-  transition: fill var(--dur-fast) var(--ease-out);
+}
+.chk-glyph .chk-fdot-live {
+  fill: var(--accent);
+  stroke: none;
 }
 .chk-tile[data-on="true"] .chk-glyph,
 .chk-tile[data-zoomed="true"] .chk-glyph {
   stroke: var(--accent);
 }
-.chk-tile[data-on="true"] .chk-fdot,
-.chk-tile[data-zoomed="true"] .chk-fdot {
+.chk-tile[data-on="true"] .chk-wash,
+.chk-tile[data-zoomed="true"] .chk-wash {
+  stroke: none;
+}
+.chk-tile[data-on="true"] .chk-fdot-live,
+.chk-tile[data-zoomed="true"] .chk-fdot-live {
   fill: var(--accent);
+  stroke: none;
 }
 .chk-tmeta {
   display: block;
@@ -1142,7 +1156,7 @@
   display: block;
 }
 .chk-mark circle {
-  fill: var(--ink-3);
+  fill: var(--accent-line);
   transition: fill var(--dur-fast) var(--ease-out);
 }
 .chk-wrap[data-zoomed="true"] .chk-mark circle {

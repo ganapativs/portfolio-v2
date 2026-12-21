@@ -1,0 +1,111 @@
+import { ChukkiTour } from "@/components/mdx/chukki/ChukkiTour";
+import { HowChukkiWorks } from "@/components/mdx/chukki/HowChukkiWorks";
+
+If you keep a lot of Chrome windows open, macOS eventually turns them into a pile. You hit ``Command+` ``, guess which window holds the tab you wanted, or open Mission Control and squint at twenty tiny rectangles that all look like documentation pages.
+
+I wanted my Chrome windows spread out on one desk where I could see them at once, pan around, and drop into whichever one I needed. So I built [Chukki](https://ganapativs.github.io/chukki/), an open-source Mac app written in Swift that puts your live Chrome windows on one infinite canvas.
+
+<ChukkiTour />
+
+## Your existing Chrome, no setup migration
+
+The main rule from day one was leaving Chrome alone. I didn't want another browser, a fresh profile, or an afternoon moving passwords and extensions over.
+
+Chukki uses the Chrome you already have running. Your profiles, logins, cookies, and extensions stay where they are. By default there's no extension to install and Chukki never reads Chrome's data folder. Click into any window on the canvas and you can highlight text, scroll, type, and click links inside that real Chrome window.
+
+![Reading a Wikipedia page inside a live Chrome window on the Chukki canvas](/posts/chukki-chrome-windows-on-an-infinite-canvas/window.webp)
+
+It asks for two macOS permissions on first launch: Screen Recording for live window pictures and the equalizer, and Accessibility to move Chrome windows and pass your clicks and keys through. No account and no telemetry. The only network call is a daily GitHub check for updates, which you can turn off in `Settings > General`.
+
+## Why "Chukki"
+
+Chukki means dot in Kannada and Telugu. Tap with four fingers on a Mac trackpad and the window under your pointer zooms to fill the view. Tap four fingers again to pull back out and see all of them. The app icon is four dots, one for each fingertip.
+
+Most of the day I use these gestures and shortcuts:
+
+- Pinch to zoom and scroll to pan across the canvas.
+- Drag one window onto another to stack them together.
+- Pair two windows side by side with `Control Option D`, swap them with `Control Option X`, and drag the 6 pt center seam with haptics snapping at `50/50`, `65/35`, and `35/65`.
+
+![An open stack holding three live Chrome windows on the canvas](/posts/chukki-chrome-windows-on-an-infinite-canvas/stack.webp)
+
+![Split-View Pair Focus placing two live Chrome windows side by side with a center seam](/posts/chukki-chrome-windows-on-an-infinite-canvas/split-focus.webp)
+
+I kept the feature set small on purpose. A few conveniences earned their keep: Scenes to save and restore canvas layouts across Chrome restarts, a tab-scoped switcher (`Control Option K`), Zen Mode (`Control Option Z`) to fold the bottom chrome into one pill, and 12 light and dark themes.
+
+## How it works
+
+Chukki creates a hidden virtual display, moves your Chrome windows onto it through Accessibility, streams live window pictures onto the canvas with ScreenCaptureKit, and moves your real pointer into the tile while drawing its own cursor. When you quit, every window goes back where it came from.
+
+Click a stage below to step through the pipeline:
+
+<HowChukkiWorks />
+
+Capture, hot keys, share, undo, settings, haptics, and VoiceOver use standard macOS APIs. Four parts have no public macOS interface, so Chukki uses private calls there:
+
+- `CGVirtualDisplay` creates the hidden virtual screen.
+- Window numbers and the four-finger trackpad tap require private calls.
+- macOS 15.4 closed the system list of active media players to third-party apps, so media metadata, play, and stop use MediaRemote.
+- `NSCursor.currentSystem` is deprecated for reading the pointer shape over a tile; if macOS stops answering, Chukki logs it once.
+
+There's also an opt-in local extension bridge in Settings, off by default, that connects to a bundled MV3 companion over an owner-only POSIX Unix socket (`0600`) with zero network exposure.
+
+## Memory, CPU, and WindowServer safety
+
+Live browser windows use real memory and GPU time. These numbers come from one Apple silicon MacBook with a 120 Hz display:
+
+| Metric                            | Measured                                                      |
+| --------------------------------- | ------------------------------------------------------------- |
+| Chukki memory                     | 57 MB after launch with 6 windows, about 350 MB after a while |
+| Extra macOS memory (WindowServer) | About 0.6 to 1.8 GB, depending on how many windows stay live  |
+| Chukki CPU in light use           | About 6% of one core                                          |
+| CPU with a 60 fps YouTube video   | 26 to 33% of one core                                         |
+| Scrolling the canvas              | 120 fps with 12 windows, about 110 fps with 60                |
+
+That extra 0.6 to 1.8 GB doesn't show up under Chukki in Activity Monitor because it belongs to macOS's WindowServer process backing the hidden display. In `Settings > Canvas` you can choose how many windows stay live at once; the rest refresh every 15 to 60 seconds.
+
+Those measurements set four rules:
+
+- Never change a ScreenCaptureKit stream while the view moves. Each change stretched across 3 to 6 frames.
+- While panning or zooming, only update position, transform, and opacity on existing layers, and cull off-screen work for 100+ windows.
+- Let the display link sleep at rest. Anything that moves calls `wake()` when it starts.
+- Never call another process from the main thread on every pass.
+
+Removing a hidden display at the same time as another display change can stop macOS WindowServer, which closes every open app. Chukki keeps at least 2.6 seconds between any full-screen change, new display, or removed display. When you quit, your Chrome windows return home and the Dock icon disappears immediately, while the process stays alive for about 8 seconds in the background to remove displays one by one. Never force quit Chukki with `kill -9`.
+
+The test suite covers offscreen drawing (`tests/offscreen.sh`), player controls (`tests/players.sh`), screen tests with real clicks and keys (`tests/screen.sh`), and a 12-cycle quit test (`tests/quit-cycles.sh`) that compares `pgrep -x WindowServer` before and after to confirm WindowServer never restarted.
+
+## Browsers and limits
+
+Google Chrome with English menus is the primary, tested browser today. I plan to support other browsers properly later. For now, `Settings > Canvas > Browser engines` lets you opt into `Chromium+Safari` or `All` (which adds Firefox and Zen), though Accessibility behavior varies by browser version.
+
+A few other limits worth knowing before you install it:
+
+- You need macOS 14 or later.
+- Protected video such as Netflix shows black in a tile. Move the window out to your desktop to watch it.
+- Stage Manager turns off while Chukki runs because it pulls windows off the hidden display, and comes back when you quit.
+- About one fast zoom in four drops a frame.
+- Intel Macs get a build, though nobody has tested it on one.
+
+## Try it
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/ganapativs/chukki/main/install.sh | sh
+```
+
+You can also download `Chukki.dmg` from the [latest release](https://github.com/ganapativs/chukki/releases/latest) (`v1.3.0`) and drag the app to Applications. Because the app isn't notarized by Apple, macOS blocks the first launch: go to System Settings > Privacy & Security and click Open Anyway once. Updates are signed with the same certificate, so macOS keeps your two permissions intact.
+
+Building from source needs the Xcode 27 command line tools and zero external packages:
+
+```sh
+git clone https://github.com/ganapativs/chukki.git
+cd chukki
+scripts/build.sh
+open Chukki.app
+```
+
+- Site: [ganapativs.github.io/chukki](https://ganapativs.github.io/chukki/)
+- Source, MIT: [github.com/ganapativs/chukki](https://github.com/ganapativs/chukki)
+- Latest release: [github.com/ganapativs/chukki/releases/latest](https://github.com/ganapativs/chukki/releases/latest)
+
+If you run into trouble with your Chrome setup, open an issue on GitHub or tell me at [@ganapativs](https://x.com/ganapativs).

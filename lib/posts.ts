@@ -29,6 +29,30 @@ export type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "chukki-chrome-windows-on-an-infinite-canvas",
+    title: "Introducing Chukki: live Chrome windows on one infinite canvas",
+    date: "2026-12-21",
+    spoiler:
+      "A native Mac app in Swift that puts your existing Chrome windows on one canvas, with no migration and zero external packages.",
+    tag: "macos",
+    read: "6 min",
+    accent: "dustblue",
+    draft: false,
+    cover: "cover.webp",
+    coverAspect: "1520 / 994",
+    keywords: [
+      "Chukki",
+      "macOS window manager",
+      "infinite canvas",
+      "Google Chrome",
+      "Swift",
+      "ScreenCaptureKit",
+      "CGVirtualDisplay",
+      "four-finger tap",
+      "WindowServer",
+    ],
+  },
+  {
     slug: "microcharts-word-sized-charts",
     title: "Introducing microcharts: word-sized charts for React",
     date: "2026-07-25",

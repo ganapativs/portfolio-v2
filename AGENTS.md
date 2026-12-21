@@ -208,7 +208,7 @@ components/
                      ShortcutHelp — a gate whose only job is to next/dynamic the real sheet
                      in ShortcutHelpSheet.tsx. @base-ui/react/dialog is 25 kB gzipped, which
                      was 14% of every page's JS for a panel most readers never open.
-  mdx/               CanIUse, CodeBlock, Iframe, ZoomImage (+ mdx/microcharts/ demos)
+  mdx/               CanIUse, CodeBlock, Iframe, ZoomImage (+ mdx/microcharts/ and mdx/chukki/ demos)
   Analytics, WebVitals
 mdx-components.tsx   Required by @next/mdx — maps pre→CodeBlock, img→ZoomImage, external links
 react-spectrum.d.ts  Type shim for the ESM-file-path import. See the trap above.

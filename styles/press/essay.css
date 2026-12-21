@@ -681,6 +681,210 @@
   vertical-align: baseline;
 }
 
+/* ---- Chukki essay figures ------------------------------------------------ */
+
+.chk-tour {
+  margin: var(--s-5) 0 var(--s-6);
+}
+.chk-tour-frame {
+  border: 1px solid var(--rule);
+  background: var(--sunk);
+  overflow: hidden;
+  line-height: 0;
+}
+.chk-tour-frame video {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.chk-tour-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0 0;
+  font-family: var(--f-mono);
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: var(--ink-3);
+}
+.chk-tour-cap {
+  min-width: 0;
+}
+.chk-tour-btn {
+  flex: none;
+  padding: 4px 10px;
+  border: 1px solid var(--rule);
+  border-radius: var(--r-chip);
+  background: transparent;
+  color: var(--ink-2);
+  font-family: var(--f-mono);
+  font-size: 11px;
+  line-height: 1.2;
+  cursor: pointer;
+  transition:
+    border-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out),
+    background-color var(--dur-fast) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .chk-tour-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: var(--accent-soft);
+  }
+}
+.chk-tour-btn:focus-visible {
+  outline: 2px dashed var(--accent);
+  outline-offset: 2px;
+}
+.chk-tour-btn:active {
+  transform: scale(0.97);
+}
+
+.chk-flow {
+  margin: var(--s-5) 0 var(--s-6);
+  padding: 16px;
+  border: 1px solid var(--rule);
+  background: var(--raise);
+}
+.chk-flow-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 22px;
+}
+.chk-flow-cell {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  min-width: 0;
+}
+.chk-flow-step {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+.chk-flow-step:focus-visible {
+  outline: 2px dashed var(--accent);
+  outline-offset: 2px;
+  border-radius: var(--r-chip);
+}
+.chk-flow-face {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  height: 100%;
+  padding: 10px 10px 12px;
+  border: 1px solid var(--rule);
+  background: var(--sunk);
+  transition:
+    border-color var(--dur-fast) var(--ease-out),
+    background-color var(--dur-fast) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .chk-flow-step:hover .chk-flow-face {
+    border-color: var(--accent);
+  }
+}
+.chk-flow-step[data-on="true"] .chk-flow-face {
+  border-color: var(--accent);
+  background: color-mix(in oklab, var(--raise) 90%, var(--accent));
+}
+.chk-flow-step:active .chk-flow-face {
+  transform: scale(0.98);
+}
+.chk-flow-num {
+  font-family: var(--f-mono);
+  font-size: 10px;
+  line-height: 1;
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+}
+.chk-flow-step[data-on="true"] .chk-flow-num {
+  color: var(--accent);
+}
+.chk-flow-ico {
+  display: block;
+  width: 36px;
+  height: 24px;
+  fill: none;
+  stroke: var(--ink-2);
+  stroke-width: 1.2;
+  transition: stroke var(--dur-fast) var(--ease-out);
+}
+.chk-flow-acc {
+  stroke: var(--accent);
+}
+.chk-flow-wash {
+  fill: var(--accent-soft);
+  stroke: none;
+}
+.chk-flow-dot {
+  fill: var(--accent);
+  stroke: none;
+}
+.chk-flow-step[data-on="true"] .chk-flow-ico {
+  stroke: var(--accent);
+}
+.chk-flow-title {
+  font-family: var(--f-sans);
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--ink);
+}
+.chk-flow-api {
+  font-family: var(--f-mono);
+  font-size: 10px;
+  line-height: 1.25;
+  color: var(--ink-3);
+  overflow-wrap: anywhere;
+}
+.chk-flow-arr {
+  position: absolute;
+  right: -19px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--rule-2);
+  pointer-events: none;
+}
+.chk-flow-note {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--rule-3);
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+@media (max-width: 640px) {
+  .chk-flow {
+    padding: 12px;
+  }
+  .chk-flow-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .chk-flow-arr {
+    display: none;
+  }
+  .chk-tour-bar {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .chk-tour-btn:active,
+  .chk-flow-step:active .chk-flow-face {
+    transform: none;
+  }
+}
+
 /* ---- Read next ----------------------------------------------------------- */
 
 .readnext {

@@ -84,5 +84,23 @@ export function StatNumber({ initial, stat }: { initial: number; stat: "total" |
 export function StarSuffix({ initial, repo }: { initial: number; repo: string }) {
   const live = useLiveCounts();
   const n = live?.byRepo[repo] ?? initial;
-  return n >= STAR_FLOOR ? <> · {n.toLocaleString("en-US")}★</> : null;
+  return n >= STAR_FLOOR ? (
+    <>
+      <span aria-hidden="true"> · </span>
+      <span className="cv-stars">
+        <span>{n.toLocaleString("en-US")}</span>
+        <svg
+          className="cv-star"
+          width="10"
+          height="10"
+          viewBox="0 0 12 12"
+          fill="currentColor"
+          aria-hidden="true"
+        >
+          <path d="M6 0.8 7.55 4.1 11.2 4.55 8.5 7.05 9.2 10.65 6 8.85 2.8 10.65 3.5 7.05 0.8 4.55 4.45 4.1Z" />
+        </svg>
+        <span className="sr-only"> GitHub stars</span>
+      </span>
+    </>
+  ) : null;
 }

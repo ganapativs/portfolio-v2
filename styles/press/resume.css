@@ -189,6 +189,21 @@
 .cv-item-name a:hover {
   color: var(--accent-ink);
 }
+/* Inline SVG star replaces fallback Unicode ★ so vertical alignment matches IBM Plex Mono digits at screen and print sizes. */
+.cv-stars {
+  display: inline-flex;
+  align-items: baseline;
+  white-space: nowrap;
+}
+.cv-star {
+  width: 0.72em;
+  height: 0.72em;
+  margin-inline-start: 3px;
+  align-self: center;
+  transform: translateY(-0.07em);
+  flex: none;
+  opacity: 0.82;
+}
 .cv-item-note {
   margin-top: 2px;
   font-size: 15px;

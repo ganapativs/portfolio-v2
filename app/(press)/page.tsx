@@ -194,7 +194,14 @@ export default async function HomePage() {
               data-analytics="cta:project.chukki-github"
             >
               github
-            </a>
+            </a>{" "}
+            ·{" "}
+            <Link
+              href="/blog/chukki-chrome-windows-on-an-infinite-canvas"
+              data-analytics="nav:home.chukki-post"
+            >
+              the post
+            </Link>
           </p>
           <ChukkiFigure fig="fig. 3 · infinite canvas" body={CHUKKI.body} />
         </article>
