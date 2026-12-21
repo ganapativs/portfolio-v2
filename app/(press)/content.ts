@@ -238,7 +238,7 @@ export const CHART: readonly { x: number; y: number; story: string; promotion?: 
 export const ASSISTANT = {
   href: "https://w.tracxn.com/tracxn-ai-assistant",
   meta: "2026 · at Tracxn · shipping",
-  body: "Tracxn is a private-market data platform. Millions of companies, investors, funding rounds and cap tables, across fifty countries. The assistant answers questions over all of it.",
+  body: "Tracxn is a private-market data platform. Millions of companies, investors, funding rounds and cap tables, across fifty countries. The assistant searches it and the web, reads images and documents, and generates PDF, Excel, presentation and CSV files.",
 } as const;
 
 export const MICROCHARTS = {
