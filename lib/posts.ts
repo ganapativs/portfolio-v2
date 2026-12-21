@@ -39,7 +39,7 @@ export const posts: Post[] = [
     accent: "dustblue",
     draft: false,
     cover: "cover.webp",
-    coverAspect: "1520 / 994",
+    coverAspect: "2 / 1",
     keywords: [
       "Chukki",
       "macOS window manager",
