@@ -9,7 +9,7 @@ import { useCoarsePointer } from "./useCoarsePointer";
  *
  * Five tiles on a coordinate field, each one part of how the app works. Clicking
  * or tapping a tile zooms the canvas onto it (2×) the way a four-finger tap
- * zooms into a Chrome window in Chukki; clicking it again, pressing Escape, or
+ * zooms into a browser window in Chukki; clicking it again, pressing Escape, or
  * clicking empty canvas zooms back out.
  *
  * Every tile is a real button so keyboard users tab through all five, press
@@ -39,7 +39,7 @@ const TILES: readonly Tile[] = [
     id: "hidden",
     label: "hidden display",
     tag: "CGVirtualDisplay",
-    note: "Chukki creates an invisible virtual display and moves your Chrome windows onto it. Chrome treats it as a real screen and keeps drawing them.",
+    note: "Chukki creates one shared invisible virtual display and moves your open browser windows onto it. Each browser treats it as a real screen and keeps drawing.",
     x: 3,
     y: 10,
     w: 30,
@@ -57,7 +57,7 @@ const TILES: readonly Tile[] = [
     id: "capture",
     label: "live capture",
     tag: "120 fps",
-    note: "ScreenCaptureKit streams live frames of every window onto the canvas. Scrolling holds 120 fps with 12 windows, and off-screen tiles pause to save CPU.",
+    note: "ScreenCaptureKit streams live frames of every window onto the canvas. Under load, Chukki slows background tiles before the one you are in, and off-screen tiles pause to save CPU.",
     x: 36,
     y: 8,
     w: 29,
@@ -93,7 +93,7 @@ const TILES: readonly Tile[] = [
     id: "input",
     label: "direct input",
     tag: "Accessibility",
-    note: "Enter a tile and your pointer jumps to the same spot in the real Chrome window. Hover, clicks, scroll and keys stay with Chrome itself.",
+    note: "Enter a tile and your pointer jumps to the same spot in whichever browser owns that window. Hover, clicks, scroll and keys stay with Chrome, Safari, Firefox, Brave, Edge or Dia.",
     x: 11,
     y: 53,
     w: 37,
@@ -111,7 +111,7 @@ const TILES: readonly Tile[] = [
     id: "split",
     label: "split focus",
     tag: "35 · 50 · 65",
-    note: "Pair two windows side by side with a snapping center seam, save layouts as Scenes, or stack tiles together. On quit, every window returns to your desktop.",
+    note: "Drag one window onto another to stack or swap them, pair two side by side with a snapping center seam, or save layouts as Scenes. On quit, every window returns to your desktop.",
     x: 52,
     y: 52,
     w: 40,

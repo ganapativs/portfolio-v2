@@ -95,7 +95,7 @@ export default async function HomePage() {
           <p>
             Right now that code is a customer-facing <span className="accent">AI assistant</span>{" "}
             over private-market data. On my own time,{" "}
-            <span className="accent">106 word-sized chart types</span> and a Mac canvas for Chrome
+            <span className="accent">106 word-sized chart types</span> and a Mac canvas for browser
             windows.
           </p>
           <p className="intro-ask">
@@ -197,7 +197,7 @@ export default async function HomePage() {
             </a>{" "}
             ·{" "}
             <Link
-              href="/blog/chukki-chrome-windows-on-an-infinite-canvas"
+              href="/blog/chukki-browser-windows-on-an-infinite-canvas"
               data-analytics="nav:home.chukki-post"
             >
               the post

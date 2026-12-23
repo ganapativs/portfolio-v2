@@ -1,0 +1,120 @@
+import { ChukkiTour } from "@/components/mdx/chukki/ChukkiTour";
+import { HowChukkiWorks } from "@/components/mdx/chukki/HowChukkiWorks";
+
+If you keep browser windows open across several apps, macOS turns them into a pile. `Command+Tab` grabs the wrong window, and Mission Control shrinks twenty rectangles until every docs page looks the same.
+
+I wanted my browser windows laid out on one desk where I could see them at once, pan around, and drop into whichever one I needed. So I built [Chukki](https://ganapativs.github.io/chukki/), an open-source native Mac app written in Swift that puts live windows from Chrome, Safari, Safari Technology Preview, Firefox, Brave, Microsoft Edge, and Dia on one infinite canvas.
+
+<ChukkiTour />
+
+## Your existing browsers, untouched
+
+The main rule from day one was leaving your browsers alone. I did not want a bundled browser, a fresh profile, or an afternoon moving passwords and extensions over.
+
+Chukki works directly with the browsers you already have installed and open: Google Chrome, Safari, Safari Technology Preview, Firefox, Brave, Microsoft Edge, and Dia. Your profiles, logins, bookmarks, cookies, and extensions stay where they are. By default there is no extension to install, and Chukki never reads browser files. Click into any tile on the canvas to highlight text, scroll, type, and follow links inside that real browser window.
+
+![The floating multi-browser launcher showing Chrome, Safari, Safari Technology Preview, Firefox, Brave, Edge, and Dia over live windows](/posts/chukki-browser-windows-on-an-infinite-canvas/launcher.webp)
+
+A floating `+` launcher (`Command+N` or the toolbar button) opens new windows, profiles, web apps, and private windows across every supported browser without leaving the canvas. In `Settings > Canvas > Installed browsers`, you can toggle each browser on or off, and Chukki rescues any staged windows back to your desktop if you turn one off. Accessibility matching runs by role and action rather than English menu text alone, so it holds across macOS locales.
+
+Chukki asks for two macOS permissions on first launch: Screen Recording for live window pictures and browser audio, and Accessibility to move windows and forward clicks and keys. There is no account and no telemetry. The only network call is a daily GitHub check for updates, which you can turn off in `Settings > General`.
+
+## Why "Chukki"
+
+Chukki means dot in Kannada and Telugu. Tap four fingers on a Mac trackpad and the window under your pointer zooms to fill the view. Tap four fingers again to pull back out and see all of them. The app icon is four dots, one for each fingertip.
+
+Most of the day I rely on a handful of gestures and shortcuts:
+
+- Pinch to zoom and scroll to pan across the canvas.
+- Drag one window onto another's left half to **stack** them, or onto its right half to **swap** their places and sizes. Hold `Command` if you want it to rest on top instead.
+- Press `Control Option D` to put two windows side by side in Split-View Pair Focus, `Control Option X` to swap them, and drag the 6 pt center seam with haptic snaps at `50/50`, `65/35`, and `35/65`.
+
+![An open stack holding live Firefox, Brave, and Microsoft Edge windows on the canvas](/posts/chukki-browser-windows-on-an-infinite-canvas/stack.webp)
+
+![Split-View Pair Focus placing an OpenStreetMap window in Chrome beside a Hampi Wikipedia window in Safari Private with a 50/50 seam](/posts/chukki-browser-windows-on-an-infinite-canvas/split-focus.webp)
+
+## Small conveniences that earned their keep
+
+I try to keep the feature set calm on purpose. A few extras proved useful every day:
+
+- **Tab-scoped switcher (`Control Option K`):** filter between `All`, `Windows`, and `Tabs` to jump straight into a single tab across Chromium, WebKit, and Gecko browsers.
+- **Scenes (`Control Option J`):** save and restore named layouts, stacks, colours, and Always-Live pins. Fingerprint matching survives browser restarts when window IDs reset.
+- **Zen Mode (`Control Option Z`):** fold the toolbar, map, and playing bar into one quiet capsule over your live windows.
+- **Always-Live pins and Split Lock (`Control Option L`):** pin a dashboard or video so it stays live while you work elsewhere, and lock pan, zoom, or arrange independently while keeping four-finger tap active.
+- **Optional Smart Rules:** opt-in rules to group windows by media, domain, or profile colour.
+- **Playing bar and worlds:** CoreAudio detects playing audio per process across browsers, Music, and Spotify with Retina covers and an equalizer. Behind your windows sit built-in worlds, your Mac's desktop wallpaper, or your own background images.
+
+![Zen Mode folding the chrome away over live windows from Chrome, Firefox, Brave, and Safari Private](/posts/chukki-browser-windows-on-an-infinite-canvas/zen.webp)
+
+## How it works
+
+Chukki creates one hidden virtual display, moves your open browser windows onto it through Accessibility, streams live window pictures onto the canvas with ScreenCaptureKit, and moves your real pointer into the tile while drawing its own cursor. When you quit, every window returns where it came from.
+
+Click a step below to walk through the pipeline:
+
+<HowChukkiWorks />
+
+Capture, hot keys, share, undo, settings, haptics, and VoiceOver use standard macOS APIs. Four parts have no public macOS interface, so Chukki handles them directly:
+
+- `CGVirtualDisplay` creates the hidden virtual screen.
+- Window numbers and the four-finger trackpad tap require private calls.
+- macOS 15.4 closed the system list of active media players to third-party apps, so Chukki pairs CoreAudio per-process audio detection with Accessibility media controls.
+- `NSCursor.currentSystem` is deprecated for reading the pointer shape over a tile; if macOS stops answering, Chukki logs it once.
+
+An optional MV3 companion bridge lives in `Settings` and stays off by default. When enabled, it connects over an owner-only Unix socket (`0600`) with zero network exposure.
+
+## Speed, memory, and WindowServer safety
+
+Live browser windows take real memory and GPU time. These numbers come from one Apple silicon MacBook with a 120 Hz display:
+
+| What                                        | Measured                                                        |
+| ------------------------------------------- | --------------------------------------------------------------- |
+| Launch until the hidden display is ready    | About 5 seconds (saved tile pictures appear right away)         |
+| Quit                                        | Off your screen in under a second, about 6 s cleanup in back    |
+| First full-screen video                     | About 3 seconds to open                                         |
+| Swipes between desktops                     | About 2% late frames (down from over 5% with multiple displays) |
+| Lid wake (MacBooks with a lid angle sensor) | Live again in about 3 seconds                                   |
+
+The hidden display's memory belongs to macOS's `WindowServer` process, so it will not appear next to Chukki in Activity Monitor. In `Settings > Canvas`, you choose how many windows stay live at once; the rest refresh every 15 to 60 seconds.
+
+Several rules came straight out of those measurements:
+
+- All live windows share **one** hidden display. Removing extra virtual displays cut late frames on Space swipes from over 5% down to about 2%.
+- Never change a ScreenCaptureKit stream while the view moves. While panning or zooming, Chukki updates only position, transform, and opacity on existing layers.
+- Tile frame comparison uses a 64-band digest (512 bytes per tile, averaging `0.78 ms`) instead of retaining a second `IOSurface`, and heavy load slows background windows before the one you are using.
+- On MacBooks with a lid angle sensor, Chukki removes the hidden display while the lid closes. Left behind a shut lid, macOS promotes it to the main display and hung WindowServer in 3 of 22 lid closes; removing it early fixed the hang.
+- Display changes stay at least 2.6 seconds apart. When you quit, your windows return right away and the background process finishes removing displays safely. Let it finish rather than force quitting with `kill -9`.
+
+The test suite covers offscreen drawing (`tests/offscreen.sh`), player controls (`tests/players.sh`), screen tests with real clicks and keys (`tests/screen.sh`), and repeated quit cycles (`tests/quit-cycles.sh`) checking `pgrep -x WindowServer` before and after.
+
+## Tradeoffs worth knowing
+
+- You need macOS 14 or later. Intel Macs get a build, though nobody has tested it on one.
+- Protected video (FairPlay and Widevine, such as Netflix) can render black on the hidden display. Chukki shows a one-click Rescue toast to move the window back to your desktop, or you can turn on auto-rescue in `Settings > Canvas > Smart rules`.
+- Stage Manager turns off while Chukki runs because it pulls windows off the hidden display, and comes back when you quit.
+- Locked Safari Private Browsing windows hand focus back for the macOS Touch ID or password prompt, then return once unlocked.
+- Tab indexing works across Chromium, WebKit, and Gecko browsers, though deep Accessibility tab trees still vary by browser release.
+- While a video plays full screen, the other windows on the canvas pause.
+
+## Try it
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/ganapativs/chukki/main/install.sh | sh
+```
+
+You can also download `Chukki.dmg` from the [latest release](https://github.com/ganapativs/chukki/releases/latest) and drag the app to Applications. Because it is not notarized by Apple, macOS blocks the first launch: go to System Settings > Privacy & Security and click Open Anyway once. Updates are signed with the same certificate, so macOS keeps your two permissions intact.
+
+To build from source, you need the Xcode command line tools and zero external packages:
+
+```sh
+git clone https://github.com/ganapativs/chukki.git
+cd chukki
+scripts/build.sh
+open Chukki.app
+```
+
+- Site: [ganapativs.github.io/chukki](https://ganapativs.github.io/chukki/)
+- Source, MIT: [github.com/ganapativs/chukki](https://github.com/ganapativs/chukki)
+- Latest release: [github.com/ganapativs/chukki/releases/latest](https://github.com/ganapativs/chukki/releases/latest)
+
+If something behaves strangely with your browser setup, open an issue on GitHub or tell me at [@ganapativs](https://x.com/ganapativs).

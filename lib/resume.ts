@@ -237,7 +237,7 @@ export const flagships: Flagship[] = [
     lang: "Swift",
     license: "MIT",
     blurb:
-      "Native Mac app putting live Chrome windows on one infinite canvas. Swift and ScreenCaptureKit.",
+      "Native Mac app putting live Chrome, Safari, Firefox, Brave, Edge and Dia windows on one infinite canvas. Swift and ScreenCaptureKit.",
   },
   {
     name: "bttn.css",
@@ -470,4 +470,4 @@ export const speaking: Talk[] = [
  * on every deploy teaches crawlers to ignore it; the same argument applies to
  * a line a reader can see. Edit this when the content changes.
  */
-export const lastUpdatedISO = "2026-12-21";
+export const lastUpdatedISO = "2026-12-23";

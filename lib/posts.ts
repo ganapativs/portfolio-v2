@@ -29,11 +29,11 @@ export type Post = {
 
 export const posts: Post[] = [
   {
-    slug: "chukki-chrome-windows-on-an-infinite-canvas",
-    title: "Introducing Chukki: live Chrome windows on one infinite canvas",
-    date: "2026-12-21",
+    slug: "chukki-browser-windows-on-an-infinite-canvas",
+    title: "Introducing Chukki: live browser windows on one infinite canvas",
+    date: "2026-12-23",
     spoiler:
-      "A native Mac app in Swift that puts your existing Chrome windows on one canvas, with no migration and zero external packages.",
+      "A native Mac app in Swift that puts your live Chrome, Safari, Firefox, Brave, Edge and Dia windows on one canvas, with no migration and zero external packages.",
     tag: "macos",
     read: "6 min",
     accent: "dustblue",
@@ -45,6 +45,11 @@ export const posts: Post[] = [
       "macOS window manager",
       "infinite canvas",
       "Google Chrome",
+      "Safari",
+      "Firefox",
+      "Brave",
+      "Microsoft Edge",
+      "Dia",
       "Swift",
       "ScreenCaptureKit",
       "CGVirtualDisplay",

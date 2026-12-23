@@ -117,11 +117,11 @@ const POST_ABOUT: Record<string, JsonLdObject> = {
     license: "https://opensource.org/license/mit/",
     author: PERSON_REF,
   },
-  "chukki-chrome-windows-on-an-infinite-canvas": {
+  "chukki-browser-windows-on-an-infinite-canvas": {
     "@type": "SoftwareSourceCode",
     name: "chukki",
     description:
-      "All your Chrome windows, live, on one infinite canvas. A native Mac app written in Swift with zero external packages.",
+      "All your browser windows (Chrome, Safari, Firefox, Brave, Edge and Dia), live, on one infinite canvas. A native Mac app written in Swift with zero external packages.",
     codeRepository: "https://github.com/ganapativs/chukki",
     programmingLanguage: "Swift",
     runtimePlatform: "macOS",

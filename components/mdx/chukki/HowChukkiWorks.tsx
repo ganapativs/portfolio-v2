@@ -16,7 +16,7 @@ const STEPS: readonly {
     num: "01",
     title: "Hidden display",
     api: "CGVirtualDisplay",
-    note: "Chukki creates a virtual screen you cannot see and moves your real Chrome windows onto it. Chrome keeps drawing each window at full rate because it thinks the display is physical.",
+    note: "Chukki creates one shared virtual screen you cannot see and moves your open browser windows onto it. Each browser keeps drawing at full rate because it thinks the display is physical.",
   },
   {
     id: "capture",
@@ -30,14 +30,14 @@ const STEPS: readonly {
     num: "03",
     title: "Pointer handoff",
     api: "Accessibility",
-    note: "When you go into a tile, your real pointer moves to the same spot in the real Chrome window. Hover, clicks, scrolling, and typing all stay with Chrome itself while Chukki draws its own cursor.",
+    note: "When you go into a tile, your real pointer moves to the same spot in whichever browser owns that window. Hover, clicks, scrolling and typing stay with the browser while Chukki draws its own cursor.",
   },
   {
     id: "exit",
     num: "04",
     title: "Clean exit",
-    api: "Quit · 2.6 s spacing",
-    note: "When you quit, every window goes back where it came from. Chukki stays alive in the background for about 8 seconds to remove its virtual displays one at a time, spaced at least 2.6 seconds apart, so macOS WindowServer stays stable.",
+    api: "Quit · lid safe",
+    note: "When you quit, every window goes back where it came from in under a second. Chukki finishes removing its hidden display about 6 seconds later in the background, and removes it early before a laptop lid closes so WindowServer stays stable.",
   },
 ];
 

@@ -3,10 +3,10 @@ import { useEffect, useRef, useState } from "react";
 import { useFX } from "@/components/providers/FXProvider";
 import { useReducedMotion } from "@/components/schematic/useReducedMotion";
 
-const POSTER = "/posts/chukki-chrome-windows-on-an-infinite-canvas/tour-poster.webp";
-const VIDEO = "/posts/chukki-chrome-windows-on-an-infinite-canvas/tour.mp4";
+const POSTER = "/posts/chukki-browser-windows-on-an-infinite-canvas/tour-poster.webp";
+const VIDEO = "/posts/chukki-browser-windows-on-an-infinite-canvas/tour.mp4";
 
-export function ChukkiTour({ width = 1200, height = 814 }: { width?: number; height?: number }) {
+export function ChukkiTour({ width = 1200, height = 752 }: { width?: number; height?: number }) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const reduced = useReducedMotion();
   const fx = useFX();
@@ -65,14 +65,15 @@ export function ChukkiTour({ width = 1200, height = 814 }: { width?: number; hei
           loop
           playsInline
           preload="metadata"
-          aria-label="Four-finger tap zooms into a Chrome window on Chukki's canvas, then moves, resizes, and stacks windows"
+          aria-label="Four-finger tap zooms into a browser window on Chukki's canvas, then moves, resizes, stacks and swaps windows, opens the launcher, and changes the world behind them"
           onPlay={() => setPlaying(true)}
           onPause={() => setPlaying(false)}
         />
       </div>
       <figcaption className="chk-tour-bar">
         <span className="chk-tour-cap">
-          Four-finger tap into a window, then move, resize, and stack on the canvas.
+          Live Chrome, Safari, Firefox, Brave and Edge windows: zoom, stack, swap, launcher and
+          worlds.
         </span>
         <button
           type="button"
