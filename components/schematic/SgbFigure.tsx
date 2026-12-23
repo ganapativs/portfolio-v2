@@ -5,7 +5,7 @@ import { useFX } from "@/components/providers/FXProvider";
 import { useCoarsePointer } from "./useCoarsePointer";
 
 /**
- * Fig. 4 — sgb, in general arrangement.
+ * Fig. 5 — sgb, in general arrangement.
  *
  * A drawing of the real interface rather than a screenshot of it, and rather
  * than a chart of invented numbers. The site is a grid of every live Sovereign

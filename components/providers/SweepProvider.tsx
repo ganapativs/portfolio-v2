@@ -1,7 +1,6 @@
 "use client";
 import { GlimmProvider } from "glimm/react";
 import { setSweepController, sweepShader } from "@/lib/sweep";
-import { houseEase } from "@/components/schematic/useReducedMotion";
 
 /**
  * The sweep that carries a palette change.
@@ -12,7 +11,7 @@ import { houseEase } from "@/components/schematic/useReducedMotion";
  * ~5% — a real wave — with swell 0 (no white ridge) and a clamped palette
  * so a six-ink theme chain cannot overshoot into white on the wake.
  *
- *   `sweepMs 900` / `outroMs 420` / `midpoint 0.45` / `easing houseEase`
+ *   `sweepMs 760` / `outroMs 60` / `midpoint 0.48` / `easing "linear"`
  *   Ink only. A paper flip is the iris in lib/vt.ts — a band from the left
  *   is what made the theme switch flicker.
  *
@@ -24,10 +23,10 @@ export function SweepProvider({ children }: { children: React.ReactNode }) {
     <GlimmProvider
       onController={setSweepController}
       shaderFactory={sweepShader}
-      sweepMs={900}
-      outroMs={420}
-      midpoint={0.45}
-      easing={houseEase}
+      sweepMs={760}
+      outroMs={60}
+      midpoint={0.48}
+      easing="linear"
       direction="ltr"
       bandTight={13}
       waveAmount={1}

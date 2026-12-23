@@ -40,6 +40,7 @@ export const metadata: Metadata = {
     "MCP",
     "LLM",
     "microcharts",
+    "chukki",
     "dataviz",
     "open source",
   ],

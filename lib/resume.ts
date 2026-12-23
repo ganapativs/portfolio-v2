@@ -56,10 +56,10 @@ export type SkillGroup = { label: string; items: string[]; strong?: string[] };
 export const CAREER_YEARS = 13;
 
 /**
- * The public work, counted against the GitHub and npm APIs on 2026-08-31.
+ * The public work, counted against the GitHub and npm APIs on 2026-12-21.
  *
- *   194 public repositories on the account, of which 38 are original and the
- *   remaining 156 are forks of record. 2,650 stars across the originals. 16
+ *   195 public repositories on the account, of which 39 are original and the
+ *   remaining 156 are forks of record. 2,706 stars across the originals. 16
  *   packages published to npm.
  *
  * These replace a set of numbers that had drifted: the site claimed 55 repos
@@ -73,10 +73,10 @@ export const CAREER_YEARS = 13;
  *   registry.npmjs.org/-/v1/search?text=maintainer:ganapativs
  */
 export const PUBLIC_WORK = {
-  repos: 38,
+  repos: 39,
   /** Everything on the account, forks of record included. */
-  reposIncludingForks: 194,
-  stars: 2650,
+  reposIncludingForks: 195,
+  stars: 2706,
   npm: 16,
 } as const;
 
@@ -145,9 +145,9 @@ export const roles: Role[] = [
     start: "Sep 2023",
     end: "Present",
     bullets: [
-      "Architect of the company's customer-facing AI assistant and a knowledge base of specs, docs, search and more: intent-based routing across multiple model providers, a tool and skills layer, document export, versioned prompts behind an evaluation harness, and audit-grade logging. Shipped and hardened since, while running the broader engineering queue.",
+      "Architect of the company's customer-facing AI assistant and a knowledge base of specs, docs, search and more: web search, generating PDF, Excel, presentation and CSV files, reading images and all of those formats, intent-based routing across multiple model providers optimised for speed and cost with high accuracy and quality, a tools and skills layer, versioned prompts behind an evaluation harness, and audit-grade logging. Shipped and hardened since, while running the broader engineering queue.",
       "Architected the MCP server surface and shipped its first version: read-only connectors behind OAuth, so AI coding clients reach the API without a pasted key; now co-owned with the team.",
-      "Authored @microcharts/react outside the day job. 106 word-sized React chart types, zero dependencies, ~1-7 kB gzip each, accessible and server-component safe; design, code, docs and release, solo.",
+      "Built Chukki and @microcharts/react on my own time. Chukki is a native Swift Mac app putting live windows from Chrome, Safari, Firefox, Brave, Edge and Dia on one infinite canvas. microcharts ships 106 zero-dependency React chart types at 1-7 kB gzip.",
       "Cross-stack performance program (native browser image loading with DPR-aware URLs, compression on portal assets, render profiling, a framework-level scroll / re-render / CSS pass) and both PDF surfaces: the viewer rewrite in the internal component library, consumed by every product surface that displays a document, and the hardened server-side report pipeline.",
     ],
   },
@@ -220,8 +220,18 @@ export const roles: Role[] = [
 
 export const flagships: Flagship[] = [
   {
+    name: "chukki",
+    stars: 0,
+    year: "2026",
+    repo: "https://github.com/ganapativs/chukki",
+    lang: "Swift",
+    license: "MIT",
+    blurb:
+      "Native Swift Mac app putting live windows from Chrome, Safari, Firefox, Brave, Edge and Dia on one infinite canvas.",
+  },
+  {
     name: "@microcharts/react",
-    stars: 153,
+    stars: 209,
     year: "2026",
     repo: "https://github.com/ganapativs/microcharts",
     lang: "TypeScript",
@@ -231,7 +241,7 @@ export const flagships: Flagship[] = [
   },
   {
     name: "bttn.css",
-    stars: 2050,
+    stars: 2049,
     year: "2016",
     repo: "https://github.com/ganapativs/bttn.css",
     lang: "CSS",
@@ -240,7 +250,7 @@ export const flagships: Flagship[] = [
   },
   {
     name: "react-spectrum",
-    stars: 318,
+    stars: 319,
     year: "2019",
     repo: "https://github.com/ganapativs/react-spectrum",
     lang: "TypeScript",
@@ -358,7 +368,7 @@ export const skills: SkillGroup[] = [
   {
     label: "Languages",
     strong: ["TypeScript", "JavaScript", "CSS"],
-    items: ["TypeScript", "JavaScript", "CSS", "HTML", "Python"],
+    items: ["TypeScript", "JavaScript", "CSS", "HTML", "Swift", "Python"],
   },
   {
     label: "Frameworks & UI",
@@ -460,4 +470,4 @@ export const speaking: Talk[] = [
  * on every deploy teaches crawlers to ignore it; the same argument applies to
  * a line a reader can see. Edit this when the content changes.
  */
-export const lastUpdatedISO = "2026-09-08";
+export const lastUpdatedISO = "2026-12-23";

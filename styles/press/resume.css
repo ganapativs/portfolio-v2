@@ -1,6 +1,6 @@
 /* 9 — RESUME ---------------------------------------------------------------
    A document, not a page: two columns, tight leading, and a print pass that
-   lands it on one or two sheets with 16mm margins. */
+   lands it on one or two sheets with 13mm/15mm margins. */
 
 /* Same reasoning as the essay: a CV is a document, and it sits on the board
    rather than being printed through it. */
@@ -189,6 +189,21 @@
 .cv-item-name a:hover {
   color: var(--accent-ink);
 }
+/* Inline SVG star replaces fallback Unicode ★ so vertical alignment matches IBM Plex Mono digits at screen and print sizes. */
+.cv-stars {
+  display: inline-flex;
+  align-items: baseline;
+  white-space: nowrap;
+}
+.cv-star {
+  width: 0.72em;
+  height: 0.72em;
+  margin-inline-start: 3px;
+  align-self: center;
+  transform: translateY(-0.07em);
+  flex: none;
+  opacity: 0.82;
+}
 .cv-item-note {
   margin-top: 2px;
   font-size: 15px;
@@ -279,7 +294,7 @@
 /* 10 — PRINT ---------------------------------------------------------------- */
 
 @page {
-  margin: 16mm;
+  margin: 13mm 15mm;
 }
 
 @media print {
@@ -398,13 +413,13 @@
     margin-top: 12px;
   }
   .cv-h2 {
-    margin-bottom: 7px;
-    padding-bottom: 4px;
+    margin-bottom: 5px;
+    padding-bottom: 3px;
     font-size: 8.5pt;
   }
   .cv-h2 + .cv-h2,
   .cv-block + .cv-h2 {
-    margin-top: 7px;
+    margin-top: 6px;
   }
   .cv-org {
     font-size: 10.5pt;
@@ -447,23 +462,23 @@
      from spilling onto a third page to two with room to spare. */
   .cv-job li {
     margin-top: 1px;
-    font-size: 9.5pt;
-    line-height: 1.32;
+    font-size: 9.2pt;
+    line-height: 1.28;
     max-width: none;
   }
   .cv-list {
-    gap: 4px;
+    gap: 3px;
   }
   .cv-item-name {
     font-size: 9.5pt;
   }
   .cv-item-note,
   .cv-skill-items {
-    font-size: 9.5pt;
-    line-height: 1.38;
+    font-size: 9pt;
+    line-height: 1.32;
   }
   .cv-skills {
-    gap: 4px;
+    gap: 3px;
   }
   .cv-skill-label {
     font-size: 8.5pt;

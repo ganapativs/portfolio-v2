@@ -80,7 +80,7 @@ Mechanical values stay authoritative in `AGENTS.md` and `styles/press/tokens.css
 
 **Creative North Star: "The Schematic"**
 
-A living engineering drawing. One sheet, with registration ticks at the corners, a measuring edge down the left, a title block at the foot, and six figures on it. Nothing is styled to look technical. Things are actually drawn. Depth is line weight, never shadow. Corners are square on anything that is drawing geometry. Color marks what is live, what is an action, and what carries meaning.
+A living engineering drawing. One sheet, with registration ticks at the corners, a measuring edge down the left, a title block at the foot, and eight figures on it. Nothing is styled to look technical. Things are actually drawn. Depth is line weight, never shadow. Corners are square on anything that is drawing geometry. Color marks what is live, what is an action, and what carries meaning.
 
 The previous design was a warm, hand-made press sheet. This one is cooler and more exact.
 

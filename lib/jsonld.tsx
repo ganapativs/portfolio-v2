@@ -117,6 +117,18 @@ const POST_ABOUT: Record<string, JsonLdObject> = {
     license: "https://opensource.org/license/mit/",
     author: PERSON_REF,
   },
+  "chukki-browser-windows-on-an-infinite-canvas": {
+    "@type": "SoftwareSourceCode",
+    name: "chukki",
+    description:
+      "All your browser windows (Chrome, Safari, Firefox, Brave, Edge and Dia), live, on one infinite canvas. A native Mac app written in Swift with zero external packages.",
+    codeRepository: "https://github.com/ganapativs/chukki",
+    programmingLanguage: "Swift",
+    runtimePlatform: "macOS",
+    url: "https://ganapativs.github.io/chukki/",
+    license: "https://opensource.org/license/mit/",
+    author: PERSON_REF,
+  },
 };
 
 /** "10 min" → "PT10M". Anything unparseable is left out rather than guessed. */
@@ -175,7 +187,7 @@ export function projectsSchema() {
     "@type": "ItemList",
     name: "Open-source work by Ganapati V S",
     description:
-      "Public repositories by Ganapati V S, from a CSS button library in 2016 to microcharts in 2026.",
+      "Public repositories by Ganapati V S, from a CSS button library in 2016 to chukki and microcharts in 2026.",
     numberOfItems: flagships.length,
     itemListElement: flagships.map((f, i) => ({
       "@type": "ListItem",

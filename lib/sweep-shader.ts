@@ -37,7 +37,9 @@ void main(){
   float band = exp(-d * d * uBandTight);
   float dh = -2.0 * d * uBandTight * band;
   vec3 N = normalize(vec3(mix(-dh, 0.0, uDirection) * 0.18, mix(0.0, dh, uDirection) * 0.18, 1.0));
-  float trail = pow(clamp(0.5 - d * 1.3, 0.0, 1.0), 2.5) * 0.12;
+  float travel = sign(uPosEnd - uPosStart);
+  float sd = d * travel;
+  float trail = (1.0 - smoothstep(-0.18, 0.08, sd)) * exp(-sd * sd * 3.5) * 0.12;
   float mid = 4.0 * uProgress * (1.0 - uProgress);
   float intensity = clamp(max(band, trail) + exp(-d * d * 2.5) * 0.12 * mid * (1.0 - band), 0.0, 1.0);
   float ripple = sin(cross * 12.0 + axis * 3.0 + tw * 0.40) * 0.015 * uRippleAmount;
@@ -53,7 +55,7 @@ void main(){
   float NdotV = clamp(N.z, 0.0, 1.0);
   float fresnel = pow(1.0 - NdotV, 3.0);
   float spec = pow(NdotH, 80.0);
-  float entry = mix(0.5, 1.0, mid);
+  float entry = smoothstep(0.0, 0.12, uProgress) * (1.0 - smoothstep(0.88, 1.0, uProgress));
   float bodyA = intensity * uAlpha * entry;
   vec3 bodyPM = col * bodyA;
   float highMask = band * uAlpha * entry * uSwellAmount;
@@ -65,8 +67,8 @@ void main(){
 
 const dirU = (d: Direction) =>
   d === "rtl" || d === "btt"
-    ? { axis: d === "btt" ? 1 : 0, posStart: 1.2, posEnd: -0.2 }
-    : { axis: d === "ttb" ? 1 : 0, posStart: -0.2, posEnd: 1.2 };
+    ? { axis: d === "btt" ? 1 : 0, posStart: 1.52, posEnd: -0.52 }
+    : { axis: d === "ttb" ? 1 : 0, posStart: -0.52, posEnd: 1.52 };
 
 const clamp = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, v));
 

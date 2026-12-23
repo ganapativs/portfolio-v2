@@ -17,13 +17,13 @@ ticks at the corners, a measuring edge down the left, a Bayer-dither light under
 the cursor, dust blue as the default ink, and a title block for a footer.
 Six inks, two grounds, and nothing else adjustable.
 
-The home page is seven figures, an open-source list and a writing list (the
+The home page is eight figures, an open-source list and a writing list (the
 components keep the drawing's names, `PartsList` and `.rev`; the labels a reader
 sees say "Open source" and "Writing"). Every figure is
-the real thing rather than a picture of it — fig. 2 is the shipped
-`@microcharts/react` components, fig. 5 is the actual `react-spectrum` package
-running, and fig. 3 plots all 1,040 of scale of time's own milestones at their
-real dates.
+the real thing rather than a picture of it — fig. 2 is Chukki's infinite canvas
+and four-finger tap, fig. 3 is the shipped `@microcharts/react` components,
+fig. 4 plots all 1,040 of scale of time's own milestones at their real dates,
+and fig. 6 is the actual `react-spectrum` package running.
 
 The previous design ("the press": oyster paper, a dock, press runs, Anek +
 Piazzolla) was **deleted, not archived**. It is in git history. Do not
@@ -73,7 +73,7 @@ Stale agent rules lie. The pairs that actually break:
   build fails loudly if they drift).
 - **`lib/scale-of-time.ts`'s `AGO` array ⇆ `data/events.json` in the sibling
   `scale-of-time` repo**, and the counts in `SCALE` in `app/(press)/content.ts`
-  ⇆ that repo's README. Fig. 3 plots the real milestones, so a milestone added
+  ⇆ that repo's README. Fig. 4 plots the real milestones, so a milestone added
   there is simply missing here until the array is regenerated (the one-line
   command is in the file's header). Nothing fails: the drawing just prints last
   month's history. **The seven named marks each carry two ids and they are not
@@ -91,7 +91,7 @@ Stale agent rules lie. The pairs that actually break:
   `lib/github.ts` where a page can await it (baked in at build), then refreshed
   in the browser by `components/LiveStars.tsx` — both ends share the one fetch
   in `lib/stars.ts`. Four surfaces used to print
-  hand-typed copies and they were wrong: 55 repos (it is 38 original, 194
+  hand-typed copies and they were wrong: 55 repos (it is 39 original, 195
   including forks) and 15 npm packages (16). The comment in `resume.ts` carries
   the two API calls that verify them.
 - **The résumé's Leadership block is `leadership` in `lib/resume.ts`.** Four
@@ -153,9 +153,9 @@ Do not reintroduce these, and do not "restore" doc text describing them.
 | Formatter       | oxfmt ^0.65                    | Rust-based; do NOT add Prettier                                                                                                                                                                                                                   |
 | Package manager | pnpm                           | `pnpm-lock.yaml` committed; never `npm`/`yarn`/`bun`                                                                                                                                                                                              |
 | MDX             | @next/mdx ^16.3                | `remark-gfm`, `remark-smartypants`, `rehype-slug`, `rehype-autolink-headings`, `rehype-highlight`                                                                                                                                                 |
-| Charts          | @microcharts/react ^0.18       | **No longer blog-only** — fig. 2 on the home sheet is a tray of them. Tokens bridged at `:root` in `styles/press/tokens.css` (`--mc-*`), not at `.prose`                                                                                          |
+| Charts          | @microcharts/react ^0.18       | **No longer blog-only** — fig. 3 on the home sheet is a tray of them. Tokens bridged at `:root` in `styles/press/tokens.css` (`--mc-*`), not at `.prose`                                                                                          |
 | Sweep           | glimm ^0.3                     | The WebGL band that carries an **ink** pick. Paper is the iris in `lib/vt.ts`. `GlimmProvider` is the outermost provider; **its root module is imported dynamically** — see "Sweep contract"                                                      |
-| Live specimen   | react-spectrum ^1.3            | His own 2019 package, running in fig. 4. **Imported by ESM file path** with a type shim at the repo root — see the trap below                                                                                                                     |
+| Live specimen   | react-spectrum ^1.3            | His own 2019 package, running in fig. 6. **Imported by ESM file path** with a type shim at the repo root — see the trap below                                                                                                                     |
 | Dialog          | @base-ui/react ^1.7            | One use: the `?` shortcut help sheet (`components/shortcuts/ShortcutHelp.tsx`)                                                                                                                                                                    |
 | Image zoom      | medium-zoom ^1.1               | `components/mdx/ZoomImage.tsx`, essays only. It takes over the `<img>`, which is why the portrait and the MDX images are raw `<img>` and not `next/image`                                                                                         |
 | Deploy          | Workers static assets          | **`output: "export"`** → `out/`, served by Cloudflare Workers static assets. No worker script, no OpenNext, no R2. `wrangler.jsonc` is assets-only; headers/redirects live in `public/_headers` + `public/_redirects`; ship with `pnpm cf:deploy` |
@@ -190,14 +190,14 @@ app/
                      Imports styles/press.css — the only global stylesheet the live site loads.
   (press)/           THE SITE. Route group, so it can own the sheet without owning a URL segment.
     layout.tsx       <Sheet> + <main> + <ViewTransition name="route">. Nothing else.
-    page.tsx         Home — seven figures. content.ts beside it holds the copy and the data.
+    page.tsx         Home — eight figures. content.ts beside it holds the copy and the data.
     blog/, resume/   See route map.
   error.tsx          Renders <Sheet> itself: it lives outside the (press) group.
   not-found.tsx      Same.
 components/
   schematic/         The design. Sheet, Header, Ruler, DitherField, TitleBlock, PageFX, Mark,
                      Caption,
-                     Portrait, Exploded, Loupe, Specimens, ScaleFigure, SpectrumDemo, SgbFigure, Career,
+                     Portrait, Exploded, Loupe, Specimens, ChukkiFigure, ScaleFigure, SpectrumDemo, SgbFigure, Career,
                      PartsList, Pipeline, CopyEmail, Socials, EssayShell, PrintCV, and two
                      hooks: useCoarsePointer, useReducedMotion
                      (which also exports `approach`, the frame-rate-independent lerp every
@@ -208,7 +208,7 @@ components/
                      ShortcutHelp — a gate whose only job is to next/dynamic the real sheet
                      in ShortcutHelpSheet.tsx. @base-ui/react/dialog is 25 kB gzipped, which
                      was 14% of every page's JS for a panel most readers never open.
-  mdx/               CanIUse, CodeBlock, Iframe, ZoomImage (+ mdx/microcharts/ demos)
+  mdx/               CanIUse, CodeBlock, Iframe, ZoomImage (+ mdx/microcharts/ and mdx/chukki/ demos)
   Analytics, WebVitals
 mdx-components.tsx   Required by @next/mdx — maps pre→CodeBlock, img→ZoomImage, external links
 react-spectrum.d.ts  Type shim for the ESM-file-path import. See the trap above.
@@ -223,7 +223,7 @@ lib/
   posts.ts           Post metadata — outside the route tree so the pages and the feeds share it
   fonts.ts           The three faces
   mark.ts            The G, as raw path data — the one copy every renderer shares
-  scale-of-time.ts   Fig. 3's geometry and its 1,040 real "years ago" values. Server-only:
+  scale-of-time.ts   Fig. 4's geometry and its 1,040 real "years ago" values. Server-only:
                      it emits path data, and no client chunk ever sees the numbers
   icon-png.tsx       markPng(size, {maskable}) — every PNG icon the site serves
   stars.ts           The raw GitHub star fetch — shared by the build and the browser
@@ -256,7 +256,7 @@ Unchanged from the previous design except that **every page now renders inside
 
 | Path                                           | File                                                         | What it renders                                                                                                                         |
 | ---------------------------------------------- | ------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------- |
-| `/`                                            | `app/(press)/page.tsx`                                       | Home — the subject, six figures, parts list, revisions. **Absorbed /about and /work.**                                                  |
+| `/`                                            | `app/(press)/page.tsx`                                       | Home — the subject, eight figures, parts list, revisions. **Absorbed /about and /work.**                                                |
 | `/blog`                                        | `app/(press)/blog/page.tsx`                                  | Index of `published` posts                                                                                                              |
 | `/blog/<slug>`                                 | `app/(press)/blog/[slug]/page.tsx`                           | `generateStaticParams` from `published`; loaders are a hardcoded slug→import map                                                        |
 | `/blog/<slug>.md`                              | `scripts/gen-md.ts` → `public/blog/<slug>.md`                | The post as plain markdown, generated by the `dev`/`build` scripts (gitignored). Imports and ESM exports stripped, prose left alone     |
@@ -1047,7 +1047,7 @@ it is 236px wide, where the token is 14px of travel.
 
 **Motion**: `--dur-fast 140ms` hover and focus · `--dur-base 260ms` everything
 the reader caused · `--dur-ink 340ms` the coordinated ink tween · `--dur-iris
-720ms` the paper mix · the ink sweep at 900ms + 420ms, which lives in
+720ms` the paper mix · the ink sweep at 760ms + 60ms, which lives in
 `SweepProvider.tsx` rather than in a token because it belongs to the library
 that draws it. Sheet easing is `--ease-out cubic-bezier(.22,1,.36,1)`. The
 paper mix uses `--ease-iris` — a gentler start — because houseEase on a
@@ -1208,8 +1208,10 @@ clamped and the wake is 0.12 rather than 0.30. There is no cross-axis
 growing the canvas past the viewport to hide it is the same replaced-element
 trap `.dither` already documents.
 
-Timing is the mesh's — `sweepMs 900` / `outroMs 420` / `midpoint 0.45` /
-`houseEase` — and it is **ink only**. Theme is `--dur-iris 720ms`, a
+Timing is `sweepMs 760` / `outroMs 60` / `midpoint 0.48` / `"linear"`, with
+off-screen travel endpoints (`-0.52` → `1.52`) and tapered `entry`/`trail`
+envelopes so the band clears the edge cleanly — and it is **ink only**. Theme is
+`--dur-iris 720ms`, a
 feathered radial mask from the control so the two papers dissolve across the
 edge. A hard `clip-path: circle()` jumped a hairline drawing ~25px per
 frame and read as skipped frames. Do not put `filter: blur()` on the
@@ -1480,7 +1482,7 @@ hidden` — the same reserve-don't-animate move as the `.xp-note` slots, and for
   The word rectangles are measured against the stage box, so padding there
   moves the lens down with the sentence and no second number is needed in
   `Loupe.tsx`.
-- **Fig. 3 is a square drawing, capped at 480, and the only figure on the sheet
+- **Fig. 4 is a square drawing, capped at 480, and the only figure on the sheet
   with no client JavaScript at all.** `ScaleFigure.tsx` is
   a server component, the geometry and the 1,040 real "years ago" values live in
   `lib/scale-of-time.ts`, and the whole interaction is
@@ -1507,24 +1509,13 @@ hidden` — the same reserve-don't-animate move as the `.xp-note` slots, and for
   so no two targets touch: the closest pair on the groove is 28.9 units apart in
   a 300-unit box, and `HIT` is 12, which is 38px on the 480 cap and 29px at the
   narrowest the plate gets. Move a mark and re-check both.
-- **Five figures, two rows: `.mechs2` carries three plates, and the spiral spans
-  both of its rows.** Five cannot be paired, and every other answer is worse. A
-  fifth plate on a row of its own leaves a hole beside it; a full-width plate
-  has to be the last of the run or the figure above it loses its partner, and
-  both were built and rejected (2026-09-08, owner: the full-width spiral read as
-  gigantic). Here the odd figure is the tall one, fig. 4 and fig. 5 stack beside
-  it, and the row starts and finishes on the same two lines on both sides.
-  **The height matching is the grid's, not a measurement**: `grid-row: span 2`
-  on the first plate ties it to the two rows the others make, so whichever side
-  is taller sets the other, and each plate's figure is on `margin-block: auto`
-  and takes the difference rather than leaving it at the foot. The columns are
-  1.2fr / 1fr, and that is measured rather than chosen: the left plate's spare
-  height is smallest between 1.1 and 1.2 at an 900px viewport, and grows in both
-  directions (past 1.2 the right column narrows and its copy wraps faster than
-  the spiral grows). **The `span` has to be unset where the columns collapse**
-  at 640, or a plate still spanning two rows of a one-column grid takes the row
-  its neighbour wanted and the figure order comes apart.
-- **Fig. 6 has two drawings and one is always `display: none`.** Above 900px
+- **Six project figures in three asymmetric pairs.** `.mechs` (1fr / 1.18fr,
+  collapses at 900) holds fig. 1 (`Exploded`) and fig. 2 (`ChukkiFigure`);
+  `.mechs-mid` (1.16fr / 1fr, collapses at 900) holds fig. 3 (`Loupe` +
+  `Specimens`) and fig. 4 (`ScaleFigure`); `.mechs2` (1fr / 1.06fr, collapses at 640) holds fig. 5 (`SgbFigure`) and fig. 6 (`SpectrumDemo`). Adding Chukki
+  turned the five-figure spanning layout back into three clean rows of two with
+  zero orphan cells.
+- **Fig. 7 has two drawings and one is always `display: none`.** Above 900px
   the dimensioned axis (`.tl-scroll`, 720px wide, roles above and below);
   at 900 and under, `.tl-v`, a vertical list of the same `ERAS` with every
   note visible and nothing to hover. The axis scrolled on a phone and opened on
@@ -1551,7 +1542,7 @@ hidden` — the same reserve-don't-animate move as the `.xp-note` slots, and for
   figure inside it at 389, which is the drawing at its intended size.
 - **`.mechs` collapses at 900 and `.mechs2` at 640, and that gap is measured,
   not an oversight.** Two columns were tried on `.mechs` down to 640: it holds
-  at 880, and by 780 fig. 1's leader labels run past the plate edge and fig. 2's
+  at 880, and by 780 fig. 1's leader labels run past the plate edge and fig. 3's
   specimen tray truncates its captions ("change po…", "quantile …"). The two
   plates in `.mechs` carry more than the two in `.mechs2` and need the width.
   `.mechs2` holds three plates now and still collapses at 640: at a 900px

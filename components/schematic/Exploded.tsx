@@ -47,7 +47,7 @@ const PARTS: { name: string; note: string; glyph: Stroke[] }[] = [
   },
   {
     name: "model router",
-    note: "One question in, one model out. The router reads what is being asked and sends it to the model that should answer it, so nothing costs more than it needs to.",
+    note: "One question in, one model out. The router picks the right model for each task to balance speed and cost without trading off accuracy or quality.",
     // One line in, three models. The one it picked is solid; the two it did not
     // are dashed, which is the drawing convention for a thing that is there but
     // not taken. A decision, drawn as a decision.
@@ -62,7 +62,7 @@ const PARTS: { name: string; note: string; glyph: Stroke[] }[] = [
   },
   {
     name: "tools + skills",
-    note: "The layer that fetches. It reads Tracxn records on the assistant's behalf, and every skill is a separate testable unit rather than one enormous prompt.",
+    note: "Fetches Tracxn records and runs web search. Generates PDF, Excel, presentation and CSV files, and reads images and all of those formats. Each skill is a separate testable unit.",
     // Four parts on a grid. A skill is a part you can pull out and test on its
     // own, which is the whole point of the layer.
     glyph: [

@@ -22,9 +22,9 @@
  */
 export const ROLE_COPY: Record<string, string[]> = {
   "Vice President, Technology": [
-    "Built the customer-facing AI assistant and its knowledge base. Specs, docs and search feed it. An intent router picks the model for each question. Behind that sit a tools and skills layer, document export, versioned prompts under an eval harness and auditable logs.",
+    "Built the customer-facing AI assistant and its knowledge base. Specs, docs and web search feed it. It generates PDF, Excel, presentation and CSV files, and reads images and all of those formats. An intent router balances speed and cost while keeping accuracy and quality high. Behind it sit a tools and skills layer, versioned prompts under an eval harness and auditable logs.",
     "Designed the MCP server surface and shipped its first version. Read-only connectors behind OAuth, so AI coding clients reach the API without a pasted key. The team co-owns it now.",
-    "Wrote @microcharts/react on my own time. 106 word-sized chart types, no runtime dependencies, 1-7 kB gzip each, accessible by default and safe in server components. I did the design, code, docs and release.",
+    "Built Chukki and @microcharts/react on my own time. Chukki is a native Swift Mac app putting live windows from Chrome, Safari, Firefox, Brave, Edge and Dia on one infinite canvas. microcharts ships 106 zero-dependency React chart types at 1-7 kB gzip.",
     "Ran a performance program across the stack: native image loading with DPR-aware URLs, asset compression, render profiling, a pass over scroll, re-renders and CSS. Rewrote the PDF viewer every document surface uses, and hardened the server-side PDF report pipeline.",
   ],
   "Senior Associate VP, Technology": [

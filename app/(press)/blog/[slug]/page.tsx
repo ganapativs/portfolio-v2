@@ -5,6 +5,8 @@ import { posts, published } from "@/lib/posts";
 import { blogPostingSchema, breadcrumbSchema, JsonLd, SITE_URL } from "@/lib/jsonld";
 
 const loaders: Record<string, () => Promise<{ default: React.ComponentType }>> = {
+  "chukki-browser-windows-on-an-infinite-canvas": () =>
+    import("@/content/blog/chukki-browser-windows-on-an-infinite-canvas/page.mdx"),
   "microcharts-word-sized-charts": () =>
     import("@/content/blog/microcharts-word-sized-charts/page.mdx"),
   "aborting-a-fetch-request": () => import("@/content/blog/aborting-a-fetch-request/page.mdx"),
