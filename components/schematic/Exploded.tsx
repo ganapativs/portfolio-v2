@@ -47,7 +47,7 @@ const PARTS: { name: string; note: string; glyph: Stroke[] }[] = [
   },
   {
     name: "model router",
-    note: "One question in, one model out. The router picks the right model for each task, optimising for speed and cost while keeping accuracy and quality high.",
+    note: "One question in, one model out. The router picks the right model for each task to balance speed and cost without trading off accuracy or quality.",
     // One line in, three models. The one it picked is solid; the two it did not
     // are dashed, which is the drawing convention for a thing that is there but
     // not taken. A decision, drawn as a decision.

@@ -20,10 +20,10 @@ Six inks, two grounds, and nothing else adjustable.
 The home page is eight figures, an open-source list and a writing list (the
 components keep the drawing's names, `PartsList` and `.rev`; the labels a reader
 sees say "Open source" and "Writing"). Every figure is
-the real thing rather than a picture of it — fig. 2 is the shipped
-`@microcharts/react` components, fig. 6 is the actual `react-spectrum` package
-running, fig. 3 is Chukki's infinite canvas and four-finger tap, and fig. 4
-plots all 1,040 of scale of time's own milestones at their real dates.
+the real thing rather than a picture of it — fig. 2 is Chukki's infinite canvas
+and four-finger tap, fig. 3 is the shipped `@microcharts/react` components,
+fig. 4 plots all 1,040 of scale of time's own milestones at their real dates,
+and fig. 6 is the actual `react-spectrum` package running.
 
 The previous design ("the press": oyster paper, a dock, press runs, Anek +
 Piazzolla) was **deleted, not archived**. It is in git history. Do not
@@ -153,7 +153,7 @@ Do not reintroduce these, and do not "restore" doc text describing them.
 | Formatter       | oxfmt ^0.65                    | Rust-based; do NOT add Prettier                                                                                                                                                                                                                   |
 | Package manager | pnpm                           | `pnpm-lock.yaml` committed; never `npm`/`yarn`/`bun`                                                                                                                                                                                              |
 | MDX             | @next/mdx ^16.3                | `remark-gfm`, `remark-smartypants`, `rehype-slug`, `rehype-autolink-headings`, `rehype-highlight`                                                                                                                                                 |
-| Charts          | @microcharts/react ^0.18       | **No longer blog-only** — fig. 2 on the home sheet is a tray of them. Tokens bridged at `:root` in `styles/press/tokens.css` (`--mc-*`), not at `.prose`                                                                                          |
+| Charts          | @microcharts/react ^0.18       | **No longer blog-only** — fig. 3 on the home sheet is a tray of them. Tokens bridged at `:root` in `styles/press/tokens.css` (`--mc-*`), not at `.prose`                                                                                          |
 | Sweep           | glimm ^0.3                     | The WebGL band that carries an **ink** pick. Paper is the iris in `lib/vt.ts`. `GlimmProvider` is the outermost provider; **its root module is imported dynamically** — see "Sweep contract"                                                      |
 | Live specimen   | react-spectrum ^1.3            | His own 2019 package, running in fig. 6. **Imported by ESM file path** with a type shim at the repo root — see the trap below                                                                                                                     |
 | Dialog          | @base-ui/react ^1.7            | One use: the `?` shortcut help sheet (`components/shortcuts/ShortcutHelp.tsx`)                                                                                                                                                                    |
@@ -1508,11 +1508,11 @@ hidden` — the same reserve-don't-animate move as the `.xp-note` slots, and for
   a 300-unit box, and `HIT` is 12, which is 38px on the 480 cap and 29px at the
   narrowest the plate gets. Move a mark and re-check both.
 - **Six project figures in three asymmetric pairs.** `.mechs` (1fr / 1.18fr,
-  collapses at 900) holds figs. 1 and 2; `.mechs-mid` (1.16fr / 1fr, collapses
-  at 900) holds fig. 3 (`ChukkiFigure`) and fig. 4 (`ScaleFigure`); `.mechs2`
-  (1fr / 1.06fr, collapses at 640) holds fig. 5 (`SgbFigure`) and fig. 6
-  (`SpectrumDemo`). Adding Chukki turned the five-figure spanning layout back
-  into three clean rows of two with zero orphan cells.
+  collapses at 900) holds fig. 1 (`Exploded`) and fig. 2 (`ChukkiFigure`);
+  `.mechs-mid` (1.16fr / 1fr, collapses at 900) holds fig. 3 (`Loupe` +
+  `Specimens`) and fig. 4 (`ScaleFigure`); `.mechs2` (1fr / 1.06fr, collapses at 640) holds fig. 5 (`SgbFigure`) and fig. 6 (`SpectrumDemo`). Adding Chukki
+  turned the five-figure spanning layout back into three clean rows of two with
+  zero orphan cells.
 - **Fig. 7 has two drawings and one is always `display: none`.** Above 900px
   the dimensioned axis (`.tl-scroll`, 720px wide, roles above and below);
   at 900 and under, `.tl-v`, a vertical list of the same `ERAS` with every
@@ -1540,7 +1540,7 @@ hidden` — the same reserve-don't-animate move as the `.xp-note` slots, and for
   figure inside it at 389, which is the drawing at its intended size.
 - **`.mechs` collapses at 900 and `.mechs2` at 640, and that gap is measured,
   not an oversight.** Two columns were tried on `.mechs` down to 640: it holds
-  at 880, and by 780 fig. 1's leader labels run past the plate edge and fig. 2's
+  at 880, and by 780 fig. 1's leader labels run past the plate edge and fig. 3's
   specimen tray truncates its captions ("change po…", "quantile …"). The two
   plates in `.mechs` carry more than the two in `.mechs2` and need the width.
   `.mechs2` holds three plates now and still collapses at 640: at a 900px

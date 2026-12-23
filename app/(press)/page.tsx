@@ -94,9 +94,9 @@ export default async function HomePage() {
           </p>
           <p>
             Right now that code is a customer-facing <span className="accent">AI assistant</span>{" "}
-            over private-market data. On my own time,{" "}
-            <span className="accent">106 word-sized chart types</span> and a Mac canvas for browser
-            windows.
+            over private-market data. On my own time, <span className="accent">Chukki</span>, a Mac
+            app that puts live browser windows on one infinite canvas, and{" "}
+            <span className="accent">106 word-sized chart types</span> for React.
           </p>
           <p className="intro-ask">
             Open to talking about architecture, hiring loops and open source.
@@ -137,7 +137,43 @@ export default async function HomePage() {
         </article>
 
         <article className="panel">
-          <span className="p-fig">fig. 2 · detail callout</span>
+          <h2>Chukki</h2>
+          <p className="meta">
+            {CHUKKI.meta} ·{" "}
+            <a
+              href={CHUKKI.site}
+              target="_blank"
+              rel="noopener"
+              data-analytics="cta:project.chukki"
+            >
+              ganapativs.github.io/chukki
+            </a>{" "}
+            ·{" "}
+            <a
+              href={CHUKKI.href}
+              target="_blank"
+              rel="noopener"
+              data-analytics="cta:project.chukki-github"
+            >
+              github
+            </a>{" "}
+            ·{" "}
+            <Link
+              href="/blog/chukki-browser-windows-on-an-infinite-canvas"
+              data-analytics="nav:home.chukki-post"
+            >
+              the post
+            </Link>
+          </p>
+          <ChukkiFigure fig="fig. 2 · infinite canvas" body={CHUKKI.body} />
+        </article>
+      </section>
+
+      {/* Six project figures in three asymmetric pairs. Row 2 flips the ratio
+          from row 1 and groups microcharts beside scale of time. */}
+      <section className="mechs-mid">
+        <article className="panel">
+          <span className="p-fig">fig. 3 · detail callout</span>
           <h2>microcharts</h2>
           <p className="meta">
             {MICROCHARTS.meta} ·{" "}
@@ -168,42 +204,6 @@ export default async function HomePage() {
           </p>
           <Loupe />
           <Specimens />
-        </article>
-      </section>
-
-      {/* Six project figures in three asymmetric pairs. Row 2 flips the ratio
-          from row 1 and groups the two other 2026 projects together. */}
-      <section className="mechs-mid">
-        <article className="panel">
-          <h2>Chukki</h2>
-          <p className="meta">
-            {CHUKKI.meta} ·{" "}
-            <a
-              href={CHUKKI.site}
-              target="_blank"
-              rel="noopener"
-              data-analytics="cta:project.chukki"
-            >
-              ganapativs.github.io/chukki
-            </a>{" "}
-            ·{" "}
-            <a
-              href={CHUKKI.href}
-              target="_blank"
-              rel="noopener"
-              data-analytics="cta:project.chukki-github"
-            >
-              github
-            </a>{" "}
-            ·{" "}
-            <Link
-              href="/blog/chukki-browser-windows-on-an-infinite-canvas"
-              data-analytics="nav:home.chukki-post"
-            >
-              the post
-            </Link>
-          </p>
-          <ChukkiFigure fig="fig. 3 · infinite canvas" body={CHUKKI.body} />
         </article>
 
         <article className="panel">

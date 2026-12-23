@@ -147,7 +147,7 @@ export const roles: Role[] = [
     bullets: [
       "Architect of the company's customer-facing AI assistant and a knowledge base of specs, docs, search and more: web search, generating PDF, Excel, presentation and CSV files, reading images and all of those formats, intent-based routing across multiple model providers optimised for speed and cost with high accuracy and quality, a tools and skills layer, versioned prompts behind an evaluation harness, and audit-grade logging. Shipped and hardened since, while running the broader engineering queue.",
       "Architected the MCP server surface and shipped its first version: read-only connectors behind OAuth, so AI coding clients reach the API without a pasted key; now co-owned with the team.",
-      "Authored @microcharts/react outside the day job. 106 word-sized React chart types, zero dependencies, ~1-7 kB gzip each, accessible and server-component safe; design, code, docs and release, solo.",
+      "Built Chukki and @microcharts/react on my own time. Chukki is a native Swift Mac app putting live windows from Chrome, Safari, Firefox, Brave, Edge and Dia on one infinite canvas. microcharts ships 106 zero-dependency React chart types at 1-7 kB gzip.",
       "Cross-stack performance program (native browser image loading with DPR-aware URLs, compression on portal assets, render profiling, a framework-level scroll / re-render / CSS pass) and both PDF surfaces: the viewer rewrite in the internal component library, consumed by every product surface that displays a document, and the hardened server-side report pipeline.",
     ],
   },
@@ -220,6 +220,16 @@ export const roles: Role[] = [
 
 export const flagships: Flagship[] = [
   {
+    name: "chukki",
+    stars: 0,
+    year: "2026",
+    repo: "https://github.com/ganapativs/chukki",
+    lang: "Swift",
+    license: "MIT",
+    blurb:
+      "Native Swift Mac app putting live windows from Chrome, Safari, Firefox, Brave, Edge and Dia on one infinite canvas.",
+  },
+  {
     name: "@microcharts/react",
     stars: 209,
     year: "2026",
@@ -228,16 +238,6 @@ export const flagships: Flagship[] = [
     license: "MIT",
     blurb:
       "106 word-sized React chart types. Zero runtime dependencies, ~1-7 kB gzip each, accessible by default, server-component safe.",
-  },
-  {
-    name: "chukki",
-    stars: 0,
-    year: "2026",
-    repo: "https://github.com/ganapativs/chukki",
-    lang: "Swift",
-    license: "MIT",
-    blurb:
-      "Native Mac app putting live Chrome, Safari, Firefox, Brave, Edge and Dia windows on one infinite canvas. Swift and ScreenCaptureKit.",
   },
   {
     name: "bttn.css",

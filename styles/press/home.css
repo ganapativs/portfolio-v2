@@ -2,7 +2,7 @@
    THE DRAWING — the home page's figures.
 
    subject + portrait · fig 1 exploded view · fig 2 loupe + specimens ·
-   fig 3 chukki · fig 4 scale of time · fig 5/6 specimen cards ·
+   fig 2 chukki · fig 3 microcharts · fig 4 scale of time · fig 5/6 specimen cards ·
    fig 7 dimensioned career · parts list · revisions · fig 8 the pipeline
    ============================================================================ */
 
@@ -184,7 +184,7 @@
 
 /* Deliberately not two equal columns. A 2x2 grid of equal cards is the most
    template-shaped thing a page can do, and these are figures on a sheet: they
-   are sized by what is in them. fig. 2 carries a loupe and a specimen tray, so
+   are sized by what is in them. fig. 3 carries a loupe and a specimen tray, so
    it takes the wider half. */
 .mechs {
   display: grid;
@@ -208,7 +208,7 @@
 /* `margin-block` is set on each figure's own rule below, after its
    `margin-top`, so the auto is not overwritten by it. */
 /* Six project figures in three asymmetric pairs. Row 2 flips the ratio from
-   row 1 and groups Chukki beside scale of time. */
+   row 1 and groups microcharts beside scale of time. */
 .mechs-mid {
   display: grid;
   grid-template-columns: minmax(0, 1.16fr) minmax(0, 1fr);
@@ -569,7 +569,7 @@
    only load animations now. The machinery lived here and in
    useDrawOnFirstView.ts, both deleted; see git history to resurrect it. */
 
-/* ---- fig. 2 · the loupe -------------------------------------------------- */
+/* ---- fig. 3 · the loupe -------------------------------------------------- */
 
 /* The lens hangs above this box, so the box has to allow for it.
    
@@ -951,7 +951,7 @@
   letter-spacing: 0.04em;
 }
 
-/* ---- fig. 3 · chukki, infinite canvas ----------------------------------- */
+/* ---- fig. 2 · chukki, infinite canvas ----------------------------------- */
 
 .chk-wrap {
   padding-top: 14px;
@@ -1431,7 +1431,7 @@
 .sgb-hit[data-on="true"] .sgb-bar {
   opacity: 1;
 }
-/* No draw-in here either — see the note above fig. 2's section. The tiles,
+/* No draw-in here either — see the note above fig. 3's section. The tiles,
    leaders, frame and rules render at their final weights from the first
    paint. */
 

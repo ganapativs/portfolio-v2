@@ -72,8 +72,7 @@ export function ChukkiTour({ width = 1200, height = 752 }: { width?: number; hei
       </div>
       <figcaption className="chk-tour-bar">
         <span className="chk-tour-cap">
-          Live Chrome, Safari, Firefox, Brave and Edge windows: zoom, stack, swap, launcher and
-          worlds.
+          Live browser windows on one canvas: zoom, stack, swap, launcher, and worlds.
         </span>
         <button
           type="button"

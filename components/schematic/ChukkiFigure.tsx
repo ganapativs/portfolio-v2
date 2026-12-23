@@ -5,7 +5,7 @@ import { useFX } from "@/components/providers/FXProvider";
 import { useCoarsePointer } from "./useCoarsePointer";
 
 /**
- * Fig. 3 — Chukki, drawn as its own infinite canvas.
+ * Fig. 2 — Chukki, drawn as its own infinite canvas.
  *
  * Five tiles on a coordinate field, each one part of how the app works. Clicking
  * or tapping a tile zooms the canvas onto it (2×) the way a four-finger tap
@@ -39,7 +39,7 @@ const TILES: readonly Tile[] = [
     id: "hidden",
     label: "hidden display",
     tag: "CGVirtualDisplay",
-    note: "Chukki creates one shared invisible virtual display and moves your open browser windows onto it. Each browser treats it as a real screen and keeps drawing.",
+    note: "Chukki creates one hidden virtual display and moves your open browser windows onto it. Each browser treats it as a real screen and keeps drawing.",
     x: 3,
     y: 10,
     w: 30,

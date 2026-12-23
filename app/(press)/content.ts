@@ -123,16 +123,16 @@ export type Part = {
 
 export const PARTS: readonly Part[] = [
   {
+    name: "chukki",
+    spec: "live browser windows on one canvas · Swift",
+    year: "2026",
+    href: "https://github.com/ganapativs/chukki",
+  },
+  {
     name: "microcharts",
     spec: "106 chart types · 1-7 kB gzip",
     year: "2026",
     href: "https://github.com/ganapativs/microcharts",
-  },
-  {
-    name: "chukki",
-    spec: "live browser windows on one infinite canvas · Swift",
-    year: "2026",
-    href: "https://github.com/ganapativs/chukki",
   },
   {
     name: "scale of time",
@@ -222,7 +222,7 @@ export const CHART: readonly { x: number; y: number; story: string; promotion?: 
   { x: 204, y: 20, story: "promoted to VP", promotion: true },
   { x: 223, y: 17, story: "priority" },
   { x: 243, y: 11, story: "the assistant · puppeteer-warc" },
-  { x: 262, y: 8, story: "microcharts · scale of time · chukki" },
+  { x: 262, y: 8, story: "chukki · microcharts · scale of time" },
 ] as const;
 
 /* ---- panel copy ---------------------------------------------------------- */
@@ -251,7 +251,7 @@ export const CHUKKI = {
   href: "https://github.com/ganapativs/chukki",
   site: "https://ganapativs.github.io/chukki/",
   meta: "2026 · own time · macOS 14+ · Swift",
-  body: "All your browser windows, live, on one infinite canvas. Works with Chrome, Safari, Firefox, Brave, Edge and Dia in native Swift with zero external packages.",
+  body: "All your browser windows, live, on one infinite canvas. A native Swift Mac app that works with Chrome, Safari, Firefox, Brave, Edge and Dia, with zero external packages.",
 } as const;
 
 /**

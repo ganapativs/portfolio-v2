@@ -26,8 +26,8 @@ The reader should feel: this person is precise, and they are not overselling. Su
 
 **Everything on this sheet is the real thing.** That is the whole claim, and every figure is chosen to make it rather than to illustrate it:
 
-- Fig. 2's chart tray is the shipped `@microcharts/react` components, taking the live ink through the token bridge. A hand-drawn approximation would have quietly argued against the panel it sits in.
-- Fig. 3 is Chukki's infinite canvas with five interactive tiles and its four-dot tap zoom.
+- Fig. 2 is Chukki's infinite canvas with five interactive tiles and its four-dot tap zoom.
+- Fig. 3's chart tray is the shipped `@microcharts/react` components, taking the live ink through the token bridge. A hand-drawn approximation would have quietly argued against the panel it sits in.
 - Fig. 4 plots all 1,040 of scale of time's real sourced milestones on a logarithmic spiral.
 - Fig. 6 is `react-spectrum`, the actual npm package from 2019, running.
 - Fig. 5 is sgb drawn as a general arrangement with its parts named, and it carries **no numbers at all**, because inventing a plausible-looking rate would have been the easy way to fill the space and the only dishonest thing on the page.
@@ -93,7 +93,7 @@ The test for a sentence: would he say it out loud to someone who asked about the
 ## Evidence on Hand
 
 - Public numbers and their checks: `PUBLIC_WORK` and `CAREER_YEARS` in `lib/resume.ts`.
-- Real running components: `@microcharts/react` (fig. 2) and `react-spectrum` (fig. 6).
+- Real running components: `@microcharts/react` (fig. 3) and `react-spectrum` (fig. 6).
 - Absences that must not be fabricated: sgb figures carry no numbers (fig. 5); no internal Tracxn metrics, customer names, or source.
 
 ## Product Principles

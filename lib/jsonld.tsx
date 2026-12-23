@@ -187,7 +187,7 @@ export function projectsSchema() {
     "@type": "ItemList",
     name: "Open-source work by Ganapati V S",
     description:
-      "Public repositories by Ganapati V S, from a CSS button library in 2016 to microcharts and chukki in 2026.",
+      "Public repositories by Ganapati V S, from a CSS button library in 2016 to chukki and microcharts in 2026.",
     numberOfItems: flagships.length,
     itemListElement: flagships.map((f, i) => ({
       "@type": "ListItem",

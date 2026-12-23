@@ -33,7 +33,7 @@ export const posts: Post[] = [
     title: "Introducing Chukki: live browser windows on one infinite canvas",
     date: "2026-12-23",
     spoiler:
-      "A native Mac app in Swift that puts your live Chrome, Safari, Firefox, Brave, Edge and Dia windows on one canvas, with no migration and zero external packages.",
+      "A native Mac app in Swift that puts live windows from Chrome, Safari, Firefox, Brave, Edge and Dia on one canvas, with no migration and zero external packages.",
     tag: "macos",
     read: "6 min",
     accent: "dustblue",
