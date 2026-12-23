@@ -22,7 +22,7 @@
    All of it renders finished from the first paint.
 
    And two durations that are not this scale: the ink sweep and the paper
-   iris. A glimm band crossing the sheet is 900ms plus a 420ms fade
+   iris. A glimm band crossing the sheet is 760ms plus a 60ms settle
    (`SweepProvider`). A paper flip is a 720ms feathered circle from the control
    (`--dur-iris` / `lib/vt.ts`). They are different events on purpose — a
    band always enters from an edge, and the paper control is not on that

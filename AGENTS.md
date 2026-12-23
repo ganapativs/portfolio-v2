@@ -1047,7 +1047,7 @@ it is 236px wide, where the token is 14px of travel.
 
 **Motion**: `--dur-fast 140ms` hover and focus · `--dur-base 260ms` everything
 the reader caused · `--dur-ink 340ms` the coordinated ink tween · `--dur-iris
-720ms` the paper mix · the ink sweep at 900ms + 420ms, which lives in
+720ms` the paper mix · the ink sweep at 760ms + 60ms, which lives in
 `SweepProvider.tsx` rather than in a token because it belongs to the library
 that draws it. Sheet easing is `--ease-out cubic-bezier(.22,1,.36,1)`. The
 paper mix uses `--ease-iris` — a gentler start — because houseEase on a
@@ -1208,8 +1208,10 @@ clamped and the wake is 0.12 rather than 0.30. There is no cross-axis
 growing the canvas past the viewport to hide it is the same replaced-element
 trap `.dither` already documents.
 
-Timing is the mesh's — `sweepMs 900` / `outroMs 420` / `midpoint 0.45` /
-`houseEase` — and it is **ink only**. Theme is `--dur-iris 720ms`, a
+Timing is `sweepMs 760` / `outroMs 60` / `midpoint 0.48` / `"linear"`, with
+off-screen travel endpoints (`-0.52` → `1.52`) and tapered `entry`/`trail`
+envelopes so the band clears the edge cleanly — and it is **ink only**. Theme is
+`--dur-iris 720ms`, a
 feathered radial mask from the control so the two papers dissolve across the
 edge. A hard `clip-path: circle()` jumped a hairline drawing ~25px per
 frame and read as skipped frames. Do not put `filter: blur()` on the
