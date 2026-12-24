@@ -1,6 +1,6 @@
 <!-- BEGIN:nextjs-agent-rules -->
 
-# This is NOT the Next.js you know
+## This is NOT the Next.js you know
 
 This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
 
@@ -60,7 +60,7 @@ Stale agent rules lie. The pairs that actually break:
   `app/llms.txt/route.ts`.
 - `next.config.ts` (experimental flags, image config, `output: "export"`) ⇆
   this file. Headers and redirects are **not** in it any more — `output:
-"export"` ignores `headers()`/`redirects()`/`rewrites()` silently, so they
+  "export"` ignores `headers()`/`redirects()`/`rewrites()` silently, so they
   live in `public/_headers` and `public/_redirects` (Cloudflare parses both at
   deploy) and the `.md` rewrite became real files from `scripts/gen-md.ts`.
   It still carries **`remarkImageSize`**, which stamps
@@ -145,18 +145,18 @@ Do not reintroduce these, and do not "restore" doc text describing them.
 
 | Slot            | Version                        | Notes                                                                                                                                                                                                                                             |
 | --------------- | ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Next.js         | 16.3.3                         | App Router, **`--webpack` build** (not Turbopack), MDX via `@next/mdx`                                                                                                                                                                            |
-| React           | 19.2.8                         | `<ViewTransition>` from `react`. 16.3 turns view transitions on with no config; the flag is gone                                                                                                                                                  |
+| Next.js         | 16.5.3                         | App Router, **`--webpack` build** (not Turbopack), MDX via `@next/mdx`                                                                                                                                                                            |
+| React           | 19.3.1                         | `<ViewTransition>` from `react`. 16.3 turns view transitions on with no config; the flag is gone                                                                                                                                                  |
 | TypeScript      | ^7                             | strict, `target: ES2017`, `moduleResolution: bundler`, `@/*` → repo root                                                                                                                                                                          |
 | Tailwind CSS    | ^4                             | CSS-only config (no `tailwind.config.*`)                                                                                                                                                                                                          |
-| Linter          | oxlint ^1.80                   | Rust-based; do NOT add ESLint                                                                                                                                                                                                                     |
-| Formatter       | oxfmt ^0.65                    | Rust-based; do NOT add Prettier                                                                                                                                                                                                                   |
+| Linter          | oxlint ^1.99                   | Rust-based; do NOT add ESLint                                                                                                                                                                                                                     |
+| Formatter       | oxfmt ^0.84                    | Rust-based; do NOT add Prettier                                                                                                                                                                                                                   |
 | Package manager | pnpm                           | `pnpm-lock.yaml` committed; never `npm`/`yarn`/`bun`                                                                                                                                                                                              |
-| MDX             | @next/mdx ^16.3                | `remark-gfm`, `remark-smartypants`, `rehype-slug`, `rehype-autolink-headings`, `rehype-highlight`                                                                                                                                                 |
-| Charts          | @microcharts/react ^0.18       | **No longer blog-only** — fig. 3 on the home sheet is a tray of them. Tokens bridged at `:root` in `styles/press/tokens.css` (`--mc-*`), not at `.prose`                                                                                          |
-| Sweep           | glimm ^0.3                     | The WebGL band that carries an **ink** pick. Paper is the iris in `lib/vt.ts`. `GlimmProvider` is the outermost provider; **its root module is imported dynamically** — see "Sweep contract"                                                      |
+| MDX             | @next/mdx ^16.5                | `remark-gfm`, `remark-smartypants`, `rehype-slug`, `rehype-autolink-headings`, `rehype-highlight`                                                                                                                                                 |
+| Charts          | @microcharts/react ^0.19       | **No longer blog-only** — fig. 3 on the home sheet is a tray of them. Tokens bridged at `:root` in `styles/press/tokens.css` (`--mc-*`), not at `.prose`                                                                                          |
+| Sweep           | glimm ^0.5                     | The WebGL band that carries an **ink** pick. Paper is the iris in `lib/vt.ts`. Only `playSweep` is used, **imported dynamically**, and never `GlimmProvider` — see "Sweep contract"                                                               |
 | Live specimen   | react-spectrum ^1.3            | His own 2019 package, running in fig. 6. **Imported by ESM file path** with a type shim at the repo root — see the trap below                                                                                                                     |
-| Dialog          | @base-ui/react ^1.7            | One use: the `?` shortcut help sheet (`components/shortcuts/ShortcutHelp.tsx`)                                                                                                                                                                    |
+| Dialog          | @base-ui/react ^1.10           | One use: the `?` shortcut help sheet (`components/shortcuts/ShortcutHelp.tsx`)                                                                                                                                                                    |
 | Image zoom      | medium-zoom ^1.1               | `components/mdx/ZoomImage.tsx`, essays only. It takes over the `<img>`, which is why the portrait and the MDX images are raw `<img>` and not `next/image`                                                                                         |
 | Deploy          | Workers static assets          | **`output: "export"`** → `out/`, served by Cloudflare Workers static assets. No worker script, no OpenNext, no R2. `wrangler.jsonc` is assets-only; headers/redirects live in `public/_headers` + `public/_redirects`; ship with `pnpm cf:deploy` |
 | Fonts           | next/font                      | Hanken Grotesk + IBM Plex Mono from Google. Anek Kannada is **self-hosted and subsetted**. `@fontsource/hanken-grotesk` and `@fontsource/ibm-plex-mono` exist so the OG renderer can read raw files                                               |
@@ -177,7 +177,7 @@ Do not reintroduce these, and do not "restore" doc text describing them.
   and immediately switched tabs came back to the old colour, because the
   band suspended before its midpoint and the swap never ran. `sweepApply()`
   fires the change on whichever comes first, the midpoint or a 1.6 s timer, and
-  makes `apply` idempotent. **Never call `sweep()` directly for a state change.**
+  makes `apply` idempotent. **Never call `playSweep()` directly for a state change.**
   Paper does not go through glimm.
 
 ---
@@ -203,7 +203,7 @@ components/
                      (which also exports `approach`, the frame-rate-independent lerp every
                      eased follow on the site uses, and `houseEase`, `--ease-out` solved in
                      JS for the loops that cannot read a CSS easing — see "Motion" below)
-  providers/         SweepProvider, ThemeProvider, FXProvider, InkProvider
+  providers/         ThemeProvider, FXProvider, InkProvider
   shortcuts/         ShortcutProvider, HintLayer, KeyGlyph, useShortcut, shortcuts.css, and
                      ShortcutHelp — a gate whose only job is to next/dynamic the real sheet
                      in ShortcutHelpSheet.tsx. @base-ui/react/dialog is 25 kB gzipped, which
@@ -216,8 +216,8 @@ content/blog/<slug>/ MDX posts. Body in page.mdx. Metadata is in lib/posts.ts (N
 public/posts/<slug>/ Cover + inline imagery for each post.
 lib/
   ink.ts             The ink system: ids, labels, pitches, hex mirrors, storage keys
-  sweep.ts           sweepApply() — the guarded glimm sweep an ink pick goes through,
-                     and the dynamic import that keeps glimm's root module off every route
+  sweep.ts           sweepApply() — the guarded glimm sweep an ink pick goes through, its
+                     settings and canvas, and the dynamic import that keeps glimm off every route
   sweep-shader.ts    The band itself: mesh harmonics on a flat quad, fetched with glimm
   vt.ts              withViewTransition() — the paper iris, from the control
   posts.ts           Post metadata — outside the route tree so the pages and the feeds share it
@@ -298,7 +298,7 @@ leaves the top of the page. Four things about it are load-bearing.
   carries only the space; the strip carries the ground, the blur and the rule
   in one element, or the rule sits below the blurred band with unblurred
   content passing through the gap between them. `.hd` is `pointer-events:
-none` with `.hd > *` set back to `auto`, so the dead area under the condensed
+  none` with `.hd > *` set back to `auto`, so the dead area under the condensed
   strip does not swallow clicks meant for the page. Putting the ground on `.hd`
   instead tints and blurs the whole locked box, which is twice the height of
   the strip. ⚠️ In `.hd-strip` the `-webkit-backdrop-filter` line is written
@@ -399,7 +399,7 @@ none` with `.hd > *` set back to `auto`, so the dead area under the condensed
   what it paints: the mark, the word, the two 30px buttons, and the ink slot,
   which is a 32px spacer so its 16px swatch is inset the same 8. So the pill
   is `gap: 7px` with `padding-inline: 15px`, and `.ptray .hd-ctls` is `gap:
-7px` too. Two things follow. **The mark is the pill's own child, not the
+  7px` too. Two things follow. **The mark is the pill's own child, not the
   nav's** — the five have to share one spacing context, and nested in the nav
   the row's slack fell between the mark and the word as well as around them.
   And `.pt-nav` holds the word alone at `flex: 1; justify-content: center`, so
@@ -411,14 +411,14 @@ none` with `.hd > *` set back to `auto`, so the dead area under the condensed
   hides while the title block is in view (an IntersectionObserver on
   `.tb-wrap`), observed once: it is the layout's node on every route, and
   re-observing per navigation fired mid-swap. The bar has `will-change:
-transform` for a compositing layer of its own. **The pill never changes
+  transform` for a compositing layer of its own. **The pill never changes
   width, and its width is a measurement rather than a taste: the ink picker is
   a sheet inside it, so the pill's width sets how far apart the six swatches
   fan, and 248px is the narrowest that keeps their 24px hit targets from
   overlapping. It was 300 while the résumé link was in the bar. Change what
   the bar carries and re-derive it — the arithmetic is in the comment on
   `.ptray` in chrome.css.** The fan's left inset is `13px` in the `right:
-calc(…)` on `.ptray .inks[data-open="true"] .ink-sw`, and it is a floor
+  calc(…)` on `.ptray .inks[data-open="true"] .ink-sw`, and it is a floor
   rather than a taste: the layer is 155px wide (the pill less the 91px to the
   slot), so the six centres land `(155 - 6 - 13 - 16) / 5` = exactly 24.0px
   apart. Inset them further and the targets overlap; the number moves with the
@@ -497,19 +497,18 @@ so a duplicated tick hides and a duplicated anything-else does not. Do not read
 Root (`app/layout.tsx`) owns everything:
 
 ```
-<SweepProvider>             // glimm. Outermost: InkProvider hands it the ink pick.
-  <ThemeProvider>           // paper iris via withViewTransition. mg_theme.
-    <FXProvider>            // WebAudio cue set + haptic. mg_sound.
-      <ShortcutProvider>    // keyboard registry. ? = help, Esc = close. Scope stack: global|modal|page.
-        <InkProvider>       // ink. mg_ink. Stamps data-ink and nothing else.
-          {children}
-          <HintLayer /> <ShortcutHelp />
+<ThemeProvider>           // paper iris via withViewTransition. mg_theme.
+  <FXProvider>            // WebAudio cue set + haptic. mg_sound.
+    <ShortcutProvider>    // keyboard registry. ? = help, Esc = close. Scope stack: global|modal|page.
+      <InkProvider>       // ink. mg_ink. Stamps data-ink and nothing else.
+        {children}
+        <HintLayer /> <ShortcutHelp />
 ```
 
 `InkProvider` is inside `FXProvider` because a pick plays that ink's pitch.
-`SweepProvider` builds no WebGL context until the first sweep, and no longer
-pulls glimm's root module into the root chunk either, so a reader who never
-touches the palette really does pay nothing for it.
+There is no provider for the ink sweep. `lib/sweep.ts` fetches glimm and builds
+its canvas on the first pick, so a reader who never touches the palette pays
+nothing for it.
 
 **Neither provider may guard its mount with a `useRef(true)` flag flipped
 inside the effect.** StrictMode mounts, unmounts and mounts again, so the second
@@ -699,7 +698,7 @@ live response.
   reason.
 - **The domain sends and receives no mail, and says so in DNS.** Null `MX 0 .`,
   SPF `v=spf1 -all`, and `_dmarc` `v=DMARC1; p=reject; sp=reject; aspf=s;
-adkim=s`. The contact address on the site is Gmail (`BIO`/`identity` in
+  adkim=s`. The contact address on the site is Gmail (`BIO`/`identity` in
   `lib/resume.ts`), so nothing legitimate sends as `@meetguns.com` and anything
   that claims to is a forgery. **Adding a newsletter or a work address means
   loosening all three first** — a sender added under `-all` / `p=reject` is
@@ -1048,7 +1047,7 @@ it is 236px wide, where the token is 14px of travel.
 **Motion**: `--dur-fast 140ms` hover and focus · `--dur-base 260ms` everything
 the reader caused · `--dur-ink 340ms` the coordinated ink tween · `--dur-iris
 720ms` the paper mix · the ink sweep at 760ms + 60ms, which lives in
-`SweepProvider.tsx` rather than in a token because it belongs to the library
+`lib/sweep.ts` rather than in a token because it belongs to the library
 that draws it. Sheet easing is `--ease-out cubic-bezier(.22,1,.36,1)`. The
 paper mix uses `--ease-iris` — a gentler start — because houseEase on a
 hard circle jumped a hairline drawing ~25px a frame. Direct
@@ -1158,17 +1157,14 @@ events on purpose.
    Do not also run a sweep on a paper flip: the canvas is snapshotted with
    the root, so the band would freeze or play after the circle as a second
    event.
-   2c. **`sweepApply` takes the band as hexes (`{ kind: "pair", hexes }`),
+   2c. **`sweepApply` takes the band as two hexes (`{ hexes, direction }`),
    not as a built palette**, and builds it itself after the module lands.
    `accentPair` pins its two endpoints exactly.
    2d. **glimm's root module is fetched on the first ink pick, not
-   imported at the top of a provider.** Static imports of its palette builders
-   sat in the root layout chunk, 13.2 kB gzip on every route, including routes
-   with no palette control in reach. **Moving one and not the others buys
-   nothing**: `glimm/react` carries its own copy of the colour helpers but does
-   not export them, so the root module comes back for whichever import is left.
-   Everything for the band goes through `lib/sweep.ts` now, including the wavy
-   shader in `sweep-shader.ts` (same tick as the glimm import). The 1.6 s
+   imported at the top of a provider.** Everything for the band goes through
+   `lib/sweep.ts`, including the wavy shader in `sweep-shader.ts` (same tick as
+   the glimm import). A static import of `glimm` or `glimm/react` anywhere puts
+   it back in the root layout chunk on every route. The 1.6 s
    guard timer starts before the fetch, so a press whose band never arrives
    still gets its ink.
 3. **The band is painted in the tray's LIT values — `INK_HEX_DARK` — on both
@@ -1187,14 +1183,19 @@ events on purpose.
    `playSweep` continues from the controller's current progress by design,
    which is right for a page navigation and wrong for a toggle.
    `sweepApply` lands the interrupted change immediately, cancels its handle,
-   and winds the band back to zero through the controller `SweepProvider`
-   hands it via `onController`.
-7. **Reduced motion**: glimm's own `reducedMotion: "instant"` default is left
-   alone, `withViewTransition` skips the iris and runs the swap, and
+   and winds the band back to zero through its own controller.
+   6b. **Do not bring back `GlimmProvider` or its `sweep()`.** Since glimm
+   0.3.1 it runs inside `document.startViewTransition` and applies the change
+   at once, trusting the old page snapshot to hide it until the band passes.
+   `::view-transition-old(root)` is `display: none` here, so the ink swapped
+   48ms after the press, before the band was on screen (measured 2026-12-25;
+   `playSweep` swaps at about 400ms, under it). Nothing throws.
+7. **Reduced motion**: `sweepApply` checks the preference and applies the ink
+   with no band, `withViewTransition` skips the iris and runs the swap, and
    `motion.css` kills the `--accent` transition. The ink and the paper arrive
    rather than travelling.
 
-`SweepProvider`'s settings are all decisions, documented in the file. The band
+The `SWEEP` settings in `lib/sweep.ts` are all decisions. The band
 is a **custom flat shader** (`lib/sweep-shader.ts`), not glimm's `createShader`
 and not `createMeshShader`. glimm's own edge is a 0.4% sine × `waveAmount`, so
 even 2 reads as a straight stripe (measured: crest x by row differed by ~1%).
@@ -1233,7 +1234,7 @@ colours is the whole event. A paper flip is not a band.
 - Imports use `@/*` for anything outside the current folder. Don't reach into
   `.claude/`.
 - `next/image` runs **unoptimized** under the static export (`images:
-{ unoptimized: true }` in `next.config.ts` — there is no optimizer to serve
+  { unoptimized: true }` in `next.config.ts` — there is no optimizer to serve
   a transform). It still earns its keep for lazy loading and layout
   reservation, but the file you commit is the file that ships: size and
   compress images by hand before committing them.
@@ -1398,7 +1399,7 @@ colours is the whole event. A paper flip is not a band.
 - **A control that swaps its own label reserves the wider string rather than
   resizing.** The copy chip grew 17.6px under the press that confirmed it. Both
   strings sit in one `.cp-slot` grid cell now with the idle one `visibility:
-hidden` — the same reserve-don't-animate move as the `.xp-note` slots, and for
+  hidden` — the same reserve-don't-animate move as the `.xp-note` slots, and for
   the same reason: `visibility` holds the space while leaving the accessibility
   tree, so the button has exactly one accessible name at a time.
 - **Direct manipulation covers everything tied to the hand, not just the thing
@@ -1525,7 +1526,7 @@ hidden` — the same reserve-don't-animate move as the `.xp-note` slots, and for
   padding), so an 820px iPad still got a scrolling axis. 900 is also where
   `.mechs` collapses. Both are rendered by `Career.tsx`; home.css swaps them.
 - **The open-source table's column rules are drawn by `.prow > :nth-child(n +
-2)`**, and the phone reset has to name that selector. A bare `.prow > *`
+  2)`**, and the phone reset has to name that selector. A bare `.prow > *`
   is out-ranked by it, so the rules survived the reset with their padding gone
   and sat flush against every name and spec under 640px.
 - **The open-source table is two-line entries under 640px** (number, name and
@@ -1622,10 +1623,9 @@ whole chunk group onto `/resume` and every essay a second after load. It is
 imperceptible — so the route-size numbers below are real on the network too.
 
 Measured first-load JS, gzip, excluding the `noModule` polyfill nothing at the
-browserslist floor fetches: **`/` 191 kB · `/resume` 168 kB · `/blog` 165 kB ·
-a blog post 228 kB · 404 165 kB.** (Measured 2026-09-08, on the build that
-added fig. 3. `/` is 30 kB lighter than this table used to say because
-Specimens became a server component; fig. 3 itself adds no JavaScript at all.) Measure it by summing the gzip of every
+browserslist floor fetches: **`/` 193 kB · `/resume` 168 kB · `/blog` 166 kB ·
+a blog post 242 kB · 404 166 kB.** (Measured 2026-12-25, on Next 16.5 with
+`GlimmProvider` gone, which took about 14 kB off every route.) Measure it by summing the gzip of every
 `<script src>` in the prerendered HTML under `.next/server/app/`; Next no longer
 prints the table.
 
@@ -1677,7 +1677,7 @@ in the built HTML, not from the manifest's module list.
 - ❌ Change a colour in `styles/press/tokens.css` without updating its hex mirror in `lib/ink.ts` — the OG cards and the icons read the mirror.
 - ❌ Reintroduce press runs, `data-mode`, `mg_mode`, or a third palette axis.
 - ❌ Run a glimm sweep for a paper flip. Theme is the iris in `lib/vt.ts`; layering both is two animations, and the band always enters from an edge.
-- ❌ Call glimm's `sweep()` directly for a state change. Use `sweepApply()`, or a hidden tab eats the swap.
+- ❌ Call glimm's `playSweep()` directly for a state change, or bring back `GlimmProvider`. Use `sweepApply()`, or a hidden tab eats the swap.
 - ❌ Import `react-spectrum` by its bare name, or delete `react-spectrum.d.ts`.
 - ❌ Add a rounded corner that is not `--r-chip` or `--r-point`, or a `box-shadow`. Depth is line weight.
 - ❌ Ship anything at `opacity: 0` waiting for a scroll. The three one-shot draw-ins in `motion.css` are the whole allowance.
@@ -1722,3 +1722,11 @@ in the built HTML, not from the manifest's module list.
 | Audience, argument, voice, copy rules  | [PRODUCT.md](PRODUCT.md) |
 | Visual system, tokens, "what to avoid" | [DESIGN.md](DESIGN.md)   |
 | Site overview (human-readable)         | [README.md](README.md)   |
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->

@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import { pressFontVars } from "@/lib/fonts";
-import { SweepProvider } from "@/components/providers/SweepProvider";
 import { ThemeProvider } from "@/components/providers/ThemeProvider";
 import { FXProvider } from "@/components/providers/FXProvider";
 import { InkProvider } from "@/components/providers/InkProvider";
@@ -164,21 +163,17 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           ))}
       </head>
       <body>
-        {/* SweepProvider is outermost of the four because both of the
-            providers below it hand their state change to the sweep to carry. */}
-        <SweepProvider>
-          <ThemeProvider>
-            <FXProvider>
-              <ShortcutProvider>
-                <InkProvider>
-                  {children}
-                  <HintLayer />
-                  <ShortcutHelp />
-                </InkProvider>
-              </ShortcutProvider>
-            </FXProvider>
-          </ThemeProvider>
-        </SweepProvider>
+        <ThemeProvider>
+          <FXProvider>
+            <ShortcutProvider>
+              <InkProvider>
+                {children}
+                <HintLayer />
+                <ShortcutHelp />
+              </InkProvider>
+            </ShortcutProvider>
+          </FXProvider>
+        </ThemeProvider>
         <WebVitals />
         <Analytics />
       </body>

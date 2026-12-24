@@ -10,7 +10,6 @@ import {
 } from "react";
 import { DEFAULT_INK, INK_HEX_DARK, INKS, STORAGE_KEYS, isInkId, type InkId } from "@/lib/ink";
 import { useFX } from "@/components/providers/FXProvider";
-import { useGlimm } from "glimm/react";
 import { sweepApply } from "@/lib/sweep";
 import { track } from "@/lib/analytics";
 
@@ -54,7 +53,6 @@ export function InkProvider({ children }: { children: React.ReactNode }) {
   // than a ref because two picks of the same swatch are the same `ink` value,
   // and a ref would leave the second one holding the first one's origin.
   const [origin, setOrigin] = useState<Origin>(null);
-  const { sweep } = useGlimm();
 
   useEffect(() => {
     const initial = readInk();
@@ -83,15 +81,15 @@ export function InkProvider({ children }: { children: React.ReactNode }) {
       // is a veil of light, and the light-ground pigments are too dark to be
       // one.
       const hex = INK_HEX_DARK;
-      sweepApply(sweep, write, {
-        band: { kind: "pair", hexes: [hex[from], hex[ink]] },
+      sweepApply(write, {
+        hexes: [hex[from], hex[ink]],
         direction: origin ? "ltr" : "ttb",
       });
     }
     try {
       localStorage.setItem(STORAGE_KEYS.ink, ink);
     } catch {}
-  }, [ink, origin, hydrated, sweep]);
+  }, [ink, origin, hydrated]);
 
   const fx = useFX();
 

@@ -1,64 +1,52 @@
-import type { SweepFn, SweepHandle } from "glimm/react";
+import type { ShaderController, SweepHandle, SweepOptions } from "glimm";
 
 /**
- * How the band is coloured, as hexes rather than as a built palette.
- *
- * `accentPair` pins its two endpoints exactly. An ink pick is those two
- * inks. A paper flip is the iris in `lib/vt.ts`, not a band.
+ * The band's settings. Ink only: a paper flip is the iris in lib/vt.ts, since
+ * a band from the left is what made the theme switch flicker. `swellAmount`
+ * stays 0 or the shader draws a white ridge.
  */
-export type Band = { kind: "pair"; hexes: [string, string] };
-
-/**
- * glimm's root module: the oklch maths behind both palette builders. 13.2 kB
- * gzip, and it used to sit in the root layout chunk on every route because
- * three providers imported from it at the top level -- so a reader who only
- * ever read a blog post still paid for the machinery that repigments the
- * sheet. The wavy shader (`sweep-shader.ts`) is fetched in the same tick.
- *
- * `glimm/react` carries its own copy of the colour helpers but does not export
- * them, so moving one import and not the others buys nothing: the module comes
- * back for whichever is left. All three go through here instead, and the fetch
- * happens on the first palette change.
- */
-type GlimmMod = typeof import("glimm");
-let loading: Promise<GlimmMod> | null = null;
-let wavy: (typeof import("./sweep-shader"))["createWavyShader"] | null = null;
-
-function loadGlimm() {
-  loading ??= Promise.all([import("glimm"), import("./sweep-shader")]).then(([g, s]) => {
-    wavy = s.createWavyShader;
-    return g;
-  });
-  return loading;
-}
-
-export function sweepShader(
-  opts: Parameters<NonNullable<typeof wavy>>[0],
-): ReturnType<NonNullable<typeof wavy>> {
-  return wavy?.(opts) ?? null;
-}
-
-/**
- * The two controls the interrupt below needs. glimm exports the full
- * `ShaderController` type from its root entry but not from `glimm/react`, and
- * this file has no business with the rest of it.
- */
-type BandControls = {
-  setProgress: (p: number) => void;
-  setAlpha: (a: number) => void;
-  canvas?: HTMLCanvasElement;
+const SWEEP: SweepOptions = {
+  sweepMs: 760,
+  outroMs: 60,
+  midpoint: 0.48,
+  easing: "linear",
+  bandTight: 13,
+  waveAmount: 1,
+  rippleAmount: 1,
+  waveSpeed: 0.8,
+  brightness: 0.9,
+  peakAlpha: 0.85,
+  swellAmount: 0,
 };
 
 /**
- * The band's shader controller, handed over by `SweepProvider` the first time
- * glimm builds one. It is here rather than in a context because the only thing
- * that ever needs it is the interrupt below, and that runs from inside
- * `sweepApply` rather than from a component.
+ * Fetched on the first ink pick, so a reader who never touches the palette
+ * pays for neither. Not memoised: `import()` caches a success and retries a
+ * failure, and a kept rejection would lose the band until a reload.
+ *
+ * `playSweep` and not `GlimmProvider`: since 0.3.1 the provider's `sweep()`
+ * runs inside `document.startViewTransition` and applies the change at once,
+ * trusting the old page snapshot to hide it until the band has passed. This
+ * site hides that snapshot (`::view-transition-old(root)` in base.css), so the
+ * ink snapped on the press and the band crossed a sheet already repainted.
+ * `playSweep` only drives the controller, and the swap stays at the midpoint.
  */
-let controller: BandControls | null = null;
+const loadGlimm = () => Promise.all([import("glimm"), import("./sweep-shader")]);
 
-export function setSweepController(c: BandControls) {
-  controller = c;
+/** The band's canvas and its shader, built once, on the first sweep. */
+let controller: ShaderController | null = null;
+
+function ensureController(create: (typeof import("./sweep-shader"))["createWavyShader"]) {
+  if (controller) return controller;
+  const canvas = document.createElement("canvas");
+  canvas.setAttribute("aria-hidden", "true");
+  // z-index 60: over the sheet, under the header's 70 (see `.hd`).
+  canvas.style.cssText =
+    "position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60";
+  document.body.append(canvas);
+  controller = create({ canvas });
+  if (!controller) canvas.remove();
+  return controller;
 }
 
 /** The sweep still crossing the sheet, if there is one. */
@@ -94,11 +82,10 @@ let seq = 0;
  * wound back to the start before the next one plays. Every press gets a pass.
  */
 export function sweepApply(
-  sweep: SweepFn,
   apply: () => void,
-  options: { band: Band; direction: "ltr" | "ttb" },
+  /** `hexes` is the ink being replaced, then the one replacing it. */
+  { hexes, direction }: { hexes: [string, string]; direction: "ltr" | "ttb" },
 ) {
-  const id = ++seq;
   const prev = inFlight;
   if (prev) {
     // The change it was carrying still has to happen, and now rather than on
@@ -109,10 +96,15 @@ export function sweepApply(
     controller?.setAlpha(0);
     inFlight = null;
   }
+  // After the interrupt, so the landing above still counts as current.
+  const id = ++seq;
+
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return apply();
 
   let ran = false;
   const once = () => {
-    if (ran) return;
+    // A newer press has its own ink to apply, and this one would undo it.
+    if (ran || id !== seq) return;
     ran = true;
     apply();
   };
@@ -124,15 +116,18 @@ export function sweepApply(
     window.clearTimeout(guard);
   };
 
-  loadGlimm().then((g) => {
+  loadGlimm().then(([g, s]) => {
     // A second press while the first was still fetching: that press owns the
     // band now, and this one is already stale. The interrupt above could not
     // catch it, because nothing was in flight yet to catch.
     if (id !== seq) return land();
-    const { band, direction } = options;
-    const handle = sweep(once, {
-      palette: g.accentPair(band.hexes[0], band.hexes[1]),
+    const ctrl = ensureController(s.createWavyShader);
+    if (!ctrl) return land();
+    const handle = g.playSweep(ctrl, {
+      ...SWEEP,
+      palette: g.accentPair(...hexes),
       direction,
+      onMidpoint: once,
     });
     const settle = () => {
       window.clearTimeout(guard);

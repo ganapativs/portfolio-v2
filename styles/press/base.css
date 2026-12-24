@@ -173,7 +173,7 @@ kbd {
    ROUTE TRANSITIONS
 
    Palette changes do not all come through here. An ink pick is a glimm band
-   (`SweepProvider`). A paper flip is the iris in `.vt-recolor-radial` below,
+   (`lib/sweep.ts`). A paper flip is the iris in `.vt-recolor-radial` below,
    because a band always enters from an edge and the control is not on that
    edge. What is left in this block is the route swap.
    --------------------------------------------------------------------------- */
