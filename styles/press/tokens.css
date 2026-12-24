@@ -188,7 +188,7 @@
   /* The coordinated ink tween. One transition on the token itself, so every
      consumer moves together. A pointer pick has the glimm band over the top of
      it, so the tween is what the reader sees underneath the band rather than
-     something competing with it. See components/providers/SweepProvider.tsx. */
+     something competing with it. See lib/sweep.ts. */
   transition: --accent var(--dur-ink) var(--ease-out);
 }
 
