@@ -147,7 +147,7 @@ export const roles: Role[] = [
     bullets: [
       "Architect of the company's customer-facing AI assistant and a knowledge base of specs, docs, search and more: web search, generating PDF, Excel, presentation and CSV files, reading images and all of those formats, intent-based routing across multiple model providers optimised for speed and cost with high accuracy and quality, a tools and skills layer, versioned prompts behind an evaluation harness, and audit-grade logging. Shipped and hardened since, while running the broader engineering queue.",
       "Architected the MCP server surface and shipped its first version: read-only connectors behind OAuth, so AI coding clients reach the API without a pasted key; now co-owned with the team.",
-      "Built Chukki and @microcharts/react on my own time. Chukki is a native Swift Mac app putting live windows from Chrome, Safari, Firefox, Brave, Edge and Dia on one infinite canvas. microcharts ships 106 zero-dependency React chart types at 1-7 kB gzip.",
+      "Built Chukki and @microcharts/react on my own time. Chukki is a zero-dependency Swift Mac workdesk for live browser windows and opt-in apps on one infinite canvas, with ScreenCaptureKit capture, Vision OCR and a Command Bar. microcharts ships 106 React chart types at 1-7 kB gzip.",
       "Cross-stack performance program (native browser image loading with DPR-aware URLs, compression on portal assets, render profiling, a framework-level scroll / re-render / CSS pass) and both PDF surfaces: the viewer rewrite in the internal component library, consumed by every product surface that displays a document, and the hardened server-side report pipeline.",
     ],
   },
@@ -227,7 +227,7 @@ export const flagships: Flagship[] = [
     lang: "Swift",
     license: "MIT",
     blurb:
-      "Native Swift Mac app putting live windows from Chrome, Safari, Firefox, Brave, Edge and Dia on one infinite canvas.",
+      "Zero-dependency Swift Mac workdesk putting live browser windows (Chrome, Safari, Firefox, Brave, Edge, Dia) and opt-in apps on one infinite canvas, with Command Bar, capture and Vision OCR.",
   },
   {
     name: "@microcharts/react",
@@ -470,4 +470,4 @@ export const speaking: Talk[] = [
  * on every deploy teaches crawlers to ignore it; the same argument applies to
  * a line a reader can see. Edit this when the content changes.
  */
-export const lastUpdatedISO = "2026-12-23";
+export const lastUpdatedISO = "2026-12-30";

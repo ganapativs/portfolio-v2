@@ -13,8 +13,8 @@ import { SITE_URL } from "@/lib/jsonld";
 const SURFACE_UPDATED: Record<string, string> = {
   // The schematic redesign: the home sheet and the CV were both rewritten,
   // then swept for copy and metadata drift in the pre-ship review.
-  "": "2026-08-31",
-  "/resume": "2026-08-31",
+  "": "2026-12-30",
+  "/resume": "2026-12-30",
 };
 
 // Relative priority *within this site* — not a claim about the wider web.
