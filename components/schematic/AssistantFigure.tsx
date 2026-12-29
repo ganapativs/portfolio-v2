@@ -59,10 +59,7 @@ function Box({ a, b }: { a: [number, number, number]; b: [number, number, number
         className="rf"
         points={pts([P(x1, y1, z0), P(x1, y0, z0), P(x1, y0, z1), P(x1, y1, z1)])}
       />
-      <polygon
-        className="tf"
-        points={pts([P(x0, y0, z1), P(x1, y0, z1), P(x1, y1, z1), P(x0, y1, z1)])}
-      />
+      <polygon points={pts([P(x0, y0, z1), P(x1, y0, z1), P(x1, y1, z1), P(x0, y1, z1)])} />
     </>
   );
 }
@@ -167,10 +164,7 @@ function DrawerShape({ d, open }: { d: (typeof DRAWERS)[number]; open: boolean }
               Q(inner, -OPEN, z1 - 7),
             ])}
           />
-          <polygon
-            className="tf"
-            points={pts([Q(a, 0, z1), Q(b, 0, z1), Q(b, lip, z1), Q(a, lip, z1)])}
-          />
+          <polygon points={pts([Q(a, 0, z1), Q(b, 0, z1), Q(b, lip, z1), Q(a, lip, z1)])} />
           <polygon
             className={side}
             points={pts([Q(near, 0, z0), Q(near, lip, z0), Q(near, lip, z1), Q(near, 0, z1)])}
@@ -318,7 +312,6 @@ export function AssistantFigure({ fig, body }: { fig: string; body: string }) {
           {/* The question. Drawn before the printer, so it slides in under it. */}
           <g className="cab-slip" style={{ "--ux": KX, "--uy": -KY } as React.CSSProperties}>
             <polygon
-              className="tf"
               points={pts([
                 P(34, 110, DESK),
                 P(108, 110, DESK),

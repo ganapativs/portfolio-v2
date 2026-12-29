@@ -1349,6 +1349,10 @@ colours is the whole event. A paper flip is not a band.
   sets `--d`, how far it is out. The one number in both files is 30: `OPEN` is
   how deep the drawer is drawn, and the open rule slides it that far. Raise one
   alone and the drawer comes out with no back.
+- **Fig. 1 takes its tones from fig. 2**: `--rule-2` outlines on the plate's own
+  `--raise`, `--ink-2` for labels, and the accent only on what is live. It shipped
+  first with every edge in `--ink` and a `--paper` top, which made it the
+  brightest thing in the row on both grounds, and the owner read it as a patch.
 - **A drawer is drawn whole and clipped by the space in front of its opening.**
   That is what lets one transform open it, with no path recomputed. The clip is
   on a parent that does not move; on the moving group it would travel with the
@@ -1357,7 +1361,7 @@ colours is the whole event. A paper flip is not a band.
   pointer and everything that slides is `pointer-events: none`. A target that
   moves on hover leaves the pointer, closes, lands back under it and oscillates.
 - **What survives on an isometric face** is strokes along the face's own two axes,
-  a few solid fills, and mono type at 13px on a slope this shallow. Curves and
+  a few solid fills, and mono type at 12px on a slope this shallow. Curves and
   free angles close up.
 - **Fig. 7 is a figure like the rest and carries `fig. 7 · process` plus an
   `<h2>`.** It had the plate label alone, so the largest drawing on the sheet was

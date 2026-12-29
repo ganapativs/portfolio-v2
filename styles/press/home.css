@@ -251,10 +251,14 @@
   width: 100%;
   height: auto;
 }
+/* The tones are fig. 2's: outlines in the emphasised rule, faces in the plate's
+   own ground, ink-2 for what is written on them and the ink only on what is
+   live. With every edge in --ink and the top in --paper, the cabinet was the
+   brightest thing in the row and read as pasted on. */
 .cab polygon {
   fill: var(--raise);
-  stroke: var(--ink);
-  stroke-width: 1.1;
+  stroke: var(--rule-2);
+  stroke-width: 1;
   stroke-linejoin: round;
   transition:
     stroke var(--dur-fast) var(--ease-out),
@@ -263,12 +267,9 @@
 .cab .rf {
   fill: var(--sunk);
 }
-.cab .tf {
-  fill: var(--paper);
-}
 .cab path {
   fill: none;
-  stroke: var(--ink-2);
+  stroke: var(--rule-2);
   stroke-width: 1;
   transition:
     stroke var(--dur-fast) var(--ease-out),
@@ -276,31 +277,24 @@
 }
 .cab text {
   font-family: var(--f-mono);
-  font-size: 13px;
-  fill: var(--ink);
+  font-size: 12px;
+  fill: var(--ink-2);
   transition: fill var(--dur-fast) var(--ease-out);
 }
 .cab .cab-word {
   font-size: 11px;
   fill: var(--ink-3);
 }
-.cab .cab-line {
-  stroke: var(--rule-2);
-}
 .cab .cab-slot,
 .cab .cab-hole,
 .cab .cab-floor {
-  fill: var(--rule);
+  fill: var(--rule-3);
 }
 .cab .cab-card {
-  stroke: var(--ink-2);
-  stroke-width: 0.8;
-}
-.cab .cab-key {
-  stroke-width: 0.9;
+  stroke: var(--rule);
 }
 .cab .cab-key[data-lit="true"] {
-  fill: var(--ink-2);
+  fill: var(--accent);
 }
 
 /* A drawer is out by --d, in the drawing's own units, along the axis its side
@@ -331,6 +325,9 @@
 .cab-drawer[data-open="true"] :is(polygon, .cab-pull) {
   stroke: var(--accent);
 }
+.cab .cab-drawer[data-open="true"] .cab-card {
+  stroke: var(--accent-line);
+}
 .cab-drawer[data-open="true"] .cab-label {
   fill: var(--accent);
 }
@@ -349,9 +346,6 @@
 .cab[data-on="true"] .cab-slip {
   --d: 16;
 }
-.cab[data-on="true"] .cab-key[data-lit="true"] {
-  fill: var(--accent);
-}
 
 /* The answer. The old sheet drops back into the slot quickly and the new one
    feeds out after it, once the drawers are moving: read, then print. */
@@ -364,22 +358,19 @@
   transform: none;
   transition: transform var(--dur-base) var(--ease-out) 120ms;
 }
-.cab .cab-sheet polygon {
-  fill: var(--paper);
-}
 .cab .cab-head {
-  stroke: var(--ink);
+  stroke: var(--ink-2);
   stroke-width: 2;
 }
+.cab .cab-ink {
+  stroke: var(--ink-2);
+}
 .cab .cab-fill {
-  fill: var(--ink-2);
+  fill: var(--accent);
   stroke: none;
 }
 .cab[data-on="true"] .cab-sheet :is(polygon, .cab-ink) {
   stroke: var(--accent);
-}
-.cab[data-on="true"] .cab-fill {
-  fill: var(--accent);
 }
 
 .cab-jobs {
