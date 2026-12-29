@@ -3,10 +3,28 @@ import { useEffect, useRef, useState } from "react";
 import { useFX } from "@/components/providers/FXProvider";
 import { useReducedMotion } from "@/components/schematic/useReducedMotion";
 
-const POSTER = "/posts/chukki-browser-windows-on-an-infinite-canvas/tour-poster.webp";
-const VIDEO = "/posts/chukki-browser-windows-on-an-infinite-canvas/tour.mp4";
+const DEFAULT_POSTER = "/posts/chukki-browser-windows-on-an-infinite-canvas/tour-poster.webp";
+const DEFAULT_VIDEO = "/posts/chukki-browser-windows-on-an-infinite-canvas/tour.mp4";
+const DEFAULT_CAPTION =
+  "Live browser windows on one canvas: zoom, stack, swap, launcher, and worlds.";
+const DEFAULT_ARIA =
+  "Four-finger tap zooms into a browser window on Chukki's canvas, then moves, resizes, stacks and swaps windows, opens the launcher, and changes the world behind them";
 
-export function ChukkiTour({ width = 1200, height = 752 }: { width?: number; height?: number }) {
+export function ChukkiTour({
+  src = DEFAULT_VIDEO,
+  poster = DEFAULT_POSTER,
+  caption = DEFAULT_CAPTION,
+  ariaLabel = DEFAULT_ARIA,
+  width = 1200,
+  height = 752,
+}: {
+  src?: string;
+  poster?: string;
+  caption?: string;
+  ariaLabel?: string;
+  width?: number;
+  height?: number;
+}) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const reduced = useReducedMotion();
   const fx = useFX();
@@ -57,23 +75,21 @@ export function ChukkiTour({ width = 1200, height = 752 }: { width?: number; hei
       <div className="chk-tour-frame">
         <video
           ref={videoRef}
-          src={VIDEO}
-          poster={POSTER}
+          src={src}
+          poster={poster}
           width={width}
           height={height}
           muted
           loop
           playsInline
           preload="metadata"
-          aria-label="Four-finger tap zooms into a browser window on Chukki's canvas, then moves, resizes, stacks and swaps windows, opens the launcher, and changes the world behind them"
+          aria-label={ariaLabel}
           onPlay={() => setPlaying(true)}
           onPause={() => setPlaying(false)}
         />
       </div>
       <figcaption className="chk-tour-bar">
-        <span className="chk-tour-cap">
-          Live browser windows on one canvas: zoom, stack, swap, launcher, and worlds.
-        </span>
+        <span className="chk-tour-cap">{caption}</span>
         <button
           type="button"
           className="chk-tour-btn"

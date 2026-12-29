@@ -29,6 +29,33 @@ export type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "chukki-from-browser-canvas-to-mac-workdesk",
+    title: "Chukki, from browser canvas to Mac workdesk",
+    date: "2026-12-29",
+    spoiler:
+      "How living inside Chukki turned it into a daily Mac workdesk: Command Bar, persistent splits, tooltip-proof capture, Vision OCR, live cutouts, Canvas Apps, and 0.4s full-screen video.",
+    tag: "macos",
+    read: "7 min",
+    accent: "bottle",
+    draft: false,
+    cover: "cover.webp",
+    coverAspect: "2 / 1",
+    keywords: [
+      "Chukki",
+      "macOS workdesk",
+      "infinite canvas",
+      "Command Bar",
+      "window screenshots",
+      "Vision OCR",
+      "Wipe Compare",
+      "Canvas Apps",
+      "ScreenCaptureKit",
+      "CGVirtualDisplay",
+      "macOS window manager",
+      "Swift",
+    ],
+  },
+  {
     slug: "chukki-browser-windows-on-an-infinite-canvas",
     title: "Introducing Chukki: live browser windows on one infinite canvas",
     date: "2026-12-23",
