@@ -25,7 +25,9 @@ import { Socials } from "@/components/schematic/Socials";
  * build draws the sets, the client only flips visibility), so it ships as
  * HTML and its twenty-five chart builds never enter a client chunk at all.
  */
-const Exploded = dynamic(() => import("@/components/schematic/Exploded").then((m) => m.Exploded));
+const AssistantFigure = dynamic(() =>
+  import("@/components/schematic/AssistantFigure").then((m) => m.AssistantFigure),
+);
 const ChukkiFigure = dynamic(() =>
   import("@/components/schematic/ChukkiFigure").then((m) => m.ChukkiFigure),
 );
@@ -133,7 +135,7 @@ export default async function HomePage() {
               w.tracxn.com
             </a>
           </p>
-          <Exploded fig="fig. 1 · exploded view" body={ASSISTANT.body} />
+          <AssistantFigure fig="fig. 1 · filing cabinet" body={ASSISTANT.body} />
         </article>
 
         <article className="panel">

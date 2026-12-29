@@ -69,7 +69,7 @@ navigation. The article as written.
 
 - ${identity.jobTitle} at Tracxn, in Bengaluru, India. He started there as a software engineer in September 2015 and has held five titles since
 - ${CAREER_YEARS} years in. The first job was a web frontend internship at Thinkappz in 2013. He has never been an intern at Tracxn
-- Current work: architect of Tracxn's customer-facing AI assistant over private-market data (web search, generating PDF, Excel, presentation and CSV files, reading images and those formats, routed for speed, cost, accuracy and quality) and of the API documentation portal it lives in
+- Current work: architect of Tracxn's customer-facing AI assistant over private-market data (searches Tracxn's records and the web, answers with tables, charts and links, reads images and attached files, generates PDF, Word, Excel, PowerPoint, CSV and JSON files, saves lists, searches and alerts once the user confirms, routed for speed, cost, accuracy and quality) and of the API documentation portal it lives in
 - ${PUBLIC_WORK.repos} original public repositories on GitHub (${PUBLIC_WORK.reposIncludingForks} in total, the rest forks of record), ${STARS_ROUNDED} stars across the originals, ${PUBLIC_WORK.npm} npm packages
 - bttn.css, a CSS button library from 2016, has ${BTTN_STARS.toLocaleString("en-US")} stars
 - chukki is a native Mac workdesk (Swift, MIT, zero external packages) that puts live browser windows (Chrome, Safari, Safari Technology Preview, Firefox, Brave, Edge and Dia) and opt-in Mac apps on one infinite canvas, with a Command Bar, persistent splits, Wipe Compare, tooltip-proof screenshots, H.264 recording and Vision OCR

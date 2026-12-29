@@ -232,13 +232,15 @@ export const CHART: readonly { x: number; y: number; story: string; promotion?: 
  * no internal metrics, no customer names, nothing from the source. The shape of
  * the decisions is public-safe and is the interesting part anyway.
  *
- * The first two sentences describe Tracxn from its own published coverage
- * (w.tracxn.com/about-us), not from memory. If they restate it, restate this.
+ * What it can do, here and in the four jobs in AssistantFigure.tsx, is checked
+ * against the product page `href` points at, and the file formats and the
+ * confirm step against the team's own docs. If a feature is only open to staff
+ * there, it does not go here.
  */
 export const ASSISTANT = {
-  href: "https://w.tracxn.com/tracxn-ai-assistant",
+  href: "https://w.tracxn.com/tracxn-ai-suite/ai-assistant",
   meta: "2026 · at Tracxn · shipping",
-  body: "Tracxn is a private-market data platform. Millions of companies, investors, funding rounds and cap tables, across fifty countries. The assistant searches it and the web, reads images and documents, and generates PDF, Excel, presentation and CSV files.",
+  body: "Tracxn is a private-market data platform. Ask in plain language, and the assistant picks a model, reads what it needs and answers with links to the records. Every new prompt has to pass the evals before it ships.",
 } as const;
 
 export const MICROCHARTS = {
