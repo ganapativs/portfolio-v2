@@ -16,7 +16,7 @@ They skim. They came for proof. They stay if the page has a point of view and do
 
 ## Product Purpose
 
-meetguns.com is the portfolio of Ganapati V S, a full-stack engineer. It is a living engineering drawing of the engineer: one sheet with eight figures on it. Nothing is styled to look technical. Things are actually drawn: exploded views, dimension brackets, a detail callout under a real loupe, a parts list, a revision list.
+meetguns.com is the portfolio of Ganapati V S, a full-stack engineer. It is a living engineering drawing of the engineer: one sheet with eight figures on it. Nothing is styled to look technical. Things are actually drawn: a filing cabinet with working drawers, dimension brackets, a detail callout under a real loupe, a parts list, a revision list.
 
 The previous design was a printed press sheet, warm and hand-made. This one is cooler and more exact, and it earns attention by being correct rather than by being charming.
 
@@ -26,6 +26,7 @@ The reader should feel: this person is precise, and they are not overselling. Su
 
 **Everything on this sheet is the real thing.** That is the whole claim, and every figure is chosen to make it rather than to illustrate it:
 
+- Fig. 1 is a model of the assistant rather than the assistant itself: a cabinet whose left drawers are what it reads and whose right drawers are what it writes. Every drawer is a feature that customers have, checked against the public product page.
 - Fig. 2 is Chukki's infinite canvas with five interactive tiles and its four-dot tap zoom.
 - Fig. 3's chart tray is the shipped `@microcharts/react` components, taking the live ink through the token bridge. A hand-drawn approximation would have quietly argued against the panel it sits in.
 - Fig. 4 plots all 1,040 of scale of time's real sourced milestones on a logarithmic spiral.
@@ -58,7 +59,7 @@ One sheet with registration ticks at the corners, a measuring edge down the left
 
 These are hard. They are not style preferences.
 
-- **No drawing-office jargon in front of the reader.** The conceit is in the figures, not in the labels. The header's rule says Home, Writing, Résumé or Essay; the panels say "Open source" and "Writing"; the fig. 5 label says "timeline". "General arrangement", "Specification sheet", "Revision index", "dimension record" and "the written record, newest first" were all removed on 2026-09-03 as mannered. A reader who came for a CV should never have to decode a label. Figure labels that name a real drawing type a reader can picture (exploded view, detail callout) stay.
+- **No drawing-office jargon in front of the reader.** The conceit is in the figures, not in the labels. The header's rule says Home, Writing, Résumé or Essay; the panels say "Open source" and "Writing"; the fig. 5 label says "timeline". "General arrangement", "Specification sheet", "Revision index", "dimension record" and "the written record, newest first" were all removed on 2026-09-03 as mannered. A reader who came for a CV should never have to decode a label. Figure labels that name a real drawing type a reader can picture (filing cabinet, detail callout) stay.
 - **Zero em dashes and zero en dashes in visible copy.** Not in prose, not in labels, not in captions, not in metadata strings, not in alt text. Use a full stop, a comma, a colon, or the middot the drawing already uses as a separator. Every one was removed deliberately; do not let one back in.
 - **Never the nickname "Guns".** The domain is meetguns.com and the handle is historical. In copy he is Ganapati V S, or "I".
 - **First person, present tense.** "I am a full-stack engineer." Not "Ganapati is", not "we".

@@ -197,7 +197,7 @@ app/
 components/
   schematic/         The design. Sheet, Header, Ruler, DitherField, TitleBlock, PageFX, Mark,
                      Caption,
-                     Portrait, Exploded, Loupe, Specimens, ChukkiFigure, ScaleFigure, SpectrumDemo, SgbFigure, Career,
+                     Portrait, AssistantFigure, Loupe, Specimens, ChukkiFigure, ScaleFigure, SpectrumDemo, SgbFigure, Career,
                      PartsList, Pipeline, CopyEmail, Socials, EssayShell, PrintCV, and two
                      hooks: useCoarsePointer, useReducedMotion
                      (which also exports `approach`, the frame-rate-independent lerp every
@@ -1336,34 +1336,29 @@ colours is the whole event. A paper flip is not a band.
   is why fig. 1's glyphs faded rather than drew, back when the draw-in
   existed, and it still binds anything new that dash-draws a
   non-scaling-stroke path.)
-- **A glyph drawn on an isometric face is built from that face's two axes.**
-  The projection in `Exploded.tsx` turns a horizontal into a line sloping
-  down-right and a vertical into one sloping down-left. Rectangles and axis-
-  parallel runs read as figures lying on the surface; free angles and curves
-  close up into mush. Three sets of symbols were lost before the rest of the
-  rule was found: **the face has to be round enough to draw on** (190 x 80,
-  about 2.4:1 — at the 3.5:1 it started with, a square came out as a
-  46-degree rhombus and nothing survived), **four strokes is the ceiling**, and
-  **one solid fill** is the only mark that reliably singles something out after
-  the shear. Prototype glyph sets against the face before committing: a symbol
-  that reads flat tells you nothing about how it reads on the slab.
-- **A glyph's hover story is transform-only.** Each stroke in `PARTS`
-  (`Exploded.tsx`) can carry an `act` class (`write`, `pop`, `part-*`, `plug`)
-  that home.css animates while the slab is on: scales and translates in the
-  glyph's local plane, which land on the face's axes after the projection. No
-  dash-draw here, ever — the pathLength trap below. One local unit is about 2px
-  on screen. The stack also parts at the hovered seam (`data-rel="above|below"`
-  on the slabs, written by React), and the hovered row's leader inks accent —
-  its draw-in transition keeps its delay inside the shorthand, because a bare
-  `transition-delay` would sit on the hover stroke change too.
-- **A slab's hit target never moves; its drawing does.** Each slab is a static
-  `.hit` hexagon (pointer-events: fill, nothing painted) plus a `.lift` group
-  holding everything visible, pointer-inert, that the hover transforms move. A
-  slab that was its own hit target lifted out from under a pointer on its edge
-  and oscillated: enter, lift, leave, drop, enter. Style slab polygons through
-  `.lift polygon`, never bare `polygon` — at `[data-on] polygon` specificity
-  the accent stroke out-ranks `.hit`'s `stroke: none` and inks the invisible
-  hexagon.
+- **Fig. 1 is a filing cabinet, and `JOBS` in `AssistantFigure.tsx` is the whole
+  model.** Left drawers read, right drawers write, and a job names the drawers it
+  opens and the sheet it prints. Two things have to stay true. **Every drawer is
+  opened by at least one job**, or it is furniture. And **every drawer, job and
+  note is a feature customers have**: check the product
+  page `ASSISTANT.href` points at, not only the internal docs, which also
+  describe staff-only features. It replaced an exploded stack of five layers on
+  2026-12-30, which named the parts and never said what the thing does.
+- **The cabinet has one projection (`KX`, `KY`) and the CSS does not restate
+  it.** Each drawer hands its axis to home.css as `--ux`/`--uy`, and home.css only
+  sets `--d`, how far it is out. The one number in both files is 30: `OPEN` is
+  how deep the drawer is drawn, and the open rule slides it that far. Raise one
+  alone and the drawer comes out with no back.
+- **A drawer is drawn whole and clipped by the space in front of its opening.**
+  That is what lets one transform open it, with no path recomputed. The clip is
+  on a parent that does not move; on the moving group it would travel with the
+  drawer.
+- **A drawer's hit target never moves.** `.cab-hole`, the recess, takes the
+  pointer and everything that slides is `pointer-events: none`. A target that
+  moves on hover leaves the pointer, closes, lands back under it and oscillates.
+- **What survives on an isometric face** is strokes along the face's own two axes,
+  a few solid fills, and mono type at 13px on a slope this shallow. Curves and
+  free angles close up.
 - **Fig. 7 is a figure like the rest and carries `fig. 7 · process` plus an
   `<h2>`.** It had the plate label alone, so the largest drawing on the sheet was
   the only one absent from the document outline. It sits outside `.panel`, so
@@ -1465,10 +1460,10 @@ colours is the whole event. A paper flip is not a band.
   the declared gap never applies at all. And an auto margin resolves to **zero**
   when there is no free space, which is exactly the case for a plate that is not
   being stretched by a taller neighbour: `.spectrum` sat flush against its
-  paragraph on desktop because it is the tallest thing in its row, and `.xp` sat
+  paragraph on desktop because it is the tallest thing in its row, and fig. 1 sat
   flush against the meta line at every width below 900 because a one-column
   plate is only as tall as its contents. Padding is not distributable, so it
-  survives both. `.xp`, `.spectrum` and `.lp-stage` all carry the floor as
+  survives both. `.cab`, `.spectrum` and `.lp-stage` all carry the floor as
   padding now.
 - **The loupe is 34px (`R = 17` in `Loupe.tsx`, `.loupe` in home.css) and the
   sentence's leading is 2.3 because of it.** At 58px on a 35px line the ring
@@ -1511,7 +1506,7 @@ colours is the whole event. A paper flip is not a band.
   a 300-unit box, and `HIT` is 12, which is 38px on the 480 cap and 29px at the
   narrowest the plate gets. Move a mark and re-check both.
 - **Six project figures in three asymmetric pairs.** `.mechs` (1fr / 1.18fr,
-  collapses at 900) holds fig. 1 (`Exploded`) and fig. 2 (`ChukkiFigure`);
+  collapses at 900) holds fig. 1 (`AssistantFigure`) and fig. 2 (`ChukkiFigure`);
   `.mechs-mid` (1.16fr / 1fr, collapses at 900) holds fig. 3 (`Loupe` +
   `Specimens`) and fig. 4 (`ScaleFigure`); `.mechs2` (1fr / 1.06fr, collapses at 640) holds fig. 5 (`SgbFigure`) and fig. 6 (`SpectrumDemo`). Adding Chukki
   turned the five-figure spanning layout back into three clean rows of two with
@@ -1535,15 +1530,14 @@ colours is the whole event. A paper flip is not a band.
   put the spec on three lines a row. The writing rows do the same: date and
   read time first, title second.
 - **A figure is drawn at a size, and both figures on the sheet are capped to
-  it** (`max-width` on `.xp` and on `.sgbfig`). They are percentage-sized inside
+  it** (`max-width` on `.cab` and on `.sgbfig`). They are percentage-sized inside
   their plate, and the plate doubles in width when its row collapses to one
-  column, so without a cap the exploded view went from 241 x 369 to 456 x 700
-  and its plate from 683 to 912. More room is not a reason to redraw a figure
-  bigger. `.xp` caps at 390 because `--w-sheet` puts the plate at 439 and the
+  column, so without a cap fig. 1 doubles with it. More room is not a reason to redraw a figure
+  bigger. `.cab` caps at 390 because `--w-sheet` puts the plate at 439 and the
   figure inside it at 389, which is the drawing at its intended size.
 - **`.mechs` collapses at 900 and `.mechs2` at 640, and that gap is measured,
   not an oversight.** Two columns were tried on `.mechs` down to 640: it holds
-  at 880, and by 780 fig. 1's leader labels run past the plate edge and fig. 3's
+  at 880, and by 780 fig. 3's
   specimen tray truncates its captions ("change po…", "quantile …"). The two
   plates in `.mechs` carry more than the two in `.mechs2` and need the width.
   `.mechs2` holds three plates now and still collapses at 640: at a 900px
@@ -1552,9 +1546,9 @@ colours is the whole event. A paper flip is not a band.
   floor.
 - **`--cap-dir` sets which way a swapped caption enters.** The shared `cap-in`
   keyframe reads it as `calc(var(--cap-dir, 1) * 4px)`, so `1` enters from below
-  and `-1` from above. Fig. 1 sets it to the direction the pointer moved along
-  the stack, so the note arrives the way the eye did. Fig. 4 does the same along
-  its three parts. Every other slot leaves it unset and gets the old rise.
+  and `-1` from above. Figs. 2 and 5 set it to the direction
+  the pointer moved along their parts, so the note arrives the way the eye did.
+  Every other slot leaves it unset and gets the old rise.
 - **The portrait renders a real `<img>` on the server and hides it only once the
   halftone canvas has actually drawn.** Keep it that way — a bare canvas has no
   `alt` and nothing for a crawler. It is a raw `<img>` and **not** `next/image`,
