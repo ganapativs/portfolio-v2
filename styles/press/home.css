@@ -172,7 +172,7 @@
    anyway. Every real string in these figures also exists as an accessible name
    or a caption, so nothing is lost to a screen reader or to the clipboard. */
 .fig svg,
-.xp svg,
+.cab svg,
 .sgbfig,
 .sotfig,
 .specimens svg {
@@ -235,245 +235,182 @@
   font-size: 16px;
 }
 
-/* ---- fig. 1 · the assistant, exploded ------------------------------------ */
+/* ---- fig. 1 · the assistant, as a filing cabinet ------------------------- */
 
-.xp {
-  display: flex;
-  gap: 10px;
-  /* Capped, the same as .sgbfig below and for the same reason. The sheet stops
-     at --w-sheet, so this plate stops at 439px and the figure inside it at 389,
-     which is the drawing at its intended size. Below 900 the row collapses to
-     one column, the plate doubles in width and the figure doubled with it: 456
-     wide and 700 tall, taller than the viewport it had just been given more
-     room in, and the plate went from 683 to 912. A figure is drawn at a size.
-     More room is not a reason to redraw it bigger. */
+.cab {
+  width: 100%;
+  /* The drawing at its intended size, the same cap and for the same reason as
+     .sgbfig below: more room is not a reason to redraw a figure bigger. */
   max-width: 390px;
-  /* A floor the centring cannot eat, the same as .spectrum. `margin-block:
-     auto` overwrites `margin-top`, and an auto margin resolves to zero when
-     there is no free space: on desktop this plate is stretched by its
-     neighbour and the drawing floated on 39px, but below 900 the row is one
-     column, the plate is only as tall as its contents, and the top slab sat
-     flat against the meta line. Padding is not distributable, so it holds. */
+  /* A floor the centring cannot eat, the same as .spectrum. */
   padding-top: 16px;
-  margin-block: auto;
+  margin: auto;
 }
-.xp svg {
-  width: 62%;
-  min-width: 0;
-  flex: 0 0 62%;
+.cab svg {
+  display: block;
+  width: 100%;
   height: auto;
-  overflow: visible;
 }
-.xp .slab {
-  cursor: pointer;
-}
-/* Hover cannot be allowed to move its own hit target. The pointer talks to the
-   static `.hit` hexagon alone; the visible slab lives in `.lift`, which is
-   pointer-inert and free to move. Without the split, a pointer resting on a
-   slab's edge lifted the slab out from under itself and it oscillated: enter,
-   lift, leave, drop, enter. */
-.xp .slab .hit {
-  fill: none;
-  stroke: none;
-  pointer-events: fill;
-}
-.xp .slab .lift {
-  pointer-events: none;
-  transition: transform var(--dur-fast) var(--ease-out);
-}
-/* Scoped under .lift, not bare `polygon`: the .hit hexagon is also a polygon
-   in this slab, and at `.xp .slab[data-on] polygon` specificity the hover
-   accent out-ranked .hit's stroke: none and inked the invisible target. */
-.xp .slab .lift polygon {
+/* The tones are fig. 2's: outlines in the emphasised rule, faces in the plate's
+   own ground, ink-2 for what is written on them and the ink only on what is
+   live. With every edge in --ink and the top in --paper, the cabinet was the
+   brightest thing in the row and read as pasted on. */
+.cab polygon {
   fill: var(--raise);
-  stroke: var(--ink);
-  stroke-width: 1.4;
-  transition: stroke var(--dur-fast) var(--ease-out);
-}
-.xp .slab .side {
-  fill: var(--sunk);
-}
-.xp .slab .hatch {
-  fill: url(#hatchP);
-  stroke: none;
-  opacity: 0;
-  transition: opacity var(--dur-fast) var(--ease-out);
-}
-.xp .slab[data-on="true"] .lift {
-  transform: translateY(-4px);
-}
-/* The stack opens at the hovered seam. Everything above the hovered layer is
-   stacked on it, so lifting the layer carries them up with it and a little
-   further; everything below settles by 2px. The hovered slab sits in the gap
-   that opens. The deltas are small on purpose — the exploded view is already
-   apart, this is it breathing at the point of interest. */
-.xp .slab[data-rel="above"] .lift {
-  transform: translateY(-6px);
-}
-.xp .slab[data-rel="below"] .lift {
-  transform: translateY(2px);
-}
-.xp .slab[data-on="true"] .lift polygon {
-  stroke: var(--accent);
-}
-.xp .slab[data-on="true"] .hatch {
-  opacity: 0.5;
-}
-.xp .leader {
   stroke: var(--rule-2);
   stroke-width: 1;
-  stroke-dasharray: 3 3;
-  fill: none;
-  transition: stroke var(--dur-fast) var(--ease-out);
-}
-/* The hovered row's leader carries the ink, so the tie between the slab and
-   its label is drawn rather than implied. */
-.xp .leader[data-on="true"] {
-  stroke: var(--accent);
-}
-/* Each slab carries one drawn glyph on its top face, projected into the same
-   isometric as the slab. vector-effect keeps it a 1px line at any scale, so it
-   reads as printed on the surface rather than as an icon dropped over it. */
-.xp .slab .glyph path {
-  stroke: var(--ink-2);
-  stroke-width: 1.3;
-  fill: none;
-  vector-effect: non-scaling-stroke;
-  transition: stroke var(--dur-fast) var(--ease-out);
-}
-/* Dashed: present, but not taken. The two models the router passed over. The
-   dash pattern is in screen space because of `non-scaling-stroke`, which is
-   exactly what is wanted here — the dashes stay the same size at any scale.
-   (It is the same interaction that broke the draw-in, where the pattern was
-   also being normalised by `pathLength`. There is no pathLength here.) */
-.xp .slab .glyph path.dash {
-  stroke-dasharray: 2.5 2.5;
-}
-/* One filled mark per set, at most, and only where something has to be singled
-   out: the model the router actually picked, and the tongue inside the port. A
-   solid survives the shear when nothing else does. */
-.xp .slab .glyph path.solid {
-  fill: var(--ink-2);
-  stroke: none;
-  transition: fill var(--dur-fast) var(--ease-out);
-}
-.xp .slab[data-on="true"] .glyph path {
-  stroke: var(--accent);
-}
-.xp .slab[data-on="true"] .glyph path.solid {
-  fill: var(--accent);
-}
-/* The hover micro-stories.
-
-   Each glyph acts out its own note once per hover, in the glyph's own plane:
-   a translate or scale in local coordinates lands on the face's two axes after
-   the projection, so the motion lies on the slab the way the symbol does. All
-   of it is transform-only — a dash-draw is unavailable here for the pathLength
-   × non-scaling-stroke reason above — and all of it is reader-caused, so it is
-   inside the motion law. One local unit is about 2px on screen.
-
-   `write` redraws a line left to right (the page writing itself, the question
-   arriving at the router). `pop` lands a mark (the picked model, the tick);
-   when a `write` precedes it in the same glyph it waits for the line, which is
-   the router's story: question in, then the decision. `part-*` pulls the four
-   skills apart while the pointer holds them. `plug` slides the connector
-   toward the port. */
-@keyframes xp-write {
-  from {
-    transform: scaleX(0);
-  }
-}
-@keyframes xp-pop {
-  from {
-    transform: scale(0.6);
-  }
-}
-.xp .slab .glyph path.write,
-.xp .slab .glyph path.pop {
-  transform-box: fill-box;
-}
-.xp .slab .glyph path.write {
-  transform-origin: left center;
-}
-.xp .slab .glyph path.pop {
-  transform-origin: center;
-}
-.xp .slab[data-on="true"] .glyph path.write {
-  animation: xp-write 240ms var(--ease-out) backwards;
-}
-.xp .slab[data-on="true"] .glyph path.write + path.write {
-  animation-delay: 120ms;
-}
-.xp .slab[data-on="true"] .glyph path.pop {
-  animation: xp-pop 220ms var(--ease-out) backwards;
-}
-.xp .slab[data-on="true"] .glyph path.write ~ path.pop {
-  animation-delay: 200ms;
-}
-.xp .slab .glyph path.part-tl,
-.xp .slab .glyph path.part-tr,
-.xp .slab .glyph path.part-bl,
-.xp .slab .glyph path.part-br {
+  stroke-linejoin: round;
   transition:
     stroke var(--dur-fast) var(--ease-out),
-    transform var(--dur-fast) var(--ease-out);
+    fill var(--dur-fast) var(--ease-out);
 }
-.xp .slab[data-on="true"] .glyph path.part-tl {
-  transform: translate(-1px, -1px);
+.cab .rf {
+  fill: var(--sunk);
 }
-.xp .slab[data-on="true"] .glyph path.part-tr {
-  transform: translate(1px, -1px);
-}
-.xp .slab[data-on="true"] .glyph path.part-bl {
-  transform: translate(-1px, 1px);
-}
-.xp .slab[data-on="true"] .glyph path.part-br {
-  transform: translate(1px, 1px);
-}
-.xp .slab .glyph path.plug {
+.cab path {
+  fill: none;
+  stroke: var(--rule-2);
+  stroke-width: 1;
   transition:
     stroke var(--dur-fast) var(--ease-out),
-    transform var(--dur-base) var(--ease-out);
+    fill var(--dur-fast) var(--ease-out);
 }
-.xp .slab[data-on="true"] .glyph path.plug {
-  transform: translateX(1.5px);
-}
-/* The keyframes carry delays, which the global reduced-motion rule does not
-   zero — a 0.01ms animation 200ms out would blink the mark 200ms late. Under
-   reduced motion the stories simply do not run; the hover state (accent,
-   hatch) still changes. */
-@media (prefers-reduced-motion: reduce) {
-  .xp .slab .glyph path {
-    animation: none !important;
-  }
-}
-.xp-labels {
-  position: relative;
-  flex: 1;
-  min-width: 0;
-}
-.xp-label {
-  position: absolute;
-  left: 0;
-  transform: translateY(-50%);
+.cab text {
   font-family: var(--f-mono);
   font-size: 12px;
-  color: var(--ink-3);
-  padding: 3px 7px;
-  border: 1px solid transparent;
+  fill: var(--ink-2);
+  transition: fill var(--dur-fast) var(--ease-out);
+}
+.cab .cab-word {
+  font-size: 11px;
+  fill: var(--ink-3);
+}
+.cab .cab-slot,
+.cab .cab-hole,
+.cab .cab-floor {
+  fill: var(--rule-3);
+}
+.cab .cab-card {
+  stroke: var(--rule);
+}
+.cab .cab-key[data-lit="true"] {
+  fill: var(--accent);
+}
+
+/* A drawer is out by --d, in the drawing's own units, along the axis its side
+   of the cabinet faces. The two axes come from the component, which owns the
+   projection. Transitions and not keyframes, so running the pointer down the
+   jobs turns a drawer round where it is instead of restarting it. */
+.cab-drawer {
+  --d: var(--rest);
+}
+.cab[data-on="true"] .cab-drawer {
+  --d: 0;
+}
+.cab-clip {
+  pointer-events: none;
+}
+.cab-body,
+.cab-slip {
+  transform: translate(calc(var(--ux) * var(--d) * 1px), calc(var(--uy) * var(--d) * 1px));
+  transition: transform var(--dur-base) var(--ease-out);
+}
+.cab .cab-drawer:hover {
+  --d: 24;
+}
+/* 30 is OPEN in AssistantFigure.tsx: the drawer is drawn that deep. */
+.cab .cab-drawer[data-open="true"] {
+  --d: 30;
+}
+.cab-drawer[data-open="true"] :is(polygon, .cab-pull) {
+  stroke: var(--accent);
+}
+.cab .cab-drawer[data-open="true"] .cab-card {
+  stroke: var(--accent-line);
+}
+.cab-drawer[data-open="true"] .cab-label {
+  fill: var(--accent);
+}
+/* Drawers that write follow the ones that read. */
+.cab-drawer[data-open="true"][data-writes="true"] .cab-body {
+  transition-delay: 90ms;
+}
+/* An open drawer hides part of the label under it, and half a word at full
+   strength reads as a fault. */
+.cab[data-on="true"] .cab-drawer[data-open="false"] .cab-label {
+  fill: var(--ink-3);
+}
+.cab-slip {
+  --d: 0;
+}
+.cab[data-on="true"] .cab-slip {
+  --d: 16;
+}
+
+/* The answer. The old sheet drops back into the slot quickly and the new one
+   feeds out after it, once the drawers are moving: read, then print. */
+.cab-sheet {
+  transform-box: fill-box;
+  transform: translateY(100%);
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+.cab-sheet[data-up="true"] {
+  transform: none;
+  transition: transform var(--dur-base) var(--ease-out) 120ms;
+}
+.cab .cab-head {
+  stroke: var(--ink-2);
+  stroke-width: 2;
+}
+.cab .cab-ink {
+  stroke: var(--ink-2);
+}
+.cab .cab-fill {
+  fill: var(--accent);
+  stroke: none;
+}
+.cab[data-on="true"] .cab-sheet :is(polygon, .cab-ink) {
+  stroke: var(--accent);
+}
+
+.cab-jobs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 16px;
+}
+.cab-jobs button {
+  padding: 6px 8px;
+  border: 1px solid var(--rule);
   border-radius: var(--r-chip);
+  font-family: var(--f-mono);
+  font-size: 12px;
+  color: var(--ink-2);
   white-space: nowrap;
   transition:
     color var(--dur-fast) var(--ease-out),
     border-color var(--dur-fast) var(--ease-out),
-    background var(--dur-fast) var(--ease-out);
+    background var(--dur-fast) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out);
 }
-.xp-label:hover,
-.xp-label:focus-visible,
-.xp-label[data-on="true"] {
+.cab-jobs button[data-on="true"] {
   color: var(--accent);
-  border-color: var(--rule);
+  border-color: var(--accent-line);
   background: var(--accent-soft);
+}
+.cab-jobs button[aria-pressed="true"] {
+  border-color: var(--accent);
+}
+.cab-jobs button:active {
+  transform: scale(var(--press));
+}
+/* The global rule zeroes durations and leaves delays, so these would still
+   arrive late. */
+@media (prefers-reduced-motion: reduce) {
+  .cab-sheet[data-up="true"],
+  .cab-drawer[data-open="true"][data-writes="true"] .cab-body {
+    transition-delay: 0ms;
+  }
 }
 /* The caption slot.
    
@@ -540,9 +477,9 @@
   animation: cap-in var(--dur-base) var(--ease-out) both;
 }
 /* --cap-dir is the direction the text travels from, set per swap by the figure
-   that owns the slot: +1 enters from below, -1 from above. Fig. 1 sets it to
-   the direction the pointer just moved down the stack, so the note arrives the
-   way the eye did. Everything else leaves it unset and gets the old rise. */
+   that owns the slot: +1 enters from below, -1 from above. Figs. 2 and 5
+   set it to the direction the pointer just moved along their parts, so the note
+   arrives the way the eye did. Everything else leaves it unset and gets the old rise. */
 @keyframes cap-in {
   from {
     opacity: 0;
@@ -1232,7 +1169,7 @@
   aspect-ratio: 1 / 1;
   /* Padding rather than margin: `margin-block: auto` overwrites `margin-top`,
      and an auto margin resolves to zero when the plate is not being stretched
-     by a taller neighbour. The same floor as `.xp` and `.spectrum`. */
+     by a taller neighbour. The same floor as `.cab` and `.spectrum`. */
   padding-top: 14px;
   margin-block: auto;
 }
