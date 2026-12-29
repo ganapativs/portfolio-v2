@@ -3,11 +3,30 @@ import { useEffect, useRef, useState } from "react";
 import { useFX } from "@/components/providers/FXProvider";
 import { useReducedMotion } from "@/components/schematic/useReducedMotion";
 
-const POSTER = "/posts/chukki-browser-windows-on-an-infinite-canvas/tour-poster.webp";
-const VIDEO = "/posts/chukki-browser-windows-on-an-infinite-canvas/tour.mp4";
+const DEFAULT_POSTER = "/posts/chukki-browser-windows-on-an-infinite-canvas/tour-poster.webp";
+const DEFAULT_VIDEO = "/posts/chukki-browser-windows-on-an-infinite-canvas/tour.mp4";
+const DEFAULT_CAPTION =
+  "Live browser windows on one canvas: zoom, stack, swap, launcher, and worlds.";
+const DEFAULT_ARIA =
+  "Four-finger tap zooms into a browser window on Chukki's canvas, then moves, resizes, stacks and swaps windows, opens the launcher, and changes the world behind them";
 
-export function ChukkiTour({ width = 1200, height = 752 }: { width?: number; height?: number }) {
+export function ChukkiTour({
+  src = DEFAULT_VIDEO,
+  poster = DEFAULT_POSTER,
+  caption = DEFAULT_CAPTION,
+  ariaLabel = DEFAULT_ARIA,
+  width = 1200,
+  height = 752,
+}: {
+  src?: string;
+  poster?: string;
+  caption?: string;
+  ariaLabel?: string;
+  width?: number;
+  height?: number;
+}) {
   const videoRef = useRef<HTMLVideoElement>(null);
+  const fillRef = useRef<HTMLSpanElement>(null);
   const reduced = useReducedMotion();
   const fx = useFX();
   const [playing, setPlaying] = useState(false);
@@ -39,6 +58,23 @@ export function ChukkiTour({ width = 1200, height = 752 }: { width?: number; hei
     };
   }, [reduced, userPaused]);
 
+  // Subtle loop hairline driven by rAF only while playing.
+  useEffect(() => {
+    if (!playing) return;
+    let raf = 0;
+    const tick = () => {
+      const v = videoRef.current;
+      const fill = fillRef.current;
+      if (v && fill && Number.isFinite(v.duration) && v.duration > 0) {
+        const frac = Math.max(0, Math.min(1, v.currentTime / v.duration));
+        fill.style.transform = `scaleX(${frac.toFixed(4)})`;
+      }
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [playing]);
+
   const toggle = () => {
     const v = videoRef.current;
     if (!v) return;
@@ -57,23 +93,25 @@ export function ChukkiTour({ width = 1200, height = 752 }: { width?: number; hei
       <div className="chk-tour-frame">
         <video
           ref={videoRef}
-          src={VIDEO}
-          poster={POSTER}
+          src={src}
+          poster={poster}
           width={width}
           height={height}
           muted
           loop
           playsInline
           preload="metadata"
-          aria-label="Four-finger tap zooms into a browser window on Chukki's canvas, then moves, resizes, stacks and swaps windows, opens the launcher, and changes the world behind them"
+          aria-label={ariaLabel}
           onPlay={() => setPlaying(true)}
           onPause={() => setPlaying(false)}
+          onClick={toggle}
         />
+        <span className="chk-tour-progress" aria-hidden="true">
+          <span ref={fillRef} className="chk-tour-fill" />
+        </span>
       </div>
       <figcaption className="chk-tour-bar">
-        <span className="chk-tour-cap">
-          Live browser windows on one canvas: zoom, stack, swap, launcher, and worlds.
-        </span>
+        <span className="chk-tour-cap">{caption}</span>
         <button
           type="button"
           className="chk-tour-btn"

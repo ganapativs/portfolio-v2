@@ -72,7 +72,7 @@ navigation. The article as written.
 - Current work: architect of Tracxn's customer-facing AI assistant over private-market data (searches Tracxn's records and the web, answers with tables, charts and links, reads images and attached files, generates PDF, Word, Excel, PowerPoint, CSV and JSON files, saves lists, searches and alerts once the user confirms, routed for speed, cost, accuracy and quality) and of the API documentation portal it lives in
 - ${PUBLIC_WORK.repos} original public repositories on GitHub (${PUBLIC_WORK.reposIncludingForks} in total, the rest forks of record), ${STARS_ROUNDED} stars across the originals, ${PUBLIC_WORK.npm} npm packages
 - bttn.css, a CSS button library from 2016, has ${BTTN_STARS.toLocaleString("en-US")} stars
-- chukki is a native Mac app (Swift, MIT, zero external packages) that puts live browser windows (Chrome, Safari, Safari Technology Preview, Firefox, Brave, Edge and Dia) on one infinite canvas via ScreenCaptureKit and a shared hidden virtual display
+- chukki is a native Mac workdesk (Swift, MIT, zero external packages) that puts live browser windows (Chrome, Safari, Safari Technology Preview, Firefox, Brave, Edge and Dia) and opt-in Mac apps on one infinite canvas, with a Command Bar, persistent splits, Wipe Compare, tooltip-proof screenshots, H.264 recording and Vision OCR
 - microcharts ships 106 word-sized chart types for React
 - He wrote Tracxn's internal React component library in November 2016 and has maintained it ever since
 
@@ -86,7 +86,7 @@ ${talks}
 
 ## Open source
 
-- [chukki](https://github.com/ganapativs/chukki): native Mac app (Swift, MIT) putting live Chrome, Safari, Safari Technology Preview, Firefox, Brave, Edge and Dia windows on one infinite canvas using ScreenCaptureKit and a shared hidden virtual display. Site: https://ganapativs.github.io/chukki/
+- [chukki](https://github.com/ganapativs/chukki): native Mac workdesk (Swift, MIT, zero external packages) putting live Chrome, Safari, Safari Technology Preview, Firefox, Brave, Edge and Dia windows plus opt-in Mac apps on one infinite canvas, with Command Bar, persistent splits, Wipe Compare, tooltip-proof capture, H.264 recording and Vision OCR. Site: https://ganapativs.github.io/chukki/
 - [microcharts](https://microcharts.dev): 106 word-sized chart types for React. Zero runtime dependencies, ~1-7 kB gzip each, accessible by default, server-component safe. Machine surfaces: https://microcharts.dev/llms.txt, MCP server \`npx -y @microcharts/mcp\` (https://microcharts.dev/docs/mcp)
 - [bttn.css](https://github.com/ganapativs/bttn.css): CSS button library, ${BTTN_STARS.toLocaleString("en-US")} GitHub stars
 - [react-spectrum](https://github.com/ganapativs/react-spectrum): colourful text placeholders laid out from a palette and a few shape rules, 1.9 kB gzipped

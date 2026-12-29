@@ -97,7 +97,7 @@ export default async function HomePage() {
           <p>
             Right now that code is a customer-facing <span className="accent">AI assistant</span>{" "}
             over private-market data. On my own time, <span className="accent">Chukki</span>, a Mac
-            app that puts live browser windows on one infinite canvas, and{" "}
+            workdesk for live browser windows on one infinite canvas, and{" "}
             <span className="accent">106 word-sized chart types</span> for React.
           </p>
           <p className="intro-ask">
@@ -161,7 +161,7 @@ export default async function HomePage() {
             </a>{" "}
             ·{" "}
             <Link
-              href="/blog/chukki-browser-windows-on-an-infinite-canvas"
+              href="/blog/chukki-from-browser-canvas-to-mac-workdesk"
               data-analytics="nav:home.chukki-post"
             >
               the post

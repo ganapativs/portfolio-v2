@@ -124,7 +124,7 @@ export type Part = {
 export const PARTS: readonly Part[] = [
   {
     name: "chukki",
-    spec: "live browser windows on one canvas · Swift",
+    spec: "infinite canvas Mac workdesk · Swift",
     year: "2026",
     href: "https://github.com/ganapativs/chukki",
   },
@@ -253,7 +253,7 @@ export const CHUKKI = {
   href: "https://github.com/ganapativs/chukki",
   site: "https://ganapativs.github.io/chukki/",
   meta: "2026 · own time · macOS 14+ · Swift",
-  body: "All your browser windows, live, on one infinite canvas. A native Swift Mac app that works with Chrome, Safari, Firefox, Brave, Edge and Dia, with zero external packages.",
+  body: "A native Swift Mac workdesk that puts live windows from Chrome, Safari, Firefox, Brave, Edge, Dia and opt-in Mac apps on one infinite canvas, with a Command Bar, capture, Vision OCR and zero external packages.",
 } as const;
 
 /**

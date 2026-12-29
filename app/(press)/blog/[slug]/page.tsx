@@ -5,6 +5,8 @@ import { posts, published } from "@/lib/posts";
 import { blogPostingSchema, breadcrumbSchema, JsonLd, SITE_URL } from "@/lib/jsonld";
 
 const loaders: Record<string, () => Promise<{ default: React.ComponentType }>> = {
+  "chukki-from-browser-canvas-to-mac-workdesk": () =>
+    import("@/content/blog/chukki-from-browser-canvas-to-mac-workdesk/page.mdx"),
   "chukki-browser-windows-on-an-infinite-canvas": () =>
     import("@/content/blog/chukki-browser-windows-on-an-infinite-canvas/page.mdx"),
   "microcharts-word-sized-charts": () =>

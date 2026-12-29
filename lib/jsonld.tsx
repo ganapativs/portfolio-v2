@@ -101,6 +101,19 @@ export const websiteSchema = {
   // cannot serve is worse than declaring nothing.
 };
 
+const CHUKKI_ABOUT: JsonLdObject = {
+  "@type": "SoftwareSourceCode",
+  name: "chukki",
+  description:
+    "A native Swift Mac workdesk putting live browser windows (Chrome, Safari, Safari Technology Preview, Firefox, Brave, Edge and Dia) and opt-in Mac apps on one infinite canvas, with a Command Bar, ScreenCaptureKit capture, Vision OCR and zero external packages.",
+  codeRepository: "https://github.com/ganapativs/chukki",
+  programmingLanguage: "Swift",
+  runtimePlatform: "macOS",
+  url: "https://ganapativs.github.io/chukki/",
+  license: "https://opensource.org/license/mit/",
+  author: PERSON_REF,
+};
+
 // Posts that are *about* a nameable artefact link the entity explicitly —
 // search engines connect the write-up to the project it describes.
 const POST_ABOUT: Record<string, JsonLdObject> = {
@@ -117,18 +130,8 @@ const POST_ABOUT: Record<string, JsonLdObject> = {
     license: "https://opensource.org/license/mit/",
     author: PERSON_REF,
   },
-  "chukki-browser-windows-on-an-infinite-canvas": {
-    "@type": "SoftwareSourceCode",
-    name: "chukki",
-    description:
-      "All your browser windows (Chrome, Safari, Firefox, Brave, Edge and Dia), live, on one infinite canvas. A native Mac app written in Swift with zero external packages.",
-    codeRepository: "https://github.com/ganapativs/chukki",
-    programmingLanguage: "Swift",
-    runtimePlatform: "macOS",
-    url: "https://ganapativs.github.io/chukki/",
-    license: "https://opensource.org/license/mit/",
-    author: PERSON_REF,
-  },
+  "chukki-browser-windows-on-an-infinite-canvas": CHUKKI_ABOUT,
+  "chukki-from-browser-canvas-to-mac-workdesk": CHUKKI_ABOUT,
 };
 
 /** "10 min" → "PT10M". Anything unparseable is left out rather than guessed. */
