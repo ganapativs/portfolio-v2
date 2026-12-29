@@ -26,6 +26,7 @@ export function ChukkiTour({
   height?: number;
 }) {
   const videoRef = useRef<HTMLVideoElement>(null);
+  const fillRef = useRef<HTMLSpanElement>(null);
   const reduced = useReducedMotion();
   const fx = useFX();
   const [playing, setPlaying] = useState(false);
@@ -57,6 +58,23 @@ export function ChukkiTour({
     };
   }, [reduced, userPaused]);
 
+  // Subtle loop hairline driven by rAF only while playing.
+  useEffect(() => {
+    if (!playing) return;
+    let raf = 0;
+    const tick = () => {
+      const v = videoRef.current;
+      const fill = fillRef.current;
+      if (v && fill && Number.isFinite(v.duration) && v.duration > 0) {
+        const frac = Math.max(0, Math.min(1, v.currentTime / v.duration));
+        fill.style.transform = `scaleX(${frac.toFixed(4)})`;
+      }
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [playing]);
+
   const toggle = () => {
     const v = videoRef.current;
     if (!v) return;
@@ -86,7 +104,11 @@ export function ChukkiTour({
           aria-label={ariaLabel}
           onPlay={() => setPlaying(true)}
           onPause={() => setPlaying(false)}
+          onClick={toggle}
         />
+        <span className="chk-tour-progress" aria-hidden="true">
+          <span ref={fillRef} className="chk-tour-fill" />
+        </span>
       </div>
       <figcaption className="chk-tour-bar">
         <span className="chk-tour-cap">{caption}</span>

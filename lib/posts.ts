@@ -35,7 +35,7 @@ export const posts: Post[] = [
     spoiler:
       "How living inside Chukki turned it into a daily Mac workdesk: Command Bar, persistent splits, tooltip-proof capture, Vision OCR, live cutouts, Canvas Apps, and 0.4s full-screen video.",
     tag: "macos",
-    read: "7 min",
+    read: "6 min",
     accent: "bottle",
     draft: false,
     cover: "cover.webp",

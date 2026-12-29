@@ -39,11 +39,13 @@ function chapterAt(t: number): number {
 export function ChukkiFilm() {
   const videoRef = useRef<HTMLVideoElement>(null);
   const railRef = useRef<HTMLDivElement>(null);
+  const fillRef = useRef<HTMLSpanElement>(null);
   const draggingRef = useRef(false);
   const fx = useFX();
 
   const [started, setStarted] = useState(false);
   const [playing, setPlaying] = useState(false);
+  const [ended, setEnded] = useState(false);
   const [muted, setMuted] = useState(false);
   const [time, setTime] = useState(0);
   const [duration, setDuration] = useState(DURATION);
@@ -65,12 +67,40 @@ export function ChukkiFilm() {
     return () => io.disconnect();
   }, []);
 
+  // Smooth 60/120 fps progress bar only while actually playing.
+  useEffect(() => {
+    if (!playing) return;
+    let raf = 0;
+    const tick = () => {
+      const v = videoRef.current;
+      const fill = fillRef.current;
+      if (v && fill && !draggingRef.current) {
+        const frac = Math.max(0, Math.min(1, v.currentTime / Math.max(1, v.duration || DURATION)));
+        fill.style.transform = `scaleX(${frac.toFixed(4)})`;
+      }
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [playing]);
+
+  const setFillNow = (sec: number, dur: number) => {
+    if (!fillRef.current) return;
+    const frac = Math.max(0, Math.min(1, sec / Math.max(1, dur)));
+    fillRef.current.style.transform = `scaleX(${frac.toFixed(4)})`;
+  };
+
   const togglePlay = () => {
     const v = videoRef.current;
     if (!v) return;
     fx?.tick();
     if (v.paused) {
-      if (v.ended) v.currentTime = 0;
+      if (v.ended) {
+        v.currentTime = 0;
+        setTime(0);
+        setFillNow(0, v.duration || DURATION);
+      }
+      setEnded(false);
       setStarted(true);
       void v.play().catch(() => {});
     } else {
@@ -92,9 +122,12 @@ export function ChukkiFilm() {
     if (!rail || !v) return;
     const rect = rail.getBoundingClientRect();
     const frac = Math.max(0, Math.min(1, (clientX - rect.left) / Math.max(1, rect.width)));
-    const next = frac * (v.duration || DURATION);
+    const d = v.duration || DURATION;
+    const next = frac * d;
     v.currentTime = next;
     setTime(next);
+    setEnded(false);
+    setFillNow(next, d);
   };
 
   const onRailDown = (e: React.PointerEvent<HTMLDivElement>) => {
@@ -119,14 +152,19 @@ export function ChukkiFilm() {
     const v = videoRef.current;
     if (!v) return;
     const step = e.shiftKey ? 5 : 2;
+    const d = v.duration || DURATION;
     if (e.key === "ArrowRight") {
       e.preventDefault();
-      v.currentTime = Math.min(v.duration || DURATION, v.currentTime + step);
-      setTime(v.currentTime);
+      const next = Math.min(d, v.currentTime + step);
+      v.currentTime = next;
+      setTime(next);
+      setFillNow(next, d);
     } else if (e.key === "ArrowLeft") {
       e.preventDefault();
-      v.currentTime = Math.max(0, v.currentTime - step);
-      setTime(v.currentTime);
+      const next = Math.max(0, v.currentTime - step);
+      v.currentTime = next;
+      setTime(next);
+      setFillNow(next, d);
     } else if (e.key === " " || e.key === "Enter") {
       e.preventDefault();
       togglePlay();
@@ -137,14 +175,20 @@ export function ChukkiFilm() {
     const v = videoRef.current;
     if (!v) return;
     fx?.pluck(390 + i * 36);
+    const d = v.duration || DURATION;
     setStarted(true);
+    setEnded(false);
     v.currentTime = t;
     setTime(t);
+    setFillNow(t, d);
     if (v.paused) void v.play().catch(() => {});
   };
 
   const activeChapter = chapterAt(time);
   const progress = Math.max(0, Math.min(1, time / Math.max(1, duration)));
+  const captionText = !started
+    ? "31-second film with a 4-note score (C, F, G, A). Click to watch."
+    : CHAPTERS[activeChapter].beat;
 
   return (
     <figure className="chk-film" aria-label="Chukki 31-second launch film">
@@ -167,27 +211,37 @@ export function ChukkiFilm() {
           }}
           onPlay={() => {
             setStarted(true);
+            setEnded(false);
             setPlaying(true);
           }}
           onPause={() => setPlaying(false)}
-          onEnded={() => setPlaying(false)}
+          onEnded={() => {
+            setPlaying(false);
+            setEnded(true);
+          }}
           onClick={togglePlay}
         >
           <track kind="captions" src={CAPTIONS} srcLang="en" label="English" />
         </video>
-        {!started && (
+        {!playing && (
           <button
             type="button"
             className="chk-film-launch"
             data-cue="self"
             onClick={togglePlay}
-            aria-label="Watch the 31-second launch film with sound"
+            aria-label={
+              !started
+                ? "Watch the 31-second launch film with sound"
+                : ended
+                  ? "Replay the 31-second launch film"
+                  : "Resume the 31-second launch film"
+            }
           >
             <svg width="12" height="14" viewBox="0 0 12 14" aria-hidden="true">
               <path d="M1 1.2L11 7 1 12.8V1.2Z" fill="currentColor" />
             </svg>
-            <span>Watch the 31s film</span>
-            <span className="chk-film-sound-tag">sound on</span>
+            <span>{!started ? "Watch the 31s film" : ended ? "Replay film" : "Resume"}</span>
+            {!started && <span className="chk-film-sound-tag">sound on</span>}
           </button>
         )}
       </div>
@@ -211,6 +265,7 @@ export function ChukkiFilm() {
         >
           <span className="chk-film-track" aria-hidden="true">
             <span
+              ref={fillRef}
               className="chk-film-fill"
               style={{ transform: `scaleX(${progress.toFixed(4)})` }}
             />
@@ -231,7 +286,7 @@ export function ChukkiFilm() {
               key={ch.label}
               type="button"
               className="chk-film-ch"
-              data-on={activeChapter === i}
+              data-on={started && activeChapter === i}
               data-cue="self"
               onClick={() => jumpChapter(ch.t, i)}
             >
@@ -242,7 +297,7 @@ export function ChukkiFilm() {
         </div>
 
         <figcaption className="chk-film-bar">
-          <span className="chk-film-cap">{CHAPTERS[activeChapter].beat}</span>
+          <span className="chk-film-cap">{captionText}</span>
           <span className="chk-film-controls">
             <span className="chk-film-time">
               {fmtTime(time)} / {fmtTime(duration)}
@@ -263,7 +318,7 @@ export function ChukkiFilm() {
               aria-pressed={playing}
               onClick={togglePlay}
             >
-              {playing ? "pause" : "play"}
+              {playing ? "pause" : ended ? "replay" : "play"}
             </button>
           </span>
         </figcaption>

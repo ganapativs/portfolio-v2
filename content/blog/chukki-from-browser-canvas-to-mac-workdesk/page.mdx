@@ -2,131 +2,126 @@ import { ChukkiFilm } from "@/components/mdx/chukki/ChukkiFilm";
 import { ChukkiTour } from "@/components/mdx/chukki/ChukkiTour";
 import { WorkdeskLab } from "@/components/mdx/chukki/WorkdeskLab";
 
-In the [first post on Chukki](/blog/chukki-browser-windows-on-an-infinite-canvas), the problem was finding a browser window once ten of them piled up. Spreading every open window from Chrome, Safari, Safari Technology Preview, Firefox, Brave, Microsoft Edge, and Dia onto one canvas solved that part.
+In the [first Chukki post](/blog/chukki-browser-windows-on-an-infinite-canvas), I had one complaint: ten browser windows on macOS collapse into a pile, and `Command+Tab` picks the wrong one. Spreading live windows from Chrome, Safari, Safari Technology Preview, Firefox, Brave, Microsoft Edge, and Dia onto one canvas fixed finding them.
 
-Then I started leaving Chukki open all day, and a different set of annoyances showed up. Spotting a window stopped being enough once I lived in it. I kept wanting to compare two pages without resizing them by hand, grab a screenshot while a hover menu stayed open, copy text out of an image, drop a link into an AI chat sitting next door, and pull Slack or a terminal onto the same desk for an hour.
+Then I actually lived in it from morning until evening, and the real friction started.
 
-So Chukki grew from a canvas for browser windows into a daily Mac workdesk. It still asks for the same two permissions, runs with zero external packages, and leaves your browsers alone.
+I wanted two pages side by side without dragging edges all day. I wanted a screenshot while a hover menu stayed open, instead of watching `Command Shift 4` dismiss it. I wanted text off a chart image without retyping a table, a fast way to hand a link to an AI chat parked next door, and Slack or a terminal sitting on the same desk while I debugged something.
 
-## A 31-second film about one jellyfish
+So Chukki turned into a workdesk. It asks for the same two macOS permissions, ships zero external packages, and still leaves your browsers untouched.
 
-Before walking through the new pieces, here is the launch film I made for Chukki. It runs 31 seconds and sticks to three ideas: spreading windows out, tapping four fingers to go in and out, and keeping your existing browsers. The score is four notes (C, F, G, and A), one for each fingertip.
+## Thirty-one seconds, one jellyfish
+
+Before the details, here is the launch film. It follows one jellyfish page that gets buried under ten other windows, spread back out, tapped open with four fingers, and tucked back in. The whole score is four notes (C, F, G, and A), one per fingertip.
 
 <ChukkiFilm />
 
-I left stacks, splits, the Command Bar, capture, and Canvas Apps out of the film on purpose. Each needs a sentence of its own, and none of them is the reason someone tries the app for the first time. Everything below is what you run into once Chukki becomes where you actually work.
+I kept stacks, splits, the Command Bar, capture, and Canvas Apps out of the film on purpose. Each one takes a sentence to explain, and nobody tries an app for its settings panel. The rest of this post is what showed up once Chukki became my daily desk.
 
-## Keeping windows paired and grouped
+## Pairing windows without babysitting edges
 
-Dragging one window onto another used to mean remembering which half stacked and which half swapped. Now holding a window over another brings up a small bar with three explicit targets: **Stack**, **Split**, and **Swap**.
+Dragging one window over another used to mean remembering which half stacked and which half swapped. Now hovering a window over a neighbor shows a small bar with three plain choices: **Stack**, **Split**, and **Swap**.
+
+Splits stick together on the canvas when you leave them. Drag the seam between both halves, turn on **Linked Scroll** so two docs move in lockstep, or switch to **Wipe Compare** to lay one page over the other and drag a divider across what moved. Press `Control Option Shift D` and the active window pairs up with whichever window you used right before it.
+
+<div className="chk-pair">
 
 ![A Chrome OpenStreetMap window held over a Safari window with Stack, Split, and Swap choices](/posts/chukki-from-browser-canvas-to-mac-workdesk/drop.webp)
 
-Splits stay paired on the canvas instead of dissolving when you leave them. You can drag the seam between both halves, turn on **Linked Scroll** and reload so two long pages move together, or switch to **Wipe Compare** to lay one page directly over the other and drag a divider across what changed. Pressing `Control Option Shift D` pairs the current window with whichever eligible window you used right before it, and pressing it again separates them.
-
 ![A persistent split showing OpenStreetMap in Chrome beside Hampi Wikipedia in Safari Private](/posts/chukki-from-browser-canvas-to-mac-workdesk/split.webp)
 
-When a project needs more than two windows, **Zones** draw a named, coloured boundary around a group so you can drag or hide the whole cluster at once. A zone can also hide itself automatically while a browser tab is sharing your screen or in a call.
+<p className="chk-pair-cap">Left: drop a window over another to pick Stack, Split, or Swap. Right: a persistent Chrome and Safari split. Click either to zoom.</p>
+</div>
 
-Scenes save a layout so you can reopen it later. **Workspace Parking** goes one step further: Chukki saves the active page in each window, closes those windows to free RAM, and reopens those pages when you wake the workspace. Other tabs inside those windows do not come back, and private or hidden windows are left untouched.
+For bigger messes, **Zones** draw a named, coloured box around a group so you can drag or hide the whole pile together. A zone can even hide itself the moment a browser tab shares your screen on a call.
 
-## One Command Bar instead of menus
+And if a project eats too much RAM, **Workspace Parking** saves the active page in each window, closes them, and brings those pages back when you wake the workspace later. Other tabs inside those windows stay closed, and private or hidden windows are left alone.
 
-The old switcher jumped to a window or tab. Now `Control Option K` opens a unified Command Bar that searches windows, open tabs, and Chukki's own actions in the same place. It opens with rows already prepared so there is no flicker on the first press, and typing `>` switches to actions only.
+## One Command Bar
+
+`Control Option K` used to be a simple window switcher. Now it searches windows, open tabs, and Chukki's own actions in one place, with rows pre-rendered so the first open does not flicker.
 
 ![The Chukki Command Bar filtering Hampi across windows and tabs with a live page preview](/posts/chukki-from-browser-canvas-to-mac-workdesk/command.webp)
 
-You can paste a URL straight into the Command Bar to open it, or press `Option Return` to open the result in a split beside your current window. On the empty canvas, `Command V` opens a clipboard full of links all at once.
+Type `>` to filter actions only. Paste any link or domain to open it right away, or hit `Option Return` to open the result in a split beside your current window. On empty canvas, `Command V` opens a clipboard full of links all at once.
 
-A few smaller navigation tools fill the gaps around it:
+A few quiet helpers sit nearby: **Tab Drawer** lists every tab in one window and cleans up duplicates, **Filter Lenses** (`Control Option \`) dim everything except one browser or profile, **Switch Browser** reopens the current page in another browser in the same canvas slot, and holding `Option` over any tile gives you a quick peek without zooming in.
 
-- **Tab Drawer** lists every tab in one window so you can jump to one or close duplicates (and discard idle Chrome tabs through the optional companion extension).
-- **Filter Lenses (`Control Option \`)** dim everything except one browser, one profile, or your private windows.
-- **Switch Browser** reopens the current page in another installed browser in the exact same canvas slot.
-- **Quick Peek** lets you hold `Option` over any tile to inspect it without zooming in.
+## Screenshots that keep your tooltip alive
 
-## Getting things out of a page without losing focus
+Normal Mac screenshot shortcuts have a small, maddening habit. Focusing a window to snap it often dismisses the hover menu, popover, or tooltip you opened the shortcut for.
 
-Normal Mac screenshot shortcuts have an annoying habit: changing focus to snap a window often dismisses the open menu, hover state, or tooltip you actually wanted to capture.
-
-Chukki captures directly from the live window picture it already holds. `Control Option Shift 4` takes an instant screenshot without stealing focus or closing menus and tooltips. `Control Option Shift 5` records hardware H.264 `.mp4` video straight off the existing live stream, with zero extra capture stream, pause and resume continuity, and a small floating recording pill.
+Chukki already holds a live picture of every window. Pressing `Control Option Shift 4` grabs that frame directly without changing focus or closing anything on screen. `Control Option Shift 5` records hardware H.264 `.mp4` video off that same stream with zero extra capture feed, pause and resume continuity, and a small recording pill.
 
 ![The floating screenshot card after capturing a Safari window, with Copy, Copy Text, Reveal, and Done buttons](/posts/chukki-from-browser-canvas-to-mac-workdesk/capture.webp)
 
-After a capture, a non-blocking card offers `Copy`, `Copy Text`, `Reveal`, and `Done`. If you have not picked a default folder in `Settings > General > Screenshots and recordings`, it asks once and offers `Desktop`, `Downloads`, `Pictures / Chukki`, or a custom folder.
+Press `Control Option Shift O` (or hit `Copy Text` on the capture card) to run Apple Vision OCR on the live window picture and send whatever text it reads straight to your clipboard. No auto-paste, no cloud call.
 
-For text trapped inside an image, a chart, or a video frame, `Control Option Shift O` runs Apple Vision OCR directly on the live window picture and puts the text on your clipboard without auto-pasting.
-
-Two more moves turn adjacent windows into a workbench:
-
-- **Context Drop:** hold `Option` and drag a window strip (or drag a screenshot card thumbnail) onto another tile. Chukki copies the Markdown link or image file, focuses the destination, and pastes it once when you drop.
-- **Live Cutouts and Watch Page:** crop one rectangle out of a page and pin it as a floating live card in the corner of your canvas, or ask Chukki to watch a region and alert you when it changes. Both follow the source window, so pin that window as Always Live if you want continuous updates.
+Two other moves save dozens of tab hops a day. Hold `Option` and drag a window strip (or a screenshot thumbnail) onto another tile to paste a Markdown link or image straight into it. Or crop one rectangle off any page into a **Live Cutout** pinned in the corner, and ask **Watch Page** to tap you when that slice changes. Both track their source window, so pin it as Always Live if you want constant updates.
 
 ![Six live browser windows on Chukki with a floating live cutout of the jellyfish pinned in the bottom-right corner](/posts/chukki-from-browser-canvas-to-mac-workdesk/cutout.webp)
 
-## Try four of those moves here
+## Try those four moves here
 
-This is a small schematic model of the four interactions I use most during a review or writing session. Drag the Wipe Compare divider, click a window to frost it, drop a link onto a target tile, or type `>` in the Command Bar.
+Before reading further, poke around this small Schematic sandbox. Every control works directly: drag the Wipe Compare divider, drag a source tile onto AI Chat or Slack, click a window or flip Screen share on, and search or paste a domain in the Command Bar.
 
 <WorkdeskLab />
 
-## Calls, privacy, and other apps
+## Privacy, other apps, and glass that costs nothing
 
-Pressing `Control Option H` puts frosted glass over any window, hides its title, and blocks clicks and keys until you reveal it. That state survives a restart, which is handy when you share your screen or record a walkthrough and want a personal inbox out of sight.
+Press `Control Option H` on any window and Chukki puts frosted glass over its picture, drops its title, and blocks clicks and keys until you bring it back. The lock survives a restart, so a personal inbox stays covered the next time you record a demo.
+
+You can also let non-browser apps onto the desk under `Settings > General > Canvas Apps`. Slack, Figma, VS Code, and Terminal all start off until you opt them in. If you only want one window for twenty minutes, pull it onto the canvas on demand and send it back to your desktop anytime with `Control Option B`.
+
+Behind your windows sit 13 built-in worlds (including your Mac's desktop picture and the night-plum Chukki backdrop) plus up to 50 of your own images. Glass finish bakes once as a still image lined up with your desktop, so panning and zooming pay zero ongoing blur cost. There is an optional live see-through window mode too, off by default because continuous blur keeps the GPU busy whenever video plays.
+
+<div className="chk-pair">
 
 ![Six browser windows with the Safari Private window hidden behind frosted glass](/posts/chukki-from-browser-canvas-to-mac-workdesk/hide.webp)
 
-Chukki is still built for browsers first, but you can now opt non-browser apps onto the canvas under `Settings > General > Canvas Apps`. Apps like Slack, Figma, VS Code, and Terminal all start off until you turn them on. You can also pull a single desktop window onto the canvas on demand, or send any window back to your desktop and bring it back later with `Control Option B`.
-
-Behind your windows sit 13 built-in worlds (including the app-icon-matched Chukki backdrop and your Mac's own desktop picture) plus up to 50 custom images. The **Finish** control offers Sharp, Clear glass, and Frosted glass. Glass is baked once as a still image aligned with your desktop, so panning and zooming add zero ongoing blur cost. An optional see-through window mode exists when Chukki runs as a regular window, off by default because live blur works the GPU hard while video moves.
-
 ![Chukki world picker showing 13 built-in backgrounds and an Add Image tile](/posts/chukki-from-browser-canvas-to-mac-workdesk/themes.webp)
 
-## The full walkthrough
+<p className="chk-pair-cap">Left: a hidden Safari Private window behind frosted glass. Right: the world picker with 13 built-in backdrops and custom images.</p>
+</div>
 
-Here is the real Mac app running through all of it: seven browsers on one canvas, four-finger tap, stacking and splitting, hiding a window, searching in the Command Bar, taking a screenshot, and opening the launcher.
+Here is the real Mac app walking through all of it in one loop:
 
 <ChukkiTour
   src="/posts/chukki-from-browser-canvas-to-mac-workdesk/workdesk-tour.mp4"
   poster="/posts/chukki-from-browser-canvas-to-mac-workdesk/workdesk-tour-poster.webp"
   width={1280}
   height={804}
-  caption="Real screen capture from Chukki: canvas, splits, hide, Command Bar, capture, and launcher."
+  caption="Real screen capture from Chukki: canvas, splits, hide, Command Bar, capture, and launcher. Click to pause."
   ariaLabel="Real screen recording of Chukki showing Chrome, Firefox, Brave, Edge, and Safari windows on one canvas, zooming in with a four-finger tap, stacking, splitting, hiding a window, using the Command Bar, taking a screenshot, and opening the launcher"
 />
 
-## What got faster and quieter
+## Four macOS quirks that mattered more than features
 
-Living inside Chukki every day surfaced the exact spots where macOS pushed back. A few measured fixes mattered more than any feature:
+Living inside Chukki every day meant hitting weird edges of macOS that never show up in a short demo:
+
+- **The 3-second full-screen video stall.** Opening a video in full screen used to wait behind a blank screen for roughly three seconds. Dropping that wait cut time to a live picture down to about **0.4 seconds**, while the edge-to-edge controls settle behind it.
+- **The 4K monitor surprise.** macOS remembers separate display arrangements for each virtual display ID. Whenever Chukki's hidden screen appeared, one external 4K monitor jumped from `3840x2160` to a scaled `6720x3780`. Chukki now saves your real monitor modes and restores them automatically on entry.
+- **One quiet anchor stream.** Stopping every ScreenCaptureKit stream when leaving the canvas Space tore down macOS's menu-bar screen-sharing indicator and could deadlock WindowServer on rapid Space swipes. Keeping a single anchor stream alive at **1 frame per 60 seconds** under opaque lids fixed it.
+- **Battery honesty.** Equalizer, sound effects, switcher tab counts, ripple, and the clock default to off, so unused features do zero work. Smart Battery Saver slows background previews at 20% battery or in Low Power Mode, and pauses the extra XDR headroom hold while unplugged.
 
 | What                                 | Measured                                                                  |
 | ------------------------------------ | ------------------------------------------------------------------------- |
-| Full-screen web video                | About 0.4 seconds to a live picture (down from about 3 seconds)           |
+| Full-screen web video                | About 0.4 seconds (down from about 3 seconds)                             |
 | Launch until hidden display is ready | About 5 seconds                                                           |
 | Quit                                 | Off your screen in under a second, then about 6 seconds in the background |
-| Live windows at once                 | You pick 1, 2, or 4 (the rest refresh every 15 to 60 seconds)             |
-| Smart Battery Saver                  | Auto slows background previews at 20% battery or in Low Power Mode        |
+| Live windows at once                 | 1, 2, or 4 (the rest refresh every 15 to 60 seconds)                      |
+| Smart Battery Saver                  | Auto slows background previews at 20% battery or Low Power Mode           |
 
-The full-screen video improvement came from stopping Chukki from waiting behind a blank transition screen for three seconds; live video now appears behind a quick fade in roughly 0.4 seconds and settles to edge-to-edge controls in the background.
-
-Idle overhead went down across the board too:
-
-- Equalizer, sound effects, tab counts in the switcher, ripple, and the clock all default to off, doing zero idle work until turned on.
-- Leaving the canvas keeps one slow anchor stream alive under opaque lids (1 frame per 60 seconds) instead of tearing down every stream and rebuilding macOS's menu-bar screen-sharing indicator on every Space switch.
-- On battery power, Chukki pauses the extra XDR headroom hold and relaxes background Debug Mode polling.
-- When you connect a 4K monitor, macOS saves separate display arrangements for each virtual display ID and sometimes switched an external 4K screen to a scaled mode. Chukki now remembers your real screen modes and restores them automatically when the hidden display appears.
-- Mission Control, Spotlight, third-party launchers (like Raycast and Tinycast), Upload and Save sheets, Dictation, and lid-close recovery behind the lock screen all keep focus where you expect it.
-
-One rule stayed unchanged: after you quit, let Chukki finish removing its hidden display in the background for a few seconds rather than force quitting it. macOS can end your login session if a virtual display disappears mid-transition.
+One rule never changed: after you quit, give Chukki a few seconds to remove its hidden display in the background instead of force quitting it. macOS can end your login session if a virtual display disappears mid-transition.
 
 ## Still worth knowing
 
-- You need macOS 14 or later. Intel builds exist, though nobody has tested one on Intel hardware yet.
-- Protected video (FairPlay and Widevine, such as Netflix) can render black on the hidden display. Chukki offers a one-click toast to move that window out to your desktop.
+- You need macOS 14 or later. Intel builds ship, though nobody has tested one on Intel hardware yet.
+- Protected video (FairPlay and Widevine, such as Netflix) can render black on the hidden display. Chukki offers a one-click toast to send that window back to your desktop.
 - While one video runs full screen, other windows on the canvas pause.
-- Stage Manager turns off while Chukki runs and comes back on quit.
-- Locked Private Browsing windows in Safari ask for Touch ID or your password; Chukki steps aside for the prompt and returns once unlocked.
-- There is no account and no telemetry. The only network call is a daily GitHub check for updates, which you can turn off in `Settings > General`.
+- Stage Manager turns off while Chukki runs and comes back when you quit.
+- Locked Private Browsing windows in Safari ask for Touch ID or your password; Chukki steps aside and returns once unlocked.
+- There is no account and no telemetry. The only network call is a daily GitHub update check, which you can turn off in `Settings > General`.
 
 ## Try it
 
@@ -134,9 +129,9 @@ One rule stayed unchanged: after you quit, let Chukki finish removing its hidden
 curl -fsSL https://raw.githubusercontent.com/ganapativs/chukki/main/install.sh | sh
 ```
 
-You can also download `Chukki.dmg` from the [latest release](https://github.com/ganapativs/chukki/releases/latest) and drag it to Applications. Because the app is not notarized by Apple, macOS stops the first launch: go to System Settings > Privacy & Security and click Open Anyway once. Updates use the same signing certificate so macOS keeps your two permissions.
+You can also grab `Chukki.dmg` from the [latest release](https://github.com/ganapativs/chukki/releases/latest) and drag it to Applications. Because the app is not notarized by Apple, macOS blocks the first open: go to System Settings > Privacy & Security and click Open Anyway once. Future updates share the same signing certificate so macOS keeps your two permissions intact.
 
-To build from source, you need the Xcode command line tools and zero external packages:
+To build from source with the Xcode command line tools and zero external packages:
 
 ```sh
 git clone https://github.com/ganapativs/chukki.git
@@ -150,4 +145,4 @@ open Chukki.app
 - Source, MIT: [github.com/ganapativs/chukki](https://github.com/ganapativs/chukki)
 - Latest release: [github.com/ganapativs/chukki/releases/latest](https://github.com/ganapativs/chukki/releases/latest)
 
-If something breaks on your Mac setup, open an issue on GitHub or write to me at [@ganapativs](https://x.com/ganapativs).
+If something strange turns up on your Mac setup, open an issue on GitHub or say hi at [@ganapativs](https://x.com/ganapativs).
